@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plunder">
+<meta name="theme-color" content="#1597ab">
 <title>Plunder Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +32,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .btn.small{font-size:20px;padding:6px 14px;min-height:44px}
 .btn:focus-visible,.card:focus-visible,input:focus-visible,.hb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn:disabled{filter:grayscale(.8) brightness(.8);cursor:not-allowed}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;z-index:20}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));z-index:20}
 .dim{background:rgba(8,40,52,.45)}
 
 /* title */
@@ -55,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 @media(max-width:640px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr}.card .nm{grid-column:1/-1}.card .flag{height:96px}.card .flag svg{width:76px;height:76px}}
 
 /* HUD */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);pointer-events:none;z-index:10}
 #hud button,#hud .modal{pointer-events:auto}
 #top{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
 #bars{width:min(330px,62vw);padding:6px 8px;display:flex;flex-direction:column;gap:4px}
@@ -233,6 +238,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
   #upg .frame{padding:8px 10px}#upg .ribbon{font-size:22px}.urow{margin-top:12px;padding:14px 8px 6px}.urow b{font-size:18px}
   #end h2,#pause h2{font-size:40px}#pause table{font-size:14px}
 }
+/* phones: keep the sea clear. Menu holds ranks, sound, music and full screen */
+.tch{display:none}body.touch .kbd{display:none}body.touch .tch{display:table}
+body.touch #pause .panel{gap:10px;padding:10px 14px}body.touch #pause h2{font-size:34px}body.touch #pause table{font-size:14px}
+body.touch #corner .hb{display:none}body.touch #corner #bPause{display:flex}
+body.touch #bPause small{display:none}
+body.touch #chips{display:none}
+body.touch #mini{width:96px!important;height:96px!important;left:6px!important;top:6px!important;border-width:3px}
+body.touch #bars{width:min(190px,30vw)!important;padding:3px 5px!important;gap:2px!important}
+body.touch .bar{height:7px!important}body.touch .bar b{display:none}
+body.touch #timer{font-size:16px!important;padding:1px 10px 3px!important}
+body.touch #toasts{top:64px!important}
+body.touch #bottom{transform:translateX(-50%) scale(.5)!important;bottom:2px!important}
+body.touch #tq{bottom:80px!important}
+body.touch #corner{display:flex!important;top:6px!important;right:6px!important}
+body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -259,7 +279,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
     <button class="hb board" id="bLb">Ranks <small>Tab</small></button>
     <button class="hb board" id="bSnd" aria-label="Toggle sound effects">Sound</button>
     <button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button>
-    <button class="hb board" id="bPause">Pause <small>Esc</small></button>
+    <button class="hb board" id="bPause"><span class="pl">Pause</span> <small>Esc</small></button>
   </div>
   <div id="help" class="board" title="Click to hide">
     <h3>Captain's orders</h3>
@@ -342,7 +362,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 <div id="pause" class="screen dim" hidden>
   <div class="panel board">
     <h2>Paused</h2>
-    <table>
+    <table class="kbd">
       <tr><td>W / S</td><td>Raise / lower sails (3 levels)</td></tr>
       <tr><td>A / D</td><td>Turn left / right</td></tr>
       <tr><td>Left / right click</td><td>Fire port / starboard broadside (hold to keep firing)</td></tr>
@@ -352,8 +372,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
       <tr><td>Repairs</td><td>Automatic inside your own island's ring; an enemy in the ring halts them</td></tr>
       <tr><td>Hold Tab</td><td>Leaderboards (the sea chart is always in the top-left corner)</td></tr>
     </table>
+    <table class="tch">
+      <tr><td>Left stick</td><td>Steer; push further for more sail, let go to stop</td></tr>
+      <tr><td>Fire left / right</td><td>Broadsides (hold to keep firing)</td></tr>
+      <tr><td>Round button</td><td>Alliance ability</td></tr>
+      <tr><td>In yer ring</td><td>Bank, Upgrade; repairs are automatic</td></tr>
+    </table>
     <p id="pauseNote" class="msg"></p>
-    <div class="selrow"><button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button><button class="btn red small" id="bQuit">Leave match</button><button class="btn" id="bResume">Resume</button></div>
+    <div class="selrow"><button class="hb board" id="bRanks2">Ranks</button><button class="hb board" id="bSnd2" aria-label="Toggle sound effects">Sound</button><button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button><button class="hb board" id="bFull">Full screen</button></div>
+    <div class="selrow"><button class="btn red small" id="bQuit">Leave match</button><button class="btn" id="bResume">Resume</button></div>
   </div>
 </div>
 
@@ -586,6 +613,11 @@ try{const v=+localStorage.getItem('plunder-music');if(v>=0&&v<=2)MUS.li=v}catch(
 const markCombat=()=>{MUS.combat=performance.now()};
 /* which tune should play right now */
 let musT=0;
+const WHEEL={max:120,speed:300,back:6};let wheelDeg=0;
+function wheelTick(dt){if(state!=='play'||!player)return;const t=player.dead>0?0:player.turn||0;
+  if(Math.abs(t)>.05){const tgt=t*WHEEL.max,d=tgt-wheelDeg,stp=WHEEL.speed*Math.abs(t)*dt;wheelDeg+=Math.abs(d)<stp?d:Math.sign(d)*stp}
+  else wheelDeg+=(0-wheelDeg)*Math.min(1,WHEEL.back*dt);
+  $('wheel').style.transform=`translateX(-50%) rotate(${wheelDeg.toFixed(1)}deg)`}
 function musicTick(dt){
   musT-=dt;if(musT>0)return;musT=.4;
   if(state==='title'||state==='menu'||state==='lobby'){MUS.setWant('title');return}
@@ -658,7 +690,7 @@ function part(x,y,type,n,o={}){for(let i=0;i<n;i++){const a=rnd(0,TAU),sp=rnd(o.
   G.parts.push({x,y,vx:Math.cos(a)*sp+(o.vx||0),vy:Math.sin(a)*sp+(o.vy||0),life:o.life||rnd(.5,1),max:o.life||1,r:o.r||rnd(4,9),type,rot:rnd(0,TAU)})}}
 function float(x,y,text,color,size){G.floats.push({x,y,text,color,size:size||18,life:1.2,max:1.2});return G.floats[G.floats.length-1]}
 function toast(html,big){if(!player)return;const el=document.createElement('div');el.className='toast'+(big?' big':'');el.innerHTML=html;
-  const box=$('toasts');box.prepend(el);while(box.children.length>4)box.lastChild.remove();setTimeout(()=>el.remove(),big?4200:3200)}
+  const box=$('toasts');box.prepend(el);while(box.children.length>(TOUCH?2:4))box.lastChild.remove();setTimeout(()=>el.remove(),big?4200:3200)}
 const tag=(k,txt)=>`<span style="color:${k==='azure'?'#8db4ff':k==='crimson'?'#ff8f8f':'#8fe7a4'}">${esc(txt)}</span>`;
 /* Every visible/audible effect goes through fx(): it plays here, and the host also forwards it to clients with the next snapshot. */
 const byId=id=>(G&&G.ships.find(s=>s.id===id))||null;
@@ -873,6 +905,7 @@ function resize(){dpr=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth
 addEventListener('resize',resize);resize();
 const FONT='"Pirata One",Georgia,serif';
 const TOUCH='ontouchstart' in window||navigator.maxTouchPoints>0;
+if(TOUCH){document.body.classList.add('touch');document.querySelector('#bPause .pl').textContent='Menu'}
 function visible(x,y,m,v){return x>v[0]-m&&x<v[2]+m&&y>v[1]-m&&y<v[3]+m}
 function drawIsland(i,v){
   if(!visible(i.x,i.y,C.ZONE_R+40,v))return;
@@ -998,7 +1031,7 @@ function render(){
     ctx.lineWidth=4/z;ctx.strokeStyle='rgba(30,15,5,.75)';ctx.strokeText(f.text,f.x,f.y);ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y);ctx.globalAlpha=1}
   ctx.restore();
   // off-screen island pointers
-  if(player)for(const i of G.islands){const sx=(i.x-cam.x)*z+W/2,sy=(i.y-cam.y)*z+H/2,r=C.ZONE_R*z;
+  if(player&&!TOUCH)for(const i of G.islands){const sx=(i.x-cam.x)*z+W/2,sy=(i.y-cam.y)*z+H/2,r=C.ZONE_R*z;
     if(sx>-r&&sx<W+r&&sy>-r&&sy<H+r)continue;const a=Math.atan2(sy-H/2,sx-W/2),m=40,mxL=TOUCH?240:40,mxR=TOUCH?190:40;
     const px=clamp(W/2+Math.cos(a)*W,mxL,W-mxR),py=clamp(H/2+Math.sin(a)*H,m+(Math.abs(Math.cos(a))>.6?0:60),H-m-(Math.abs(Math.cos(a))>.6?0:130));
     ctx.save();ctx.translate(px,py);ctx.fillStyle=ALLI[i.owner].ui;ctx.strokeStyle='#fff';ctx.lineWidth=2;
@@ -1072,7 +1105,7 @@ function enterPlay(){
   const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff');
   $('help').hidden=false;helpT=14;$('touch').hidden=!TOUCH;
   for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';
-  joyEnd();$('joyHint').hidden=false;
+  joyEnd();$('joyHint').hidden=false;setTimeout(()=>{$('joyHint').hidden=true},7000);
   toast(`Ye sail for the ${tag(al,ALLI[al].name)}. ${TOUCH?'Drag the left stick to set sail!':'Raise sails with W!'}`,true);
 }
 function endGame(win){
@@ -1137,13 +1170,18 @@ function portKey(k){if(!player||player.dead)return;const i=islandAt(player);if(!
   if(k==='q'){i.owner===player.al?deposit(player,i):steal(player,i)}
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
 
-function goLandscape(){if(!('ontouchstart' in window||navigator.maxTouchPoints>0))return;try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+function goLandscape(toggleOff){if(!('ontouchstart' in window||navigator.maxTouchPoints>0))return;try{if(document.fullscreenElement){if(toggleOff===true)document.exitFullscreen().catch(()=>{});return}const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 $('bPlay').onclick=()=>{SND.init();goLandscape();toMenu('')};
 $('bBack').onclick=()=>{state='title';show('title')};
 $('bResume').onclick=()=>togglePause(false);$('bQuit').onclick=toTitle;
 $('bAgain').onclick=backToLobby;$('bTitle').onclick=toTitle;
 $('bLb').onclick=()=>toggle('lb');$('bPause').onclick=()=>togglePause(true);
-$('bSnd').onclick=()=>{SND.init();SND.on=!SND.on;$('bSnd').textContent=SND.on?'Sound':'Muted';if(SND.m)SND.m.gain.value=SND.on?.45:0};
+const sndToggle=()=>{SND.init();SND.on=!SND.on;for(const id of['bSnd','bSnd2'])$(id).textContent=SND.on?'Sound':'Muted';if(SND.m)SND.m.gain.value=SND.on?.45:0};
+$('bSnd').onclick=sndToggle;$('bSnd2').onclick=sndToggle;
+$('bRanks2').onclick=()=>{togglePause(false);toggle('lb',true)};
+const canFull=!!document.documentElement.requestFullscreen;
+$('bFull').hidden=!TOUCH||!canFull;$('bFull').onclick=()=>{goLandscape(true)};
+addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
 for(const b of document.querySelectorAll('.musicbtn'))b.onclick=()=>MUS.cycle();
 MUS.setLevel(MUS.li);
 {const first=()=>{SND.init();removeEventListener('pointerdown',first);removeEventListener('keydown',first)};addEventListener('pointerdown',first);addEventListener('keydown',first)}
@@ -1207,7 +1245,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    musicTick(dt);if(mouse.l||mouse.r||touch.fl||touch.fr)markCombat();
+    musicTick(dt);wheelTick(dt);if(mouse.l||mouse.r||touch.fl||touch.fr)markCombat();
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
@@ -1255,13 +1293,13 @@ function renderLobby(){
 }
 $('cols').onclick=e=>{const j=e.target.closest('[data-join]'),b=e.target.closest('[data-bot]'),r=e.target.closest('[data-rm]');
   if(j)setTeam(j.dataset.join);else if(b)addBot(b.dataset.bot);else if(r)removeBot(r.dataset.rm)};
-$('bHost').onclick=()=>{SND.init();hostLobby()};
-$('bJoin').onclick=()=>{SND.init();const c=$('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){toMenu('Enter the 5-character lobby code.',true);return}joinLobby(c)};
+$('bHost').onclick=()=>{SND.init();goLandscape();hostLobby()};
+$('bJoin').onclick=()=>{SND.init();goLandscape();const c=$('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){toMenu('Enter the 5-character lobby code.',true);return}joinLobby(c)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('bJoin').click()});
 $('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 $('bLeave').onclick=()=>toMenu('');
 $('bFill').onclick=()=>{if(!isHost())return;for(const k of ORDER)while(teamCount(k)<3)addBot(k,true);pushLobby()};
-$('bGo').onclick=()=>{if(isHost())hostStart();else{const me=myMember();if(me&&NET.conn)NET.conn.send({t:'ready',v:!me.ready})}};
+$('bGo').onclick=()=>{goLandscape();if(isHost())hostStart();else{const me=myMember();if(me&&NET.conn)NET.conn.send({t:'ready',v:!me.ready})}};
 $('lname').addEventListener('change',e=>{const n=cleanName(e.target.value);e.target.value=n;$('shipName').value=n;
   if(isHost()){const me=myMember();if(me){me.name=n;pushLobby()}}else if(NET&&NET.conn)NET.conn.send({t:'name',name:n})});
 $('bCopy').onclick=()=>{if(!L||!L.code)return;const base=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'';
