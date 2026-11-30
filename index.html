@@ -86,6 +86,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 #hp{flex:1;height:26px;position:relative;border-radius:4px;padding:4px 6px}
 #hp .fill{position:absolute;left:6px;top:4px;bottom:4px;right:6px;background:rgba(0,0,0,.5);border-radius:2px;overflow:hidden}
 #hp .fill i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#e2473f,#9b1612);width:100%;transition:width .15s}
+#hp.healing .fill i{background:linear-gradient(#6be07f,#1f8a3a)}
 #hp span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 2px #000}
 .can{width:44px;height:26px;position:relative;--p:1}
 .can svg{width:100%;height:100%}
@@ -113,7 +114,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 #lb .board,#map .board{color:#fff3d6;padding:14px 16px;width:min(620px,96vw);max-height:92vh;overflow:auto;position:relative}
 .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:4px;border:3px solid #7d1f19;background:linear-gradient(#d65b52,#b03a32);color:#fff;font:800 20px sans-serif;cursor:pointer}
 #lb h2,#map h2{margin:0 0 10px;font:400 30px "Pirata One",serif;text-align:center}
-.lbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .lbg section{background:rgba(0,0,0,.22);border-radius:4px;padding:8px 10px}
 .lbg h4{margin:0 0 4px;font:400 20px "Pirata One",serif;color:#ffe089}
 .lbg ol{margin:0;padding-left:22px;font-size:15px}
@@ -188,6 +189,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .btn.ghost{background:linear-gradient(#a7774b,#7d5230);border-color:#4a2a12;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 4px 0 #3a200c}
 .lfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
 @media(max-width:640px){.cols{grid-template-columns:1fr}}
+.tlwrap{width:100%;background:#f4e7c9;border:3px solid var(--edge);border-radius:6px;padding:8px 10px 6px;color:#2a190c}
+.tlleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700;margin-bottom:4px}.tlleg span{display:inline-flex;align-items:center;gap:6px}
+.tlleg i{display:inline-block;width:16px;height:3px;border-radius:2px}.tlleg svg{width:14px;height:14px}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tltip{position:absolute;pointer-events:none;background:#2a190c;color:#fff4d8;font-size:13px;line-height:1.35;padding:6px 8px;border-radius:5px;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:2}
+.tltip b{display:block;font-size:14px}.tltip .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.tltable summary{cursor:pointer;font-size:14px;font-weight:700;margin-top:4px}.tltable table{border-collapse:collapse;font-size:13px;width:100%;margin-top:4px}.tltable td,.tltable th{padding:2px 6px;border-bottom:1px solid #e2cfa6;text-align:right}.tltable td:first-child,.tltable th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+@media(max-height:500px){.fig.tlfig{min-height:160px}}
 .proto{position:fixed;left:8px;bottom:6px;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:5;pointer-events:none}
 
 /* phones: landscape only */
@@ -256,7 +266,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
       <tr><td>Left click</td><td>Fire port (left) cannons</td></tr>
       <tr><td>Right click</td><td>Fire starboard (right)</td></tr>
       <tr><td>Space</td><td>Alliance ability</td></tr>
-      <tr><td>Q E R</td><td>Port actions (inside an island ring)</td></tr>
+      <tr><td>Q / R</td><td>Bank gold / upgrades (in yer island ring)</td></tr>
+      <tr><td>Repairs</td><td>Automatic in yer own island ring, unless an enemy contests it</td></tr>
       <tr><td>M / Tab</td><td>Map / leaderboards</td></tr>
     </table>
     <p>Bank gold at yer own islands to fill yer alliance bar. First to 1000 wins.</p>
@@ -335,7 +346,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
       <tr><td>Left / right click</td><td>Fire port / starboard broadside (hold to keep firing)</td></tr>
       <tr><td>Space</td><td>Alliance ability</td></tr>
       <tr><td>Q</td><td>Your port: bank all gold · Enemy port: steal 10 gold</td></tr>
-      <tr><td>E / R</td><td>Your port: repair 10 HP / open upgrades</td></tr>
+      <tr><td>R</td><td>Your port: open upgrades</td></tr>
+      <tr><td>Repairs</td><td>Automatic inside your own island's ring; an enemy in the ring halts them</td></tr>
       <tr><td>M · Tab</td><td>Sea chart · leaderboards</td></tr>
     </table>
     <p id="pauseNote" class="msg"></p>
@@ -348,6 +360,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
     <h2 id="endH">Victory!</h2>
     <p id="endP" style="margin:0;font-weight:800;text-align:center"></p>
     <div class="final" id="final"></div>
+    <div class="tlwrap">
+      <div class="tlleg" id="tlleg"></div>
+      <div class="fig tlfig" id="tlfig" role="img" aria-label="Alliance gold banked over the match, with island captures and sinkings"><svg id="tlsvg"></svg><div class="tltip" id="tltip" hidden></div></div>
+      <details class="tltable"><summary>Show as table</summary><div class="scroll"><table id="tltab"></table></div></details>
+    </div>
     <div class="lbg" id="endLb" style="width:100%"></div>
     <div class="selrow"><button class="btn red small" id="bTitle">Leave</button><button class="btn" id="bAgain">Back to lobby</button></div>
   </div>
@@ -371,8 +388,9 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 /* ---------- Tuning: GDD numbers where the GDD gives them, placeholders (marked) where it doesn't ---------- */
 const C={
   WORLD:4200, MATCH:600, WIN:1000,               // 10:00 timer from video; 1000 points from GDD
-  BASE:{speed:210,accel:60,hp:100,guns:2,reload:2.0,dmg:10,hold:300}, // hold = max gold carried (placeholder) // placeholder base stats (210 px/s = 30 m/s as in video)
+  BASE:{speed:210,accel:60,hp:40,guns:2,reload:2.0,dmg:10,hold:300}, // hold = max gold carried (placeholder) // placeholder base stats (210 px/s = 30 m/s as in video)
   PXM:7, TURN:1.5, BALL_SPEED:560, BALL_LIFE:0.95,
+  HEAL:0.10,                                    // repair over time: 10% of max HP per second inside yer own uncontested ring
   CAP_TIME:10, HOT_INCOME:5,                    // 10 s capture (GDD said ~30 s), +5 gold/s (prototype: captured islands only, shared by the alliance). GDD's +300 capture reward removed
   UPG_COST:[50,80,120,160],                     // cost of level 1/2/3/4 on any track; maxing all 6 tracks = 1,980 gold (~2 wins)
   CRATES:35, CRATE_EVERY:4, GOLD_PER_DMG:0.5, CRATE_NEAR_HOT:0.45, RESPAWN:5,
@@ -599,7 +617,7 @@ function addGold(s,amt){const room=Math.max(0,s.st.hold-s.gold),g=Math.min(amt,r
 function makeShip(name,al,kind){
   const isPlayer=kind==='me';
   const s={id:++uid,name,al,isPlayer,remote:kind==='remote',human:kind==='me'||kind==='remote',peer:null,inp:{tu:0,ja:null,sa:0,fl:false,fr:false},x:0,y:0,a:0,v:0,sail:0,turn:0,up:{speed:0,accel:0,hp:0,guns:0,reload:0,coffers:0},fullT:0,spent:0,
-    gold:0,kills:0,caps:0,deaths:0,dead:0,rlL:0,rlR:0,abCd:0,shield:0,stealth:0,repCd:0,stealCd:0,trail:[],trailT:0,flash:0,dmgF:null,killer:null};
+    gold:0,banked:0,healAcc:0,healT:1,kills:0,caps:0,deaths:0,dead:0,rlL:0,rlR:0,abCd:0,shield:0,stealth:0,repCd:0,stealCd:0,trail:[],trailT:0,flash:0,dmgF:null,killer:null};
   s.st=stats(s);s.hp=s.st.maxHp;
   if(kind==='bot')s.bot=newBrain();
   return s}
@@ -608,7 +626,7 @@ function makeIslands(){return ISL_DEF.map(d=>({...d,owner:d.home,prog:0,capBy:nu
   shape:blob(118,13,.16),palms:[[rnd(-40,-10),rnd(-40,-15)],[rnd(10,40),rnd(-30,0)],[rnd(-20,20),rnd(10,35)]]}))}
 /* roster: [{name,al,kind,peer?,id?,x?,y?,a?}]; client=true builds a mirror that only renders host snapshots */
 function buildGame(roster,client){
-  G={time:C.MATCH,pts:{azure:0,crimson:0,emerald:0},caps:{azure:0,crimson:0,emerald:0},stat:{shots:0,hits:0},raid:{},ships:[],balls:[],crates:[],parts:[],floats:[],islands:makeIslands(),crateT:0,crVer:0,crUid:0,over:false,t:0,client:!!client};
+  G={time:C.MATCH,pts:{azure:0,crimson:0,emerald:0},caps:{azure:0,crimson:0,emerald:0},stat:{shots:0,hits:0},raid:{},ships:[],balls:[],crates:[],parts:[],floats:[],islands:makeIslands(),crateT:0,crVer:0,crUid:0,over:false,t:0,client:!!client,tl:{s:[[0,0,0,0]],e:[]},tlT:5};
   player=null;
   for(const r of roster){const s=makeShip(r.name,r.al,r.kind);if(r.id!=null)s.id=r.id;s.peer=r.peer||null;G.ships.push(s);if(r.kind==='me')player=s;
     if(client){s.x=s.tx=+r.x||0;s.y=s.ty=+r.y||0;s.a=s.ta=+r.a||0}}
@@ -657,7 +675,7 @@ const FX={
     if(s)toast(`${tag(s.al,s.name)} sank ${tag(t.al,t.name)}`)},
   a(sid){const s=byId(sid);if(!s)return;if(s.al==='crimson')part(s.x,s.y,'spark',10,{s0:40,s1:120});else if(s.al==='azure')part(s.x,s.y,'smoke',10,{s0:20,s1:80});sfx('abil',s.x,s.y)},
   bk(sid,g){const s=byId(sid);if(!s||!isMe(sid))return;g=g|0;toast(`Banked <b>${g}</b> gold for ${tag(s.al,ALLI[s.al].name)}`);float(s.x,s.y-40,'+'+g+' banked','#ffe27a',22);sfx('bank',s.x,s.y);part(s.x,s.y,'spark',14,{s0:40,s1:140})},
-  rp(sid){const s=byId(sid);if(s&&isMe(sid))float(s.x,s.y-36,'+10 HP','#8dffa0',16)},
+  rp(sid,amt){const s=byId(sid);if(s&&isMe(sid)&&amt>0)float(s.x,s.y-36,'+'+(amt|0)+' HP','#8dffa0',16)},
   st(sid,got){const s=byId(sid);if(!s||!isMe(sid))return;if(got>0){float(s.x,s.y-36,'+'+(got|0)+' stolen','#ffe27a',18);sfx('coin',s.x,s.y)}else float(s.x,s.y-36,'Coffers empty','#fff',15)},
   up(sid,k){const s=byId(sid),u=UPG.find(x=>x.k===k);if(!s||!u||!isMe(sid))return;sfx('bank',s.x,s.y);float(s.x,s.y-40,u.tag+' upgraded','#ffe27a',18);if(!$('upg').hidden)renderUpg()},
   full(sid){const s=byId(sid);if(s&&isMe(sid))float(s.x,s.y-50,'Hold full! Bank it','#ffb35c',18)},
@@ -692,6 +710,7 @@ function sink(t,src){
   let drop=Math.floor(t.gold*.5);t.gold=0;
   while(drop>0){const v=Math.min(drop,25);drop-=v;const a=rnd(0,TAU),r=rnd(10,70);G.crates.push({id:++G.crUid,x:t.x+Math.cos(a)*r,y:t.y+Math.sin(a)*r,val:v,ph:rnd(0,TAU)});G.crVer++}
   if(src)src.kills++;
+  if(state==='play')G.tl.e.push(['k',tlNow(),t.name,ORDER.indexOf(t.al),src?src.name:'',src?ORDER.indexOf(src.al):-1]);
   fx('k',t.id,src?src.id:0);
 }
 function useAbility(s){
@@ -705,10 +724,9 @@ function useAbility(s){
 /* ---------- Ports ---------- */
 function islandAt(s){for(const i of G.islands)if(Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R)return i;return null}
 function deposit(s,i){const g=Math.floor(s.gold);if(g<=0||i.owner!==s.al)return;
-  G.pts[s.al]+=g;s.gold-=g;
+  G.pts[s.al]+=g;s.gold-=g;s.banked+=g;
   if(s.human)fx('bk',s.id,g);
   checkWin()}
-function repair(s){if(s.repCd>0||s.hp>=s.st.maxHp)return;s.repCd=.35;s.hp=Math.min(s.st.maxHp,s.hp+10);if(s.human)fx('rp',s.id)}
 function steal(s,i){if(s.stealCd>0||i.owner===s.al)return;s.stealCd=1;const amt=Math.min(10,G.pts[i.owner]);
   if(amt<=0){if(s.human)fx('st',s.id,0);return}
   const got=addGold(s,amt);if(got<=0)return;G.pts[i.owner]-=got;if(s.human)fx('st',s.id,got)}
@@ -754,7 +772,7 @@ function botUpdate(s,dt){
   if(b.mode==='port'){const i=b.port,dx=s.x-i.x,dy=s.y-i.y,d=Math.hypot(dx,dy)||1;tx=i.x+dx/d*240;ty=i.y+dy/d*240;
     if(d<C.ZONE_R-40&&i.owner===s.al){sail=1;
       if(b.shopT<=0){b.shopT=1;if(Math.random()<.6){const opts=UPG.filter(u=>s.up[u.k]<u.max&&s.gold>=upCost(s,u.k));if(opts.length)buy(s,opts[Math.random()*opts.length|0].k)}}
-      deposit(s,i);repair(s);
+      deposit(s,i);
       if(s.gold<1&&s.hp>=s.st.maxHp-.5){b.mode='loot';b.modeT=0;b.bank=rnd(90,240)}}}
   else if(b.mode==='fight'&&b.foe&&!b.foe.dead){const f=b.foe,d=dist(s,f),lead=d/C.BALL_SPEED;
     const tx2=f.x+Math.cos(f.a)*f.v*lead,ty2=f.y+Math.sin(f.a)*f.v*lead,ang=Math.atan2(ty2-s.y,tx2-s.x),rel=wrapA(ang-s.a),sg=rel<0?-1:1;
@@ -787,14 +805,13 @@ function localInput(){if(!player||player.dead>0)return;
   player.turn=joy.active?clamp(wrapA(joy.ang-player.a)*3,-1,1):clamp((keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0),-1,1)}
 function update(dt){
   G.t+=dt;
-  if(state==='play'){G.time-=dt;if(G.time<=0){G.time=0;endGame()}}
+  if(state==='play'){G.time-=dt;G.tlT-=dt;if(G.tlT<=0){G.tlT=5;tlSample()}if(G.time<=0){G.time=0;endGame()}}
   if(player&&!player.dead){
     localInput();
     if(mouse.l||touch.fl)fire(player,-1);if(mouse.r||touch.fr)fire(player,1);
-    if(keys.e){const i=islandAt(player);if(i&&i.owner===player.al)repair(player)}
   }
   for(const s of G.ships){
-    s.abCd=Math.max(0,s.abCd-dt);s.shield=Math.max(0,s.shield-dt);s.stealth=Math.max(0,s.stealth-dt);s.repCd-=dt;s.stealCd-=dt;s.fullT-=dt;s.flash=Math.max(0,s.flash-dt);
+    s.abCd=Math.max(0,s.abCd-dt);s.shield=Math.max(0,s.shield-dt);s.stealth=Math.max(0,s.stealth-dt);s.stealCd-=dt;s.fullT-=dt;s.healT-=dt;if(s.healT<=0){s.healT=1;if(s.human&&s.healAcc>=.5)fx('rp',s.id,Math.round(s.healAcc));s.healAcc=0}s.flash=Math.max(0,s.flash-dt);
     if(s.dead>0){s.dead-=dt;if(s.dead<=0)spawn(s,false);continue}
     s.rlL=Math.max(0,s.rlL-dt);s.rlR=Math.max(0,s.rlR-dt);
     if(s.remote){const n=s.inp;s.turn=n.ja!=null?clamp(wrapA(n.ja-s.a)*3,-1,1):n.tu;s.sail=n.sa;if(n.fl)fire(s,-1);if(n.fr)fire(s,1)}
@@ -826,6 +843,7 @@ function update(dt){
     else{i.prog=Math.max(0,i.prog-dt/C.CAP_TIME*.5);if(i.prog<=0)i.capBy=null}
     if(state==='play'&&i.capBy&&i.prog>.05&&!i.warned){i.warned=true;fx('ua',G.islands.indexOf(i),ORDER.indexOf(i.capBy),ORDER.indexOf(i.owner))}
     if(!i.capBy)i.warned=false;
+    if(!i.contested)for(const s of S)if(!s.dead&&s.al===i.owner&&s.hp<s.st.maxHp&&Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R){const h=Math.min(s.st.maxHp-s.hp,C.HEAL*s.st.maxHp*dt);s.hp+=h;s.healAcc+=h}
     if(i.owner!==i.home){const mem=S.filter(s=>!s.dead&&s.al===i.owner);for(const s of mem)addGold(s,C.HOT_INCOME*dt/mem.length)}}
   fxTick(dt);
 }
@@ -841,8 +859,11 @@ function fxTick(dt){
 function capture(i,c){
   const prev=i.owner;i.owner=c;i.prog=0;i.capBy=null;G.caps[c]++;
   for(const s of G.ships){if(s.al!==c)continue;if(Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R&&!s.dead)s.caps++}
+  if(state==='play')G.tl.e.push(['c',tlNow(),G.islands.indexOf(i),ORDER.indexOf(c),ORDER.indexOf(prev)]);
   fx('cp',G.islands.indexOf(i),ORDER.indexOf(c),ORDER.indexOf(prev));
 }
+const tlNow=()=>Math.round((C.MATCH-G.time)*10)/10;
+function tlSample(){const t=tlNow(),last=G.tl.s[G.tl.s.length-1];if(last&&last[0]===t)G.tl.s.pop();G.tl.s.push([t,...ORDER.map(k=>Math.floor(G.pts[k]))])}
 function checkWin(){if(state!=='play')return;for(const k of ORDER)if(G.pts[k]>=C.WIN){endGame(k);return}}
 
 /* ---------- Rendering ---------- */
@@ -879,7 +900,8 @@ function drawIslandLabels(i,v){
   plate(i.x,i.y-150,i.name,34);
   if(!player||player.dead||islandAt(player)!==i)return;
   const lines=[];
-  if(i.owner===player.al){if(!TOUCH)lines.push('[Q] Drop Off All Gold','[E] Repair 10 HP','[R] Upgrade Yer Vessel')}
+  if(i.owner===player.al){if(!TOUCH)lines.push('[Q] Drop Off All Gold','[R] Upgrade Yer Vessel');
+    lines.push(i.contested?'Contested! Repairs halted':player.hp<player.st.maxHp-.5?`Repairing +${Math.round(C.HEAL*player.st.maxHp*10)/10} HP/s`:'Hull fully repaired')}
   else{if(!TOUCH)lines.push('[Q] Steal 10 Gold');lines.push(i.contested?'Contested! Capture paused':i.capBy===player.al?`Capturing… ${Math.floor(i.prog*100)}%`:'Hold the ring to capture')}
   lines.forEach((t,k)=>plate(i.x+60,i.y+60+k*34,t,21))
 }
@@ -962,13 +984,14 @@ function hud(){
   $('chips').innerHTML=G.islands.map(i=>`<div class="chip" style="background:${ALLI[i.owner].ui}">${esc(i.name.split(' ')[0])}${i.capBy?`<i style="width:${Math.min(100,i.prog*100)}%;background:${i.contested?'#fff':ALLI[i.capBy].sail}"></i>`:''}</div>`).join('');
   if(!player)return;const p=player;
   $('gold').textContent=Math.floor(p.gold);$('hold').textContent='/'+p.st.hold;$('goldp').classList.toggle('full',p.gold>=p.st.hold-.5);
+  $('hp').classList.toggle('healing',p.hp>(p.hpSeen??p.hp)+.01&&!(p.dead>0));p.hpSeen=p.hp;
   $('hp').querySelector('i').style.width=clamp(p.hp/p.st.maxHp,0,1)*100+'%';$('hp').querySelector('span').textContent=Math.max(0,Math.ceil(p.hp))+' / '+Math.round(p.st.maxHp);
   for(const[id,r]of[['canL',p.rlL],['canR',p.rlR],['tFL',p.rlL],['tFR',p.rlR]]){const el=$(id);el.style.setProperty('--p',1-r/p.st.reload);el.classList.toggle('ready',r<=0)}
   $('sailp').style.height=(12+p.sail*26)+'px';
   const ab=$('abil'),A=ALLI[p.al];ab.querySelector('.cd').style.setProperty('--c',p.abCd/A.cd);ab.querySelector('.n').textContent=p.abCd>0?Math.ceil(p.abCd):'';ab.classList.toggle('on',p.shield>0||p.stealth>0);
   $('dead').hidden=!(p.dead>0);if(p.dead>0)$('deadT').textContent=(p.killer?`Sunk by ${p.killer.name}. `:'')+`Back at sea in ${Math.ceil(p.dead)}…`;
   const i=p.dead>0?null:islandAt(p);const q=!i?'':i.owner===p.al?'own':'enemy';
-  if(q!==lastQ){lastQ=q;const tq=$('tq');tq.hidden=!q;tq.innerHTML=q==='own'?'<button data-k="q">Bank</button><button data-k="e">Repair</button><button data-k="r">Upgrade</button>':q?'<button data-k="q">Steal</button>':''}
+  if(q!==lastQ){lastQ=q;const tq=$('tq');tq.hidden=!q;tq.innerHTML=q==='own'?'<button data-k="q">Bank</button><button data-k="r">Upgrade</button>':q?'<button data-k="q">Steal</button>':''}
   if(!$('upg').hidden&&(!i||i.owner!==p.al))$('upg').hidden=true;
 }
 function renderUpg(){const p=player;$('urows').innerHTML=UPG.map(u=>{const lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
@@ -976,13 +999,15 @@ function renderUpg(){const p=player;$('urows').innerHTML=UPG.map(u=>{const lv=p.
   return `<div class="urow"><span class="tg">${u.tag}</span><div><b>${u.text}</b><small>${u.fmt(p.st)}${maxed?' · maxed':` → <em>${u.fmt(stats(nx))}</em>`}</small></div>
   <div class="pips">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div>
   <button class="btn" data-buy="${u.k}" ${maxed||p.gold<cost?'disabled':''}>${maxed?'Max':cost+' <i class="coin"></i>'}</button></div>`}).join('')}
-function lbHTML(){const S=G.ships,top=(arr,f,fmt)=>arr.slice(0,5).map(s=>`<li class="${s===player?'me':''}"><span><i class="dot" style="background:${ALLI[s.al].sail}"></i>${esc(s.name)}</span><span>${fmt(f(s))}</span></li>`).join('');
-  const rich=[...S].sort((a,b)=>b.gold-a.gold),kill=[...S].sort((a,b)=>b.kills-a.kills),cap=[...S].sort((a,b)=>b.caps-a.caps);
+const upLv=s=>UPG.reduce((t,u)=>t+s.up[u.k],0);
+function lbHTML(final){const S=G.ships,top=(arr,f,fmt)=>arr.slice(0,5).map(s=>`<li class="${s===player?'me':''}"><span><i class="dot" style="background:${ALLI[s.al].sail}"></i>${esc(s.name)}</span><span>${fmt(f(s))}</span></li>`).join('');
+  const by=(f,g)=>[...S].sort((a,b)=>f(b)-f(a)||(g?g(b)-g(a):0));
   const al=ORDER.map(k=>({k,g:S.filter(s=>s.al===k).reduce((t,s)=>t+s.gold,0)})).sort((a,b)=>b.g-a.g);
-  return `<section><h4>Richest ships</h4><ol>${top(rich,s=>s.gold,v=>Math.floor(v)+' gold')}</ol></section>
-  <section><h4>Richest alliances</h4><ol>${al.map(a=>`<li class="${player&&player.al===a.k?'me':''}"><span><i class="dot" style="background:${ALLI[a.k].sail}"></i>${ALLI[a.k].name}</span><span>${Math.floor(a.g)} gold</span></li>`).join('')}</ol></section>
-  <section><h4>Top killers</h4><ol>${top(kill,s=>s.kills,v=>v+' sunk')}</ol></section>
-  <section><h4>Hotspot captures</h4><ol>${top(cap,s=>s.caps,v=>v)}</ol></section>`}
+  return `<section><h4>Gold banked</h4><ol>${top(by(s=>s.banked),s=>s.banked,v=>Math.floor(v)+' gold')}</ol></section>
+  ${final?'':`<section><h4>Gold at sea</h4><ol>${al.map(a=>`<li class="${player&&player.al===a.k?'me':''}"><span><i class="dot" style="background:${ALLI[a.k].sail}"></i>${ALLI[a.k].name}</span><span>${Math.floor(a.g)} gold</span></li>`).join('')}</ol></section>`}
+  <section><h4>Upgrade levels</h4><ol>${top(by(upLv,s=>s.banked),upLv,v=>'Lv '+v)}</ol></section>
+  <section><h4>Top killers</h4><ol>${top(by(s=>s.kills),s=>s.kills,v=>v+' sunk')}</ol></section>
+  <section><h4>Hotspot captures</h4><ol>${top(by(s=>s.caps),s=>s.caps,v=>v)}</ol></section>`}
 function drawMap(){const mc=$('mapcv'),m=mc.getContext('2d'),N=560,s=N/C.WORLD*.9,o=N*.05;
   m.clearRect(0,0,N,N);const g=m.createRadialGradient(N/2,N/2,40,N/2,N/2,N/2);g.addColorStop(0,'#f3e3bd');g.addColorStop(1,'#c9a46b');
   m.fillStyle=g;m.beginPath();m.arc(N/2,N/2,N/2-4,0,TAU);m.fill();m.strokeStyle='#6b4a22';m.lineWidth=4;m.stroke();
@@ -1011,13 +1036,55 @@ function enterPlay(){
 function endGame(win){
   if(state!=='play')return;state='over';
   if(!win)win=ORDER.slice().sort((a,b)=>G.pts[b]-G.pts[a])[0];
-  if(NET&&NET.role==='host'&&NET.conns.size){broadcast(snap());broadcast({t:'end',w:win})}
+  if(!G.client)tlSample();
+  if(NET&&NET.role==='host'&&NET.conns.size){broadcast(snap());broadcast({t:'end',w:win,tl:G.tl})}
   if(L&&NET&&NET.role==='host')L.phase='over';
   const mine=player&&player.al===win;$('endH').textContent=mine?'Victory!':'Defeat';MUS.jingle(mine?'victory':'defeat');
   $('endP').innerHTML=`${tag(win,ALLI[win].name)} ${G.pts[win]>=C.WIN?'reached '+C.WIN+' points':'led when time ran out'}.`;
   $('final').innerHTML=ORDER.slice().sort((a,b)=>G.pts[b]-G.pts[a]).map(k=>`<div class="r"><span>${ALLI[k].name}</span><div class="bar ${k}"><i style="width:${Math.min(100,G.pts[k]/C.WIN*100)}%"></i></div><span>${Math.floor(G.pts[k])}</span></div>`).join('');
-  $('endLb').innerHTML=lbHTML();show('end');for(const id of['lb','map','upg','dead'])$(id).hidden=true;
+  $('endLb').innerHTML=lbHTML(true);$('hud').hidden=true;show('end');drawTimeline();for(const id of['lb','map','upg','dead'])$(id).hidden=true;
 }
+/* line colors are the alliance hues re-stepped to pass the colorblind check on parchment (#2d63c4 / #e86a3c / #17663d) */
+const TLC={azure:'#2d63c4',crimson:'#e86a3c',emerald:'#17663d'};
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const XMARK=(x,y,c)=>`<path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+const DIAM=(x,y,c)=>`<path d="M${x} ${y-6}L${x+6} ${y}L${x} ${y+6}L${x-6} ${y}Z" fill="${c}" stroke="#f4e7c9" stroke-width="2"/>`;
+function drawTimeline(){
+  const fig=$('tlfig'),svg=$('tlsvg'),tip=$('tltip');if(!G||!G.tl||fig.offsetParent===null)return;
+  const S=G.tl.s.length?G.tl.s:[[0,0,0,0]],E=G.tl.e,W=fig.clientWidth,H=fig.clientHeight,narrow=W<520;
+  $('tlleg').innerHTML=ORDER.map(k=>`<span><i style="background:${TLC[k]}"></i>${ALLI[k].name}</span>`).join('')+
+    `<span><svg viewBox="-7 -7 14 14">${DIAM(0,0,'#6b4a22')}</svg>Island captured</span><span><svg viewBox="-7 -7 14 14">${XMARK(0,0,'#6b4a22')}</svg>Ship sunk</span>`;
+  const mL=narrow?34:44,mR=narrow?64:96,mT=22,mB=44,pw=Math.max(40,W-mL-mR),ph=Math.max(40,H-mT-mB);
+  const tEnd=Math.max(60,S[S.length-1][0]),maxV=Math.max(C.WIN,...S.map(r=>Math.max(r[1],r[2],r[3])));
+  const yMax=Math.ceil(maxV/250)*250,X=t=>mL+t/tEnd*pw,Y=v=>mT+ph-v/yMax*ph;
+  let g='';
+  for(let v=0;v<=yMax;v+=250){g+=`<line x1="${mL}" x2="${mL+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(42,25,12,${v===0?.35:.1})"/>`;if(!narrow||v%500===0)g+=`<text x="${mL-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5a4630">${v}</text>`}
+  g+=`<line x1="${mL}" x2="${mL+pw}" y1="${Y(C.WIN)}" y2="${Y(C.WIN)}" stroke="#2a190c" stroke-dasharray="5 4" opacity=".55"/><text x="${mL+4}" y="${Y(C.WIN)-5}" font-size="12" fill="#2a190c">Win ${C.WIN}</text>`;
+  const step=tEnd>360?(narrow?180:120):60;
+  for(let t=0;t<=tEnd+.1;t+=step)g+=`<text x="${X(t)}" y="${mT+ph+34}" text-anchor="middle" font-size="12" fill="#5a4630">${mmss(t)}</text>`;
+  for(const e of E)if(e[0]==='c'){const c=ORDER[e[3]];if(!c)continue;g+=`<line x1="${X(e[1])}" x2="${X(e[1])}" y1="${mT}" y2="${mT+ph}" stroke="${TLC[c]}" stroke-dasharray="3 4" opacity=".55"/>`}
+  ORDER.forEach((k,ix)=>{g+=`<polyline fill="none" stroke="${TLC[k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${S.map(r=>X(r[0]).toFixed(1)+','+Y(r[ix+1]).toFixed(1)).join(' ')}"/>`});
+  for(const e of E)if(e[0]==='c'){const c=ORDER[e[3]];if(c)g+=DIAM(X(e[1]),mT-10,TLC[c])}
+  for(const e of E)if(e[0]==='k'){const v=ORDER[e[3]];if(v)g+=XMARK(X(e[1]),mT+ph+14,TLC[v])}
+  const last=S[S.length-1],labs=ORDER.map((k,ix)=>({k,v:last[ix+1],y:Y(last[ix+1])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  for(const l of labs)g+=`<circle cx="${X(last[0])}" cy="${Y(l.v)}" r="4" fill="${TLC[l.k]}" stroke="#f4e7c9" stroke-width="2"/><text x="${X(last[0])+8}" y="${l.y+4}" font-size="12" font-weight="700" fill="#2a190c">${narrow?'':ALLI[l.k].name.split(' ')[0]+' '}${Math.floor(l.v)}</text>`;
+  g+=`<line id="tlx" x1="0" x2="0" y1="${mT}" y2="${mT+ph}" stroke="#2a190c" opacity="0" stroke-width="1"/><rect id="tlhit" x="${mL}" y="0" width="${pw}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const valAt=t=>{let b=S[0];for(const r of S){if(r[0]<=t)b=r;else break}return b};
+  const evText=e=>e[0]==='c'?`<span class="sw" style="background:${TLC[ORDER[e[3]]]}"></span>${esc(ALLI[ORDER[e[3]]].name)} took ${esc((G.islands[e[2]]||{}).name||'an island')}`
+    :`<span class="sw" style="background:${TLC[ORDER[e[3]]]||'#888'}"></span>${esc(e[2])} sunk${e[4]?' by '+esc(e[4]):''}`;
+  const hit=svg.querySelector('#tlhit'),xl=svg.querySelector('#tlx');
+  const move=ev=>{const r=svg.getBoundingClientRect(),px=clamp(ev.clientX-r.left,mL,mL+pw),t=(px-mL)/pw*tEnd,row=valAt(t);
+    const near=E.filter(e=>Math.abs(X(e[1])-px)<9).slice(0,4);
+    xl.setAttribute('x1',px);xl.setAttribute('x2',px);xl.setAttribute('opacity',.4);
+    tip.innerHTML=`<b>${mmss(t)}</b>`+ORDER.map((k,ix)=>`<div><span class="sw" style="background:${TLC[k]}"></span>${esc(ALLI[k].name)}: ${row[ix+1]}</div>`).join('')+near.map(e=>`<div>${mmss(e[1])} · ${evText(e)}</div>`).join('');
+    tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(px+12+tw>W?px-12-tw:px+12)+'px';tip.style.top='6px'};
+  hit.onpointermove=move;hit.onpointerdown=move;hit.onpointerleave=()=>{tip.hidden=true;xl.setAttribute('opacity',0)};
+  $('tltab').innerHTML=`<tr><th>Time</th>${ORDER.map(k=>`<th>${esc(ALLI[k].name)}</th>`).join('')}</tr>`+S.filter((r,i)=>i%2===0||i===S.length-1).map(r=>`<tr><td>${mmss(r[0])}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+
+    (E.length?`<tr><th>Time</th><th colspan="3" style="text-align:left">Event</th></tr>`+E.map(e=>`<tr><td>${mmss(e[1])}</td><td colspan="3" style="text-align:left">${evText(e)}</td></tr>`).join(''):'');
+}
+{const ro=new ResizeObserver(()=>{if(state==='over')drawTimeline()});ro.observe($('tlfig'))}
 function toTitle(){leaveNet();document.body.classList.remove('ingame');state='title';paused=false;$('hud').hidden=true;show('title');attract()}
 function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
 function toggle(id){if(state!=='play')return;const el=$(id),open=el.hidden;for(const o of['lb','map','upg'])$(o).hidden=true;el.hidden=!open;
@@ -1026,7 +1093,6 @@ function portKey(k){if(!player||player.dead)return;const i=islandAt(player);if(!
   if(k==='r'){if(i.owner===player.al)toggle('upg');return}
   if(act(k))return;
   if(k==='q'){i.owner===player.al?deposit(player,i):steal(player,i)}
-  else if(k==='e'&&i.owner===player.al)repair(player);
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
 
 function goLandscape(){if(!('ontouchstart' in window||navigator.maxTouchPoints>0))return;try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
@@ -1055,7 +1121,7 @@ addEventListener('keydown',e=>{
   if(k==='w'||k==='arrowup')player.sail=Math.min(3,player.sail+1);
   else if(k==='s'||k==='arrowdown')player.sail=Math.max(0,player.sail-1);
   else if(k===' ')doAbility();
-  else if(k==='q'||k==='e'||k==='r')portKey(k);
+  else if(k==='q'||k==='r')portKey(k);
   else if(k==='m')toggle('map');
   else if(k==='tab')toggle('lb');
 });
@@ -1208,7 +1274,7 @@ function hostMsg(id,m){
     else if(m.t==='x'&&!(s.dead>0)){const a=m.a;
       if(a==='fire')fire(s,m.v<0?-1:1);
       else if(a==='ab')useAbility(s);
-      else if(a==='q'||a==='e'){const i=islandAt(s);if(i){if(a==='q')i.owner===s.al?deposit(s,i):steal(s,i);else if(i.owner===s.al)repair(s)}}
+      else if(a==='q'){const i=islandAt(s);if(i)i.owner===s.al?deposit(s,i):steal(s,i)}
       else if(a==='buy'&&typeof m.v==='string')buy(s,m.v)}}
 }
 function dropConn(id){
@@ -1234,7 +1300,7 @@ function snap(){
   const m={t:'s',tm:+G.time.toFixed(2),p:ORDER.map(k=>Math.floor(G.pts[k])),
     is:G.islands.map(i=>[ORDER.indexOf(i.owner),+i.prog.toFixed(3),i.capBy?ORDER.indexOf(i.capBy):-1,i.contested?1:0]),
     sh:G.ships.map(s=>[s.id,Math.round(s.x),Math.round(s.y),+s.a.toFixed(3),Math.round(s.v),s.sail,Math.round(s.hp*10)/10,+Math.max(0,s.dead).toFixed(2),Math.floor(s.gold),
-      +s.shield.toFixed(2),+s.stealth.toFixed(2),+s.rlL.toFixed(2),+s.rlR.toFixed(2),+s.abCd.toFixed(2),s.kills,s.caps,s.deaths,UPG.map(u=>s.up[u.k]),s.killer?s.killer.id:0,s.name])};
+      +s.shield.toFixed(2),+s.stealth.toFixed(2),+s.rlL.toFixed(2),+s.rlR.toFixed(2),+s.abCd.toFixed(2),s.kills,s.caps,s.deaths,UPG.map(u=>s.up[u.k]),s.killer?s.killer.id:0,s.name,Math.floor(s.banked)])};
   if(G.crVer!==NET.crSent){NET.crSent=G.crVer;m.cr=G.crates.map(c=>[c.id,Math.round(c.x),Math.round(c.y),c.val])}
   if(NETEV.length)m.ev=NETEV.splice(0);
   return m;
@@ -1268,9 +1334,13 @@ function clientMsg(m){
     if(!player){toMenu('Joined a match without a ship. Try again.',true);return}
     NET.phases={};enterPlay()}
   else if(m.t==='s'){if(state==='play'&&G&&G.client)applySnap(m)}
-  else if(m.t==='end'){if(state==='play'&&G&&G.client)endGame(ORDER.includes(m.w)?m.w:null)}
+  else if(m.t==='end'){if(state==='play'&&G&&G.client){G.tl=cleanTl(m.tl);endGame(ORDER.includes(m.w)?m.w:null)}}
 }
 const num=v=>{v=+v;return isFinite(v)?v:0};
+function cleanTl(tl){const out={s:[],e:[]};if(!tl||typeof tl!=='object')return out;
+  if(Array.isArray(tl.s))out.s=tl.s.filter(Array.isArray).slice(0,400).map(r=>[num(r[0]),num(r[1]),num(r[2]),num(r[3])]);
+  if(Array.isArray(tl.e))out.e=tl.e.filter(Array.isArray).slice(0,600).map(r=>r[0]==='c'?['c',num(r[1]),num(r[2])|0,num(r[3])|0,num(r[4])|0]:['k',num(r[1]),cleanName(r[2]),num(r[3])|0,r[4]?cleanName(r[4]):'',num(r[5])|0]);
+  return out}
 function applySnap(m){
   G.time=num(m.tm);if(Array.isArray(m.p))ORDER.forEach((k,i)=>G.pts[k]=num(m.p[i]));
   if(Array.isArray(m.is))m.is.forEach((v,i)=>{const I=G.islands[i];if(!I||!Array.isArray(v))return;I.owner=ORDER[v[0]]||I.owner;I.prog=num(v[1]);I.capBy=v[2]>=0&&ORDER[v[2]]||null;I.contested=!!v[3]});
@@ -1279,7 +1349,7 @@ function applySnap(m){
     s.hp=num(r[6]);s.dead=num(r[7]);s.gold=num(r[8]);s.shield=num(r[9]);s.stealth=num(r[10]);s.rlL=num(r[11]);s.rlR=num(r[12]);s.abCd=num(r[13]);
     s.kills=num(r[14]);s.caps=num(r[15]);s.deaths=num(r[16]);
     if(Array.isArray(r[17])){const key=r[17].join(',');if(key!==s.upKey){s.upKey=key;UPG.forEach((u,i)=>s.up[u.k]=clamp(r[17][i]|0,0,u.max));s.st=stats(s);if(s===player&&!$('upg').hidden)renderUpg()}}
-    s.killer=r[18]?byId(num(r[18])):null;if(typeof r[19]==='string')s.name=cleanName(r[19]);
+    s.killer=r[18]?byId(num(r[18])):null;if(typeof r[19]==='string')s.name=cleanName(r[19]);s.banked=num(r[20]);
     if(wasDead&&!(s.dead>0)){s.x=s.tx;s.y=s.ty;s.a=s.ta;s.trail=[]}}
   if(Array.isArray(m.cr)){const ph={};for(const c of G.crates)ph[c.id]=c.ph;
     G.crates=m.cr.filter(Array.isArray).slice(0,400).map(c=>({id:num(c[0]),x:num(c[1]),y:num(c[2]),val:num(c[3]),ph:ph[num(c[0])]??rnd(0,TAU)}))}
@@ -1300,7 +1370,6 @@ function clientUpdate(dt){
     if(hit)G.balls.splice(i,1);else if(b.life<=0){G.balls.splice(i,1);part(b.x,b.y,'splash',6,{s0:10,s1:60,life:.7});sfx('splash',b.x,b.y)}}
   NET.sendT-=dt;
   if(NET.sendT<=0&&NET.conn){NET.sendT=.05;try{NET.conn.send({t:'i',tu:player.turn,ja:joy.active?joy.ang:null,sa:player.sail,fl:!!(mouse.l||touch.fl),fr:!!(mouse.r||touch.fr)})}catch(e){}}
-  if(keys.e){NET.eT-=dt;if(NET.eT<=0){NET.eT=.35;act('e')}}
   fxTick(dt);
 }
 function leaveNet(){
