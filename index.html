@@ -56,7 +56,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .card dt{font-weight:800}.card dd{margin:0}
 .card.sel{border-color:#fff;box-shadow:0 0 0 4px var(--gold),0 8px 20px rgba(0,0,0,.35);transform:translateY(-3px)}
 .selrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
-.musicbtn{color:#fff3d6}
 @media(max-width:640px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr}.card .nm{grid-column:1/-1}.card .flag{height:96px}.card .flag svg{width:76px;height:76px}}
 
 /* HUD */
@@ -137,12 +136,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .urow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:linear-gradient(#a26c3e,#7d4e2a);border:3px solid var(--edge);border-radius:5px;padding:20px 10px 8px;margin-top:16px;position:relative;color:#fff3d6}
 .urow .tg{position:absolute;top:-14px;left:10px;font:400 18px "Pirata One",serif;background:var(--parch);color:var(--ink);border:2px solid var(--edge);padding:0 10px;border-radius:3px}
 .urow b{font:400 22px "Pirata One",serif;display:block}
-.urow small{font-size:14px}.urow em{color:#7dff8a;font-style:normal;font-weight:800}
+.urow small{font-size:14px}.urow .mb{display:block;font-size:13px;font-weight:800;color:#e9cf8f;opacity:.75}.urow.maxed .mb{color:#7dff8a;opacity:1}.urow em{color:#7dff8a;font-style:normal;font-weight:800}
 .pips{display:flex;flex-direction:column-reverse;gap:2px}
 .pips i{width:30px;height:7px;background:rgba(0,0,0,.4);clip-path:polygon(0 100%,50% 0,100% 100%,82% 100%,50% 35%,18% 100%)}
 .pips i.on{background:#ffb35c}
 .urow .btn{font-size:21px;padding:6px 12px;display:flex;align-items:center;gap:6px}
 #upg .note{margin:10px 2px 0;font-size:14px;text-align:center}
+@media(min-width:1000px){#upg .frame{width:min(980px,96vw)}#urows{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
 #touch{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none}
 #tq button{height:44px;padding:0 14px;border-radius:6px;border:3px solid var(--edge);background:rgba(140,90,50,.92);color:#fff;font:400 18px "Pirata One",serif}
@@ -206,6 +206,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .tltable summary{cursor:pointer;font-size:14px;font-weight:700;margin-top:4px}.tltable table{border-collapse:collapse;font-size:13px;width:100%;margin-top:4px}.tltable td,.tltable th{padding:2px 6px;border-bottom:1px solid #e2cfa6;text-align:right}.tltable td:first-child,.tltable th:first-child{text-align:left}
 .scroll{overflow-x:auto}
 @media(max-height:500px){.fig.tlfig{min-height:160px}}
+.tut{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(8,40,52,.55)}
+.tut-card{position:relative;width:min(560px,100%);max-height:100%;overflow-y:auto;text-align:center;padding:16px 20px 16px;color:#fff3d6}
+.tut-card.fwd{animation:tutIn .28s ease-out}.tut-card.back{animation:tutBack .28s ease-out}
+@keyframes tutIn{from{opacity:0;transform:translateX(24px)}}@keyframes tutBack{from{opacity:0;transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.tut-card.fwd,.tut-card.back{animation:none}}
+.tut-skip{position:absolute;top:8px;right:10px;background:none;border:0;color:#ffe3a8;font:800 14px "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
+.tut-step{font-size:13px;font-weight:800;opacity:.8}
+.tut-art{height:170px;margin:6px 0 4px;border-radius:6px;border:3px solid var(--edge);background:#31d2de;overflow:hidden}
+.tut-art svg{width:100%;height:100%;display:block}
+.tut-title{margin:8px 0 4px;font:400 32px/1.1 "Pirata One",Georgia,serif;color:#f7d23a;text-shadow:0 2px 0 #5b3a08}
+.tut-body{margin:0 auto 12px;max-width:46ch;line-height:1.45;font-size:16px}.tut-body b{color:#ffe089}
+.tut-dots{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.tut-dots button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #ffe089;background:transparent;cursor:pointer}.tut-dots button.on{background:#ffe089}
+.tut-nav{display:flex;gap:10px}.tut-nav .btn{flex:1}
+@media(max-height:500px){.tut-card{padding:10px 14px}.tut-art{height:96px}.tut-title{font-size:22px;margin:4px 0 2px}.tut-body{font-size:13px;margin-bottom:6px}.tut-dots{margin-bottom:6px}.tut .btn{min-height:38px;padding:4px 12px;font-size:18px}}
 .proto{position:fixed;left:8px;bottom:6px;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:5;pointer-events:none}
 
 /* phones: landscape only */
@@ -279,8 +294,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
   <div id="corner">
     <button class="hb board" id="bLb">Ranks <small>Tab</small></button>
     <button class="hb board" id="bSnd" aria-label="Toggle sound effects">Sound</button>
-    <button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button>
-    <button class="hb board" id="bPause"><span class="pl">Pause</span> <small>Esc</small></button>
+        <button class="hb board" id="bPause"><span class="pl">Pause</span> <small>Esc</small></button>
   </div>
   <div id="help" class="board" title="Click to hide">
     <h3>Captain's orders</h3>
@@ -323,13 +337,13 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
   </div>
   <div id="dead" hidden><h2>Ye've been sunk!</h2><p id="deadT"></p></div>
   <div id="lb" class="modal" hidden><div class="board"><button class="x" data-close="lb" aria-label="Close">✕</button><h2>Leaderboards</h2><div class="lbg" id="lbg"></div></div></div>
-  <div id="upg" class="modal" hidden><div class="frame"><div class="ribbon">Upgrades</div><button class="x" data-close="upg" aria-label="Close">✕</button><div id="urows"></div><p class="note">Each level costs 50 → 75 → 100 → 150 gold. Level 4 needs a Coffers upgrade to carry 150. Upgrades last this match only; buy them inside a port yer alliance holds.</p></div></div>
+  <div id="upg" class="modal" hidden><div class="frame"><div class="ribbon">Upgrades</div><button class="x" data-close="upg" aria-label="Close">✕</button><div id="urows"></div><p class="note">Each level costs 50 → 75 → 100 → 150 gold. Level 4 needs a Coffers upgrade to carry 150. Max a track for a free bonus. Upgrades last this match only; buy them inside a port yer alliance holds.</p></div></div>
 </div>
 
 <div id="title" class="screen">
   <div class="sign board"><span class="rivet" style="left:8px;top:8px"></span><span class="rivet" style="right:8px;top:8px"></span><span class="rivet" style="left:8px;bottom:8px"></span><span class="rivet" style="right:8px;bottom:8px"></span><h1>Plunder</h1></div>
   <button class="btn" id="bPlay" style="font-size:40px;padding:12px 60px">Play!</button>
-<button class="hb board musicbtn ttl" aria-label="Music volume">Music <small>High</small></button>
+  <button class="btn small" id="bTut1">How to play</button>
   <p class="tag">Host a lobby and share the code, or join a friend's · fill empty slots with bots</p>
 </div>
 
@@ -341,7 +355,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
     <div class="or"><span>or join a crew</span></div>
     <div class="joinrow"><label class="sr" for="codeIn">Lobby code</label><input id="codeIn" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="bJoin">Join</button></div>
     <p id="menuMsg" class="msg" role="status"></p>
-    <div class="selrow"><button class="btn red small" id="bBack">Back</button><button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button></div>
+    <div class="selrow"><button class="btn red small" id="bBack">Back</button></div>
   </div>
 </div>
 
@@ -355,7 +369,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
     <div class="cols" id="cols"></div>
     <div class="lfoot">
       <div class="namebox"><label for="lname">Ship name</label><input id="lname" maxlength="18" autocomplete="off"></div>
-      <div class="selrow"><button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button><button class="btn red small" id="bLeave">Leave</button><button class="btn small" id="bFill">Fill with bots</button><button class="btn" id="bGo">Start</button></div>
+      <div class="selrow"><button class="btn red small" id="bLeave">Leave</button><button class="btn small" id="bFill">Fill with bots</button><button class="btn" id="bGo">Start</button></div>
     </div>
   </div>
 </div>
@@ -368,9 +382,10 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
       <tr><td>A / D</td><td>Turn left / right</td></tr>
       <tr><td>Left / right click</td><td>Fire port / starboard broadside (hold to keep firing)</td></tr>
       <tr><td>Space</td><td>Alliance ability</td></tr>
-      <tr><td>Q</td><td>Your port: bank all gold · Enemy port: steal 10 gold</td></tr>
+      <tr><td>Q</td><td>Your port: bank all gold · Enemy port: steal gold (Raiders upgrade steals more)</td></tr>
       <tr><td>R</td><td>Your port: open upgrades</td></tr>
       <tr><td>Repairs</td><td>Automatic inside your own island's ring; an enemy in the ring halts them</td></tr>
+      <tr><td>Capture</td><td>Have more ships in an enemy ring than its defenders for 10 s</td></tr>
       <tr><td>Hold Tab</td><td>Leaderboards (the sea chart is always in the top-left corner)</td></tr>
     </table>
     <table class="tch">
@@ -380,7 +395,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
       <tr><td>In yer ring</td><td>Bank, Upgrade; repairs are automatic</td></tr>
     </table>
     <p id="pauseNote" class="msg"></p>
-    <div class="selrow"><button class="hb board" id="bRanks2">Ranks</button><button class="hb board" id="bSnd2" aria-label="Toggle sound effects">Sound</button><button class="hb board musicbtn" aria-label="Music volume">Music <small>High</small></button><button class="hb board" id="bFull">Full screen</button><button class="hb board" id="bInput" aria-label="Control scheme">Controls <small>Auto</small></button></div>
+    <div class="selrow"><button class="hb board" id="bTut2">How to play</button><button class="hb board" id="bRanks2">Ranks</button><button class="hb board" id="bSnd2" aria-label="Toggle sound effects">Sound</button><button class="hb board" id="bFull">Full screen</button><button class="hb board" id="bInput" aria-label="Control scheme">Controls <small>Auto</small></button></div>
     <div class="selrow"><button class="btn red small" id="bQuit">Leave match</button><button class="btn" id="bResume">Resume</button></div>
   </div>
 </div>
@@ -397,6 +412,17 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
     </div>
     <div class="lbg" id="endLb" style="width:100%"></div>
     <div class="selrow"><button class="btn red small" id="bTitle">Leave</button><button class="btn" id="bAgain">Back to lobby</button></div>
+  </div>
+</div>
+<div id="tut" class="tut" hidden role="dialog" aria-modal="true" aria-label="How to play">
+  <div class="tut-card board">
+    <button class="tut-skip" type="button">Skip</button>
+    <div class="tut-step"></div>
+    <div class="tut-art"></div>
+    <h2 class="tut-title"></h2>
+    <p class="tut-body"></p>
+    <div class="tut-dots"></div>
+    <div class="tut-nav"><button class="btn red small tut-back" type="button">Back</button><button class="btn tut-next" type="button">Next</button></div>
   </div>
 </div>
 <div class="proto">Plunder prototype · online lobbies via PeerJS</div>
@@ -453,13 +479,15 @@ const ISL_DEF=[
   {id:'ruby',name:'Ruby Reef',home:'crimson',x:3350,y:3000}
 ];
 const UPG=[
-  {k:'speed',tag:'Sails',max:4,text:'+5% max speed',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
-  {k:'accel',tag:'Rigging',max:4,text:'+10% acceleration',fmt:s=>(s.accel/C.PXM).toFixed(1)+' m/s²'},
-  {k:'hp',tag:'Hull',max:4,text:'+15% max health',fmt:s=>Math.round(s.maxHp)+' HP'},
-  {k:'guns',tag:'Guns',max:3,text:'+1 cannon per side',fmt:s=>s.guns+' per side'},
-  {k:'reload',tag:'Powder crew',max:3,text:'−10% reload time',fmt:s=>s.reload.toFixed(2)+' s'},
-  {k:'coffers',tag:'Coffers',max:3,text:'+50% max gold held',fmt:s=>s.hold+' gold'}
+  {k:'speed',tag:'Sails',max:4,text:'+10% max speed',bonus:'+10% more max speed',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
+  {k:'accel',tag:'Rigging',max:4,text:'+10% acceleration',bonus:'+20% turning speed',fmt:s=>(s.accel/C.PXM).toFixed(1)+' m/s²'},
+  {k:'hp',tag:'Hull',max:4,text:'+15% max health',bonus:'repairs 50% faster in yer ring',fmt:s=>Math.round(s.maxHp)+' HP'},
+  {k:'guns',tag:'Guns',max:3,text:'+1 cannon per side',bonus:'cannonballs fly 20% farther',fmt:s=>s.guns+' per side'},
+  {k:'reload',tag:'Powder crew',max:3,text:'−10% reload time',bonus:'another −10% reload time',fmt:s=>s.reload.toFixed(2)+' s'},
+  {k:'coffers',tag:'Coffers',max:3,text:'+50% max gold held',bonus:'chests worth +25%',fmt:s=>s.hold+' gold'},
+  {k:'raid',tag:'Raiders',max:3,text:'Steal more per raid',bonus:'double gold from cannon hits',fmt:s=>s.steal+' gold per steal'}
 ];
+const STEAL=[10,15,30,50];   // gold taken per steal at Raiders level 0..3
 const NAMES=['Salty Meg','Barnacle Bill','One-Eyed Jack','Mad Morgan','Cutlass Kate','Bilge Rat Bob','Stormy Pete','Old Gristle','Captain Kelp','Sea Biscuit','Lady Scurvy','Davy Deckhand','Rum Runner','Iron Annie','Squid Lips','Gunpowder Gus','Black Bess','Peg-Leg Pam'];
 
 /* ---------- Emblems: shared by SVG cards and canvas ---------- */
@@ -518,7 +546,7 @@ for(let i=0;i<18;i++){let x,y,ok=false,tries=0;
 const SND={ctx:null,on:true,m:null,nb:null,
   init(){if(this.ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();this.m=this.ctx.createGain();this.m.gain.value=.45;this.m.connect(this.ctx.destination);
     const len=this.ctx.sampleRate*2,b=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=b.getChannelData(0);let last=0;
-    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=w*.6+last*3}this.nb=b;this.sea();MUS.init()}catch(e){this.ctx=null}},
+    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=w*.6+last*3}this.nb=b;this.sea()}catch(e){this.ctx=null}},
   noise(t,dur,f,q,vol,type){const c=this.ctx,s=c.createBufferSource();s.buffer=this.nb;const fl=c.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;fl.Q.value=q||1;
     const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(this.m);s.start(t,Math.random());s.stop(t+dur+.05)},
   tone(t,f1,f2,dur,vol,type){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
@@ -537,98 +565,6 @@ const SND={ctx:null,on:true,m:null,nb:null,
     s.connect(f);f.connect(g);g.connect(this.m);s.start();l.start()}
 };
 function sfx(kind,x,y){if(!SND.ctx)return;const d=Math.hypot(x-cam.x,y-cam.y);SND.play(kind,clamp(1-d/1300,0,1))}
-/* ---------- Music: original tunes written as note data, played by Web Audio synth voices ----------
-   Melody bars are "NOTE:steps" tokens ("-" = rest). One step is an eighth note in the 6/8 tunes, a sixteenth in the battle tune. */
-const SONGS={
-  title:{step:.19,steps:6,
-    lead:{wave:'sawtooth',cut:2000,vol:.09,vib:4,sus:.6,rel:.1},bass:{wave:'triangle',vol:.2,sus:.5,rel:.08},stab:{wave:'square',cut:1400,vol:.03,sus:.3,rel:.05},
-    mel:['A4:2 D5:1 D5:2 E5:1','F5:2 E5:1 D5:2 C5:1','A4:2 D5:1 F5:2 A5:1','G5:3 E5:3','F5:2 G5:1 A5:2 F5:1','E5:2 D5:1 C5:2 A4:1','Bb4:2 C5:1 D5:2 E5:1','D5:6',
-         'D5:1 E5:1 F5:1 G5:2 F5:1','E5:2 C5:1 G4:3','C5:1 D5:1 E5:1 F5:2 E5:1','D5:2 A4:1 F4:3','F5:2 F5:1 E5:2 D5:1','C5:2 D5:1 E5:3','A5:2 G5:1 F5:2 E5:1','D5:3 -:3'],
-    ch:['Dm','Dm','Dm','C','F','C','Bb','Dm','Dm','C','C','Dm','Bb','C','A','Dm'],
-    bassPat:[[0,0,3],[3,-5,3]],stabAt:[2,5],
-    dr:{k:'x..x..',h:'.xx.xx',t:'...x..'}},
-  sail:{step:.26,steps:6,
-    lead:{wave:'triangle',cut:3000,vol:.13,vib:3,att:.02,sus:.5,rel:.3},bass:{wave:'sine',vol:.17,att:.05,sus:.8,rel:.2},arp:{wave:'triangle',cut:2500,vol:.04,sus:.2,rel:.2},
-    mel:['D5:3 A4:3','B4:2 A4:1 F#4:3','G4:2 A4:1 B4:2 D5:1','A4:6','D5:3 E5:3','F#5:2 E5:1 D5:3','B4:2 A4:1 G4:2 E4:1','D4:6',
-         '','','','','F#5:3 E5:3','D5:2 B4:1 A4:3','G4:2 B4:1 A4:2 E4:1','D4:6'],
-    ch:['D','D','G','A','D','Bm','G','D','D','Bm','G','A','D','Bm','Em','D'],
-    bassPat:[[0,0,6]],arpPat:[0,1,2,3,2,1],
-    dr:{k:'x.....',h:'..x..x'}},
-  battle:{step:.1,steps:16,
-    lead:{wave:'square',cut:2600,vol:.06,sus:.4,rel:.05},bass:{wave:'sawtooth',cut:700,vol:.12,sus:.5,rel:.04},
-    mel:['D5:2 -:1 D5:1 F5:2 D5:2 A5:3 G5:1 F5:2 E5:2','F5:2 E5:2 D5:2 C5:2 D5:4 -:4','Bb4:2 D5:2 F5:2 Bb5:2 A5:3 G5:1 F5:4','G5:2 E5:2 C5:2 E5:2 G5:4 C6:4',
-         'D5:2 -:1 D5:1 F5:2 D5:2 A5:3 G5:1 F5:2 E5:2','F5:2 G5:2 A5:2 F5:2 D5:4 -:4','Bb5:3 A5:1 G5:2 F5:2 E5:2 F5:2 G5:4','A5:4 E5:2 C#5:2 A4:8'],
-    ch:['Dm','Dm','Bb','C','Dm','Dm','Bb','A'],
-    bassPat:[[0,0,2],[2,0,2],[4,12,2],[6,0,2],[8,0,2],[10,0,2],[12,12,2],[14,7,2]],
-    dr:{k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'},fill:{bar:7,s:'....x.......xxxx'}},
-  victory:{step:.11,once:true,lead:{wave:'square',cut:3000,vol:.08,sus:.6,rel:.2},bass:{wave:'triangle',vol:.2,sus:.7,rel:.3},
-    mel:'A4:1 D5:1 F#5:1 A5:3 -:1 F#5:1 A5:1 D6:8',bassNotes:[[0,'D3',6],[7,'A2',2],[9,'D3',8]],chordAt:[[0,'D'],[9,'D']]},
-  defeat:{step:.2,once:true,lead:{wave:'triangle',cut:2000,vol:.12,vib:5,sus:.6,rel:.4},bass:{wave:'sine',vol:.2,sus:.8,rel:.5},
-    mel:'A4:2 G4:2 F4:2 E4:2 D4:8',bassNotes:[[0,'D3',8],[8,'D2',8]],chordAt:[[8,'Dm']]}
-};
-const CHORDS={Dm:['D','F','A'],D:['D','F#','A'],C:['C','E','G'],F:['F','A','C'],Bb:['Bb','D','F'],A:['A','C#','E'],Bm:['B','D','F#'],G:['G','B','D'],Em:['E','G','B']};
-const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const pcOf=n=>(PC[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0)+12)%12;
-const midiOf=n=>{const m=/^([A-G])([#b]?)(-?\d)$/.exec(n);return m?12*(+m[3]+1)+pcOf(m[1]+m[2]):null};
-const hz=m=>440*Math.pow(2,(m-69)/12);
-function parseBar(str){const ev=[];let st=0;for(const tok of(str||'').trim().split(/\s+/)){if(!tok)continue;const[n,d]=tok.split(':');const dur=+d||1;if(n!=='-')ev.push([st,midiOf(n),dur]);st+=dur}return ev}
-const chordTones=name=>(CHORDS[name]||CHORDS.D).map(pcOf);
-const bassRoot=name=>40+((chordTones(name)[0]-4+12)%12);
-const tone4=pc=>60+pc;
-for(const S of Object.values(SONGS)){
-  if(S.once){S.ev=parseBar(S.mel);continue}
-  S.ev=S.mel.map((m,bi)=>{const out=[];const ct=chordTones(S.ch[bi]),root=bassRoot(S.ch[bi]);
-    for(const e of parseBar(m))out.push(['lead',...e]);
-    for(const[st,off,d]of S.bassPat)out.push(['bass',st,root+off,d]);
-    if(S.stabAt)for(const st of S.stabAt)for(const pc of ct)out.push(['stab',st,tone4(pc),1]);
-    if(S.arpPat){const tones=[tone4(ct[0]),tone4(ct[1])+(ct[1]<ct[0]?12:0),tone4(ct[2])+(ct[2]<ct[0]?12:0),tone4(ct[0])+12];S.arpPat.forEach((ix,st)=>out.push(['arp',st,tones[ix],1]))}
-    const dr=S.fill&&S.fill.bar===bi?{...S.dr,...S.fill}:S.dr;
-    for(const kind of['k','s','h','t'])if(dr[kind])[...dr[kind]].forEach((c,st)=>{if(c==='x')out.push([kind,st])});
-    return out})}
-
-const MUS={g:null,cur:null,want:null,bar:0,step:0,next:0,jingleEnd:0,combat:-1e9,levels:[.7,.35,0],li:0,
-  init(){if(this.g||!SND.ctx)return;this.g=SND.ctx.createGain();this.g.connect(SND.ctx.destination);this.setLevel(this.li);setInterval(()=>this.tick(),40)},
-  setLevel(i){this.li=i;if(this.g)this.g.gain.value=this.levels[i]*.55;
-    const lbl=['High','Low','Off'][i];for(const b of document.querySelectorAll('.musicbtn small'))b.textContent=lbl;
-    try{localStorage.setItem('plunder-music',String(i))}catch(e){}},
-  cycle(){SND.init();this.init();this.setLevel((this.li+1)%3)},
-  setWant(n){this.want=n},
-  tick(){const c=SND.ctx;if(!c||!this.g)return;const now=c.currentTime;
-    if(this.next<now-.1)this.next=now+.05;
-    if(now<this.jingleEnd)return;
-    if(this.levels[this.li]===0){this.cur=null;this.step=0;this.next=now+.05;return}
-    while(this.next<now+.15){
-      if(this.step===0&&this.want!==this.cur){this.cur=this.want;this.bar=0}
-      const S=SONGS[this.cur];if(!S||S.once){this.next=now+.05;this.step=0;return}
-      for(const e of S.ev[this.bar])if(e[1]===this.step)this.hit(S,e,this.next);
-      this.next+=S.step;if(++this.step>=S.steps){this.step=0;this.bar=(this.bar+1)%S.ev.length}}},
-  hit(S,e,t){const k=e[0];
-    if(k==='lead'||k==='bass'||k==='stab'||k==='arp'){const o=S[k];if(o)this.voice(t,hz(e[2]),e[3]*S.step*(k==='lead'?.92:.98),o)}
-    else this.drum(k,t)},
-  jingle(name){const S=SONGS[name],c=SND.ctx;if(!S||!c||!this.g)return;this.cur=null;this.want=null;this.step=0;
-    if(this.levels[this.li]===0)return;const t0=c.currentTime+.08;let end=0;
-    for(const[st,m,d]of S.ev){this.voice(t0+st*S.step,hz(m),d*S.step*.95,S.lead);end=Math.max(end,(st+d)*S.step)}
-    for(const[st,n,d]of S.bassNotes)this.voice(t0+st*S.step,hz(midiOf(n)),d*S.step,S.bass);
-    for(const[st,ch]of S.chordAt)for(const pc of chordTones(ch))this.voice(t0+st*S.step,hz(tone4(pc)),8*S.step,{wave:'triangle',cut:2500,vol:.05,sus:.6,rel:.4});
-    this.jingleEnd=t0+end+1.2},
-  voice(t,f,dur,o){const c=SND.ctx,osc=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();
-    osc.type=o.wave;osc.frequency.setValueAtTime(f,t);fl.type='lowpass';fl.frequency.value=o.cut||5000;
-    const a=o.att||.01,r=o.rel||.08,end=t+Math.max(dur,a+.02);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol,t+a);g.gain.exponentialRampToValueAtTime(Math.max(.0005,o.vol*(o.sus??.5)),end);g.gain.linearRampToValueAtTime(0,end+r);
-    if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=o.vib;l.connect(lg);lg.connect(osc.frequency);l.start(t);l.stop(end+r+.05)}
-    osc.connect(fl);fl.connect(g);g.connect(this.g);osc.start(t);osc.stop(end+r+.05)},
-  drum(k,t){const c=SND.ctx;
-    if(k==='k'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
-      g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+.3);return}
-    const s=c.createBufferSource();s.buffer=SND.nb;const f=c.createBiquadFilter(),g=c.createGain();
-    const cfg={s:['bandpass',1800,.8,.22,.16],h:['highpass',7000,1,.05,.04],t:['bandpass',8000,2,.08,.1]}[k];if(!cfg)return;
-    f.type=cfg[0];f.frequency.value=cfg[1];f.Q.value=cfg[2];g.gain.setValueAtTime(cfg[3],t);g.gain.exponentialRampToValueAtTime(.001,t+cfg[4]);
-    s.connect(f);f.connect(g);g.connect(this.g);s.start(t,Math.random());s.stop(t+cfg[4]+.02)}
-};
-try{const v=+localStorage.getItem('plunder-music');if(v>=0&&v<=2)MUS.li=v}catch(e){}
-const markCombat=()=>{MUS.combat=performance.now()};
-/* which tune should play right now */
-let musT=0;
 const WHEEL={max:120,speed:300,back:6};let wheelDeg=0;
 function wheelTick(dt){if(state!=='play'||!player)return;const t=player.dead>0?0:player.turn||0;
   if(Math.abs(t)>.05){const tgt=t*WHEEL.max,d=tgt-wheelDeg,stp=WHEEL.speed*Math.abs(t)*dt;wheelDeg+=Math.abs(d)<stp?d:Math.sign(d)*stp}
@@ -642,15 +578,6 @@ function sailPath(f){const{L,R,yb,inset}=SAIL,top=yb-(6+80*f),mid=(top+yb)/2,c=1
 function sailTick(dt){if(state!=='play'||!player)return;const t=player.dead>0?0:clamp(player.v/player.st.maxSpeed,0,1);sailF+=(t-sailF)*Math.min(1,dt*12);
   const p=sailPath(sailF);$('sailcloth').setAttribute('d',p.d);const sp=$('sailspar');sp.setAttribute('x',SAIL.L+2);sp.setAttribute('y',(p.top-5).toFixed(1));sp.setAttribute('width',SAIL.R-SAIL.L-4)}
 document.getElementById('sailghost').setAttribute('d',sailPath(1).d);
-function musicTick(dt){
-  musT-=dt;if(musT>0)return;musT=.4;
-  if(state==='title'||state==='menu'||state==='lobby'){MUS.setWant('title');return}
-  if(state!=='play'||!G||!player){MUS.setWant(null);return}
-  if(!(player.dead>0)){
-    for(const s of G.ships)if(!(s.dead>0)&&s.al!==player.al&&!(s.stealth>0)&&Math.hypot(s.x-player.x,s.y-player.y)<650){markCombat();break}
-    if(G.islands.some(i=>i.owner===player.al&&i.capBy&&i.prog>.02))markCombat()}
-  MUS.setWant(performance.now()-MUS.combat<6000?'battle':'sail');
-}
 
 
 /* ---------- State ---------- */
@@ -660,21 +587,28 @@ const cam={x:C.WORLD/2,y:C.WORLD/2,z:1,follow:null,ft:0};
 const keys={},mouse={l:false,r:false},touch={fl:false,fr:false},joy={id:null,cx:0,cy:0,ang:0,active:false};
 let helpT=0,hudT=0,lbT=0,miniT=0;
 
-function stats(s){const u=s.up,a=s.al;return{
-  maxSpeed:C.BASE.speed*(1+.05*u.speed)*(a==='azure'?1.1:1),
+/* maxing a track ("full") adds a small free bonus on top */
+function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;return{
+  maxSpeed:C.BASE.speed*(1+.10*u.speed+(full('speed')?.10:0))*(a==='azure'?1.1:1),
   accel:C.BASE.accel*(1+.10*u.accel),
+  turn:full('accel')?1.2:1,
   maxHp:C.BASE.hp*(1+.15*u.hp)*(a==='emerald'?1.2:1),
+  heal:full('hp')?1.5:1,
   guns:C.BASE.guns+u.guns,
-  reload:C.BASE.reload*(1-.10*u.reload),
+  range:full('guns')?1.2:1,
+  reload:C.BASE.reload*(1-.10*u.reload-(full('reload')?.10:0)),
   dmg:C.BASE.dmg*(a==='crimson'?1.1:1),
-  hold:Math.round(C.BASE.hold*(1+.5*u.coffers))}}
+  hold:Math.round(C.BASE.hold*(1+.5*u.coffers)),
+  chest:full('coffers')?1.25:1,
+  steal:STEAL[u.raid],
+  hitGold:full('raid')?2:1}}
 /* every gold gain goes through here so the hold cap applies; returns what actually fit */
 function addGold(s,amt){const room=Math.max(0,s.st.hold-s.gold),g=Math.min(amt,room);s.gold+=g;
   if(g<amt&&s.human&&s.fullT<=0){s.fullT=1.5;fx('full',s.id)}return g}
 /* kind: 'me' (this device's ship), 'remote' (another player, host side), 'bot', 'view' (client-side mirror) */
 function makeShip(name,al,kind){
   const isPlayer=kind==='me';
-  const s={id:++uid,name,al,isPlayer,throttle:null,remote:kind==='remote',human:kind==='me'||kind==='remote',peer:null,inp:{tu:0,ja:null,sa:0,fl:false,fr:false},x:0,y:0,a:0,v:0,sail:0,turn:0,up:{speed:0,accel:0,hp:0,guns:0,reload:0,coffers:0},fullT:0,spent:0,
+  const s={id:++uid,name,al,isPlayer,throttle:null,remote:kind==='remote',human:kind==='me'||kind==='remote',peer:null,inp:{tu:0,ja:null,sa:0,fl:false,fr:false},x:0,y:0,a:0,v:0,sail:0,turn:0,up:{speed:0,accel:0,hp:0,guns:0,reload:0,coffers:0,raid:0},fullT:0,spent:0,
     gold:0,banked:0,healAcc:0,healT:1,kills:0,caps:0,deaths:0,dead:0,rlL:0,rlR:0,abCd:0,shield:0,stealth:0,repCd:0,stealCd:0,trail:[],trailT:0,flash:0,dmgF:null,killer:null};
   s.st=stats(s);s.hp=s.st.maxHp;
   if(kind==='bot')s.bot=newBrain();
@@ -721,11 +655,11 @@ const byId=id=>(G&&G.ships.find(s=>s.id===id))||null;
 const isMe=id=>!!player&&player.id===id;
 function fx(...e){FX[e[0]](...e.slice(1));if(NET&&NET.role==='host'&&NET.conns.size&&state==='play')NETEV.push(e)}
 const FX={
-  b(x,y,vx,vy,ai){if(G.client)G.balls.push({x,y,vx,vy,life:C.BALL_LIFE,al:ORDER[ai]});const n=Math.hypot(vx,vy)||1;part(x+vx/n*6,y+vy/n*6,'smoke',3,{s0:10,s1:40,vx:vx/n*60,vy:vy/n*60,life:.8})},
+  b(x,y,vx,vy,ai,lf){if(G.client)G.balls.push({x,y,vx,vy,life:C.BALL_LIFE*(lf||1),al:ORDER[ai]});const n=Math.hypot(vx,vy)||1;part(x+vx/n*6,y+vy/n*6,'smoke',3,{s0:10,s1:40,vx:vx/n*60,vy:vy/n*60,life:.8})},
   boom(x,y){sfx('boom',x,y)},
   h(tid,amt,blocked,sid){const t=byId(tid);if(!t)return;
     if(blocked){if(isMe(tid)||isMe(sid))float(t.x,t.y-34,'Blocked','#b8ffd0',16);return}
-    t.flash=.15;if(isMe(tid)||isMe(sid))markCombat();
+    t.flash=.15;
     if(t.dmgF&&t.dmgF.life>.95&&G.floats.includes(t.dmgF)){t.dmgF.val+=amt;t.dmgF.text='-'+Math.round(t.dmgF.val)}else{t.dmgF=float(t.x,t.y-30,'-'+Math.round(amt),isMe(tid)?'#ff9c8f':'#ffffff',20);t.dmgF.val=amt}
     if(isMe(sid))part(t.x,t.y,'spark',3,{s0:30,s1:80});
     part(t.x,t.y,'wood',4,{s0:30,s1:110});sfx('hit',t.x,t.y)},
@@ -751,15 +685,15 @@ function fire(s,side){
   for(let i=0;i<n;i++){const off=n===1?0:(-1+2*i/(n-1))*22;const px=s.x+hx*off+nx*13,py=s.y+hy*off+ny*13;
     const sp=C.BALL_SPEED*rnd(.95,1.05),spr=rnd(-.04,.04);
     const vx=(nx+hx*spr)*sp+hx*s.v*.6,vy=(ny+hy*spr)*sp+hy*s.v*.6;
-    G.balls.push({x:px,y:py,vx,vy,life:C.BALL_LIFE,owner:s,dmg:s.st.dmg});G.stat.shots++;
-    fx('b',Math.round(px),Math.round(py),Math.round(vx),Math.round(vy),ORDER.indexOf(s.al))}
+    G.balls.push({x:px,y:py,vx,vy,life:C.BALL_LIFE*s.st.range,owner:s,dmg:s.st.dmg});G.stat.shots++;
+    fx('b',Math.round(px),Math.round(py),Math.round(vx),Math.round(vy),ORDER.indexOf(s.al),s.st.range)}
   s.stealth=0;fx('boom',Math.round(s.x),Math.round(s.y));
 }
 function damage(t,amt,src){
   if(t.dead)return;
   if(t.shield>0){fx('h',t.id,0,1,src?src.id:0);return}
   t.hp-=amt;t.killer=src;
-  if(src&&src.al!==t.al)addGold(src,Math.round(amt*C.GOLD_PER_DMG));
+  if(src&&src.al!==t.al)addGold(src,Math.round(amt*C.GOLD_PER_DMG*src.st.hitGold));
   fx('h',t.id,Math.round(amt*10)/10,0,src?src.id:0);
   if(t.hp<=0)sink(t,src);
 }
@@ -787,7 +721,7 @@ function deposit(s,i){const g=Math.floor(s.gold);if(g<=0||i.owner!==s.al)return;
   checkWin()}
 function steal(s,i){if(s.stealCd>0||i.owner===s.al)return;s.stealCd=1;
   const room=Math.floor(s.st.hold-s.gold);if(room<=0){addGold(s,1);return}
-  const amt=Math.min(10,Math.floor(G.pts[i.owner]),room);
+  const amt=Math.min(s.st.steal,Math.floor(G.pts[i.owner]),room);
   if(amt<=0){if(s.human)fx('st',s.id,0);return}
   addGold(s,amt);G.pts[i.owner]-=amt;if(s.human)fx('st',s.id,amt)}
 const upCost=(s,k)=>C.UPG_COST[s.up[k]];
@@ -855,7 +789,7 @@ function shipPhysics(s,dt){
     s.sail=s.v<4?0:Math.min(3,Math.ceil(s.v/mx*3-.05))}
   else{const tgt=s.st.maxSpeed*s.sail/3;
     s.v=s.v<tgt?Math.min(tgt,s.v+s.st.accel*dt):Math.max(tgt,s.v-s.st.accel*1.5*dt)}
-  const tr=C.TURN*(.4+.6*clamp(s.v/(C.BASE.speed*.5),0,1));
+  const tr=C.TURN*s.st.turn*(.4+.6*clamp(s.v/(C.BASE.speed*.5),0,1));
   s.a=wrapA(s.a+s.turn*tr*dt);s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;
   for(const i of G.islands){const dx=s.x-i.x,dy=s.y-i.y,d=Math.hypot(dx,dy)||1;if(d<C.LAND_R){s.x=i.x+dx/d*C.LAND_R;s.y=i.y+dy/d*C.LAND_R;s.v=Math.max(0,s.v-500*dt)}}
   {const ad=arenaD(s),lim=ARENA.r-40;if(ad>lim){s.x=ARENA.x+(s.x-ARENA.x)/ad*lim;s.y=ARENA.y+(s.y-ARENA.y)/ad*lim;s.v=Math.max(0,s.v-400*dt)}}
@@ -896,20 +830,24 @@ function update(dt){
   G.crateT-=dt;if(G.crateT<=0){G.crateT=C.CRATE_EVERY;if(G.crates.length<C.CRATES)spawnCrate()}
   {let moved=false;for(const c of G.crates)if(whirl(c,dt,false))moved=true;if(moved)G.crVer++}
   for(let k=G.crates.length-1;k>=0;k--){const c=G.crates[k];for(const s of S){if(s.dead)continue;if(Math.abs(s.x-c.x)<30&&Math.abs(s.y-c.y)<30){
-    const got=addGold(s,c.val);if(got<=0)continue;c.val-=got;G.crVer++;if(c.val<=0)G.crates.splice(k,1);if(s.human)fx('c',s.id,Math.round(c.x),Math.round(c.y),got);break}}}
+    const got=addGold(s,Math.round(c.val*s.st.chest));if(got<=0)continue;c.val=Math.max(0,c.val-Math.ceil(got/s.st.chest));G.crVer++;if(c.val<=0)G.crates.splice(k,1);if(s.human)fx('c',s.id,Math.round(c.x),Math.round(c.y),got);break}}}
   // hotspots
   for(const i of G.islands){const cnt={azure:0,crimson:0,emerald:0};
     for(const s of S)if(!s.dead&&Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R)cnt[s.al]++;
-    const others=ORDER.filter(k=>k!==i.owner&&cnt[k]>0),ownerHere=cnt[i.owner]>0;i.contested=false;
-    if(others.length===1&&!ownerHere){const c=others[0];
+    /* capture rule: the attacking alliance with the most ships captures if it outnumbers the defenders
+       AND every other attacker; any tie for the lead pauses the capture. Enemies in a defended ring stop repairs. */
+    const others=ORDER.filter(k=>k!==i.owner&&cnt[k]>0),own=cnt[i.owner];
+    i.contested=others.length>0&&own>0;
+    let lead=null;if(others.length){const top=others.slice().sort((a,b)=>cnt[b]-cnt[a]);if(cnt[top[0]]>own&&(top.length<2||cnt[top[0]]>cnt[top[1]]))lead=top[0]}
+    i.blocked=others.length>0&&!lead;
+    if(lead){const c=lead,edge=cnt[c]-Math.max(own,others.length>1?cnt[others.filter(k=>k!==c).sort((a,b)=>cnt[b]-cnt[a])[0]]:0);
       if(i.capBy!==c){if(i.prog>0){i.prog=Math.max(0,i.prog-dt/C.CAP_TIME*2)}if(i.prog<=0){i.capBy=c;i.prog=0}}
-      else i.prog+=dt/C.CAP_TIME*(1+.25*(cnt[c]-1));
+      else i.prog+=dt/C.CAP_TIME*(1+.25*(edge-1));
       if(i.capBy===c&&i.prog>=1)capture(i,c)}
-    else if(others.length&&(ownerHere||others.length>1))i.contested=true;
-    else{i.prog=Math.max(0,i.prog-dt/C.CAP_TIME*.5);if(i.prog<=0)i.capBy=null}
+    else if(!others.length){i.prog=Math.max(0,i.prog-dt/C.CAP_TIME*.5);if(i.prog<=0)i.capBy=null}
     if(state==='play'&&i.capBy&&i.prog>.05&&!i.warned){i.warned=true;fx('ua',G.islands.indexOf(i),ORDER.indexOf(i.capBy),ORDER.indexOf(i.owner))}
     if(!i.capBy)i.warned=false;
-    if(!i.contested)for(const s of S)if(!s.dead&&s.al===i.owner&&s.hp<s.st.maxHp&&Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R){const h=Math.min(s.st.maxHp-s.hp,C.HEAL*s.st.maxHp*dt);s.hp+=h;s.healAcc+=h}
+    if(!i.contested)for(const s of S)if(!s.dead&&s.al===i.owner&&s.hp<s.st.maxHp&&Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R){const h=Math.min(s.st.maxHp-s.hp,C.HEAL*s.st.heal*s.st.maxHp*dt);s.hp+=h;s.healAcc+=h}
     if(i.owner!==i.home){const mem=S.filter(s=>!s.dead&&s.al===i.owner);for(const s of mem)addGold(s,C.HOT_INCOME*dt/mem.length)}}
   fxTick(dt);
 }
@@ -998,8 +936,9 @@ function drawIslandLabels(i,v){
   if(!player||player.dead||islandAt(player)!==i)return;
   const lines=[];
   if(i.owner===player.al){if(!TOUCH)lines.push('[Q] Drop Off All Gold','[R] Upgrade Yer Vessel');
+    if(i.capBy&&i.capBy!==player.al&&i.prog>0&&!i.blocked)lines.push(`Being captured! ${Math.floor(i.prog*100)}%`);
     lines.push(i.contested?'Contested! Repairs halted':player.hp<player.st.maxHp-.5?`Repairing +${Math.round(C.HEAL*player.st.maxHp*10)/10} HP/s`:'Hull fully repaired')}
-  else{if(!TOUCH)lines.push('[Q] Steal 10 Gold');lines.push(i.contested?'Contested! Capture paused':i.capBy===player.al?`Capturing… ${Math.floor(i.prog*100)}%`:'Hold the ring to capture')}
+  else{if(!TOUCH)lines.push(`[Q] Steal ${player.st.steal} Gold`);lines.push(i.blocked?'Not enough ships! Capture paused':i.capBy===player.al?`Capturing… ${Math.floor(i.prog*100)}%`:'Outnumber the defenders to capture')}
   lines.forEach((t,k)=>plate(i.x+60,i.y+60+k*34,t,21))
 }
 function hullPath(){ctx.beginPath();ctx.moveTo(35,0);ctx.quadraticCurveTo(27,-14,4,-14);ctx.lineTo(-26,-12);ctx.quadraticCurveTo(-33,-11,-33,0);ctx.quadraticCurveTo(-33,11,-26,12);ctx.lineTo(4,14);ctx.quadraticCurveTo(27,14,35,0);ctx.closePath()}
@@ -1125,7 +1064,7 @@ function hud(){
 }
 function renderUpg(){const p=player;$('urows').innerHTML=UPG.map(u=>{const lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
   const nx={...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}};
-  return `<div class="urow"><span class="tg">${u.tag}</span><div><b>${u.text}</b><small>${u.fmt(p.st)}${maxed?' · maxed':` → <em>${u.fmt(stats(nx))}</em>`}</small></div>
+  return `<div class="urow${maxed?' maxed':''}"><span class="tg">${u.tag}</span><div><b>${u.text}</b><small>${u.fmt(p.st)}${maxed?' · maxed':` → <em>${u.fmt(stats(nx))}</em>`}</small><span class="mb">${maxed?'★ Max bonus: ':'Max bonus: '}${u.bonus}</span></div>
   <div class="pips">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div>
   <button class="btn" data-buy="${u.k}" ${maxed||p.gold<cost?'disabled':''}>${maxed?'Max':cost+' <i class="coin"></i>'}</button></div>`}).join('')}
 const upLv=s=>UPG.reduce((t,u)=>t+s.up[u.k],0);
@@ -1163,6 +1102,62 @@ function drawMini(){
   m.font=`700 ${10*dd}px "Alegreya Sans",sans-serif`;m.textAlign='center';m.textBaseline='top';m.fillStyle='#6b4a22';m.fillText('N',R,2*dd);
 }
 
+/* ---------- Tutorial slideshow (like ClickBots): first visit opens it, "How to play" reopens it ---------- */
+const TUT_KEY='plunder_tutorial_seen';
+const SHIP_SVG=(x,y,sc,rot,sail)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><path d="M35 0Q27-14 4-14L-26-12Q-33-11-33 0Q-33 11-26 12L4 14Q27 14 35 0Z" fill="#d99a72" stroke="#7f4b2c" stroke-width="2.4"/><path d="M26.6 0Q20.5-9.8 3-9.8L-19.8-8.4Q-25-7.7-25 0Q-25 7.7-19.8 8.4L3 9.8Q20.5 9.8 26.6 0Z" fill="#efc39a"/><rect x="9" y="-19" width="7" height="38" rx="3" fill="${sail}"/><rect x="-15" y="-19" width="7" height="38" rx="3" fill="${sail}"/></g>`;
+const CHEST=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-8" width="16" height="16" fill="#8a5a2f" stroke="#4e3014" stroke-width="2"/><circle r="5" fill="#f2c230"/></g>`;
+const KEY=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="-15" y="-15" width="30" height="30" rx="5" fill="#fff3d6" stroke="#6b4021" stroke-width="2.5"/><text y="7" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="800" font-size="18" fill="#2a190c">${t}</text></g>`;
+const TXT=(x,y,t,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Pirata One,Georgia,serif" font-size="${sz||18}" fill="${c||'#fff'}" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke">${t}</text>`;
+const TEMB=(k,x,y,sz)=>emblemSVG(k,'#fff').replace('<svg ',`<svg x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" `);
+const TUT=[
+  {title:'Welcome, captain',
+   art:()=>`<svg viewBox="0 0 320 160">${ORDER.map((k,i)=>`<circle cx="${70+i*90}" cy="66" r="40" fill="${ALLI[k].ui}" stroke="#fff3d6" stroke-width="3"/>${TEMB(k,70+i*90,66,52)}${TXT(70+i*90,134,ALLI[k].name.split(' ')[0],18)}`).join('')}</svg>`,
+   body:()=>`Three alliances fight over one sea. <b>Bank gold</b> at yer alliance's islands to fill its bar: first to <b>${C.WIN}</b> wins, or whoever leads when the 10-minute timer runs out.`},
+  {title:'Sail and steer',
+   art:()=>TOUCH?`<svg viewBox="0 0 320 160"><circle cx="80" cy="84" r="46" fill="rgba(10,40,55,.25)" stroke="#fff" stroke-width="3"/><circle cx="96" cy="64" r="20" fill="#2350a8" stroke="#fff" stroke-width="3"/>${SHIP_SVG(220,84,1.3,-35,'#2d6fd1')}<path d="M120 60Q160 40 190 60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/></svg>`
+     :`<svg viewBox="0 0 320 160">${SHIP_SVG(160,84,1.3,-90,'#2d6fd1')}${KEY(160,22,'W')}${KEY(160,146,'S')}${KEY(100,84,'A')}${KEY(220,84,'D')}${TXT(60,30,'faster',16)}${TXT(262,150,'slower',16)}</svg>`,
+   body:()=>TOUCH?`Drag the <b>left stick</b> where ye want to go. Push further for more speed; let go to stop. The sail under the wheel shows yer speed.`
+     :`Hold <b>W</b> to speed up and <b>S</b> to slow down; let go of both to hold yer speed. <b>A</b> and <b>D</b> turn. The sail under the wheel shows yer speed.`},
+  {title:'Broadsides',
+   art:()=>`<svg viewBox="0 0 320 160"><path d="M126 62L194 62L204 18L116 18Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M126 106L194 106L204 150L116 150Z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 5"/>${SHIP_SVG(160,84,1.3,0,'#2d6fd1')}<circle cx="146" cy="30" r="5" fill="#24272c"/><circle cx="176" cy="22" r="5" fill="#24272c"/>${TXT(60,40,TOUCH?'Fire left':'Left click',17)}${TXT(260,140,TOUCH?'Fire right':'Right click',17)}</svg>`,
+   body:()=>`Cannons fire <b>sideways</b>. ${TOUCH?'<b>Fire left</b> and <b>Fire right</b> shoot each side':'<b>Left click</b> fires the left side, <b>right click</b> the right; hold both to fire both'}. The white fans show which side is loaded. Four hits sink a basic ship.`},
+  {title:'Gold and banking',
+   art:()=>`<svg viewBox="0 0 320 160">${CHEST(40,40)}${CHEST(70,120)}${CHEST(105,62)}${SHIP_SVG(160,90,1.2,0,'#2d6fd1')}<rect x="140" y="38" width="44" height="18" rx="9" fill="#f2c230" stroke="#8a6412"/><text x="157" y="52" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="800" font-size="13" fill="#4a3000">80</text><circle cx="174" cy="47" r="5" fill="#ffe27a" stroke="#8a6412"/><circle cx="282" cy="92" r="62" fill="#3e5f96" fill-opacity=".85"/><circle cx="282" cy="92" r="24" fill="#f6c2a0"/>${TXT(240,26,TOUCH?'Bank':'Q: bank',18,'#ffe27a')}</svg>`,
+   body:()=>`Grab <b>chests</b> and hit enemies for gold, but yer hold only carries so much. <b>Bank it at yer own island</b> (${TOUCH?'Bank button':'Q'}) to score. Sunk ships drop <b>all</b> their gold, so hunt the glowing bounty tags.`},
+  {title:'Islands',
+   art:()=>`<svg viewBox="0 0 320 160"><circle cx="160" cy="84" r="72" fill="#a84c4c"/><path d="M160 84L160 12A72 72 0 0 1 228 106Z" fill="#3e5f96"/><circle cx="160" cy="84" r="26" fill="#f6c2a0"/>${SHIP_SVG(96,60,.7,20,'#2d6fd1')}${SHIP_SVG(108,120,.7,-20,'#2d6fd1')}${SHIP_SVG(214,40,.7,160,'#2d6fd1')}${SHIP_SVG(232,128,.7,200,'#c63434')}${TXT(46,26,'3 vs 1',20,'#ffe089')}</svg>`,
+   body:()=>`Each island's ring is a port. <b>Outnumber the defenders</b> in an enemy ring for 10 seconds to capture it. Yer own ring repairs ye unless an enemy is inside. At enemy ports, ${TOUCH?'<b>Steal</b>':'<b>Q</b>'} takes their gold.`},
+  {title:'Upgrades',
+   art:()=>`<svg viewBox="0 0 320 160">${[['Sails',3],['Guns',1],['Coffers',2]].map(([n,l],i)=>`<g transform="translate(30 ${18+i*46})"><rect width="260" height="36" rx="5" fill="#8c5a32" stroke="#4a2a12" stroke-width="2.5"/><text x="12" y="24" font-family="Pirata One,Georgia,serif" font-size="20" fill="#fff3d6">${n}</text>${[0,1,2,3].map(j=>`<path d="M${130+j*24} 26L${140+j*24} 12L${150+j*24} 26" fill="none" stroke="${j<l?'#ffb35c':'rgba(0,0,0,.35)'}" stroke-width="4" stroke-linecap="round"/>`).join('')}<rect x="226" y="7" width="26" height="22" rx="4" fill="#e9c64e"/></g>`).join('')}</svg>`,
+   body:()=>`At yer own port press ${TOUCH?'<b>Upgrade</b>':'<b>R</b>'} to spend gold on speed, guns, hull, hold and more. Level 4 costs 150, so grow yer hold (<b>Coffers</b>) first. <b>Max a track for a free bonus.</b>`},
+  {title:'The Maelstrom',last:true,
+   art:()=>`<svg viewBox="0 0 320 160"><circle cx="160" cy="80" r="76" fill="#0e5f86" fill-opacity=".55"/>${[0,1,2,3,4,5].map(k=>`<path d="M160 80m0 0" /><path transform="rotate(${k*60} 160 80)" d="M166 80Q190 60 214 74Q236 90 232 116" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`).join('')}<circle cx="160" cy="80" r="22" fill="#04203a"/>${CHEST(150,76)}${CHEST(170,86)}${CHEST(250,30)}${SHIP_SVG(72,128,.9,-30,'#2d6fd1')}</svg>`,
+   body:()=>`Every chest drifts toward the whirlpool in the middle and piles up in its <b>eye</b>. Ships inside the ring get pulled and spun, but can sail out. Rich pickings, risky waters!`}
+];
+const Tut={i:0,
+  go(i){i=clamp(i,0,TUT.length-1);const s=TUT[i],el=$('tut'),dir=i>=this.i?'fwd':'back';this.i=i;
+    el.querySelector('.tut-step').textContent=`${i+1} / ${TUT.length}`;el.querySelector('.tut-art').innerHTML=s.art();
+    el.querySelector('.tut-title').textContent=s.title;el.querySelector('.tut-body').innerHTML=s.body();
+    el.querySelectorAll('.tut-dots button').forEach((b,j)=>b.classList.toggle('on',j===i));
+    el.querySelector('.tut-back').style.visibility=i?'':'hidden';el.querySelector('.tut-next').textContent=s.last?'Set sail!':'Next';
+    const c=el.querySelector('.tut-card');c.classList.remove('fwd','back');void c.offsetWidth;c.classList.add(dir)},
+  open(){const el=$('tut');el.hidden=false;this.i=0;this.go(0);el.querySelector('.tut-next').focus({preventScroll:true})},
+  close(){$('tut').hidden=true;try{localStorage.setItem(TUT_KEY,'1')}catch(e){}},
+  isOpen:()=>!$('tut').hidden};
+{const el=$('tut');el.querySelector('.tut-dots').innerHTML=TUT.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('');
+ el.querySelector('.tut-skip').onclick=()=>Tut.close();el.querySelector('.tut-back').onclick=()=>Tut.go(Tut.i-1);
+ el.querySelector('.tut-next').onclick=()=>TUT[Tut.i].last?Tut.close():Tut.go(Tut.i+1);
+ el.querySelector('.tut-dots').onclick=e=>{const b=e.target.closest('[data-i]');if(b)Tut.go(+b.dataset.i)};
+ el.addEventListener('click',e=>{if(e.target===el)Tut.close()});
+ addEventListener('keydown',e=>{if(!Tut.isOpen())return;const k=e.key;
+   if(k==='ArrowRight'){Tut.go(Tut.i+1)}else if(k==='ArrowLeft'){Tut.go(Tut.i-1)}else if(k==='Escape'){Tut.close()}else if(k!=='Tab'&&k!=='Enter'&&k!==' ')return;
+   if(k!=='Tab'&&k!=='Enter'&&k!==' '){e.preventDefault();e.stopImmediatePropagation()}else if(state==='play')e.stopImmediatePropagation()},true);
+ let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)Tut.go(Tut.i+(dx<0?1:-1))});
+ $('bTut1').onclick=()=>Tut.open();$('bTut2').onclick=()=>Tut.open();
+ let seen=false;try{seen=localStorage.getItem(TUT_KEY)==='1'}catch(e){}
+ if(!seen)setTimeout(()=>Tut.open(),400)}
+
 /* ---------- Screens & flow ---------- */
 function show(id){for(const s of['title','menu','lobby','pause','end'])$(s).hidden=s!==id}
 function enterPlay(){
@@ -1181,7 +1176,7 @@ function endGame(win){
   if(!G.client)tlSample();
   if(NET&&NET.role==='host'&&NET.conns.size){broadcast(snap());broadcast({t:'end',w:win,tl:G.tl})}
   if(L&&NET&&NET.role==='host')L.phase='over';
-  const mine=player&&player.al===win;$('endH').textContent=mine?'Victory!':'Defeat';MUS.jingle(mine?'victory':'defeat');
+  const mine=player&&player.al===win;$('endH').textContent=mine?'Victory!':'Defeat';
   $('endP').innerHTML=`${tag(win,ALLI[win].name)} ${G.pts[win]>=C.WIN?'reached '+C.WIN+' points':'led when time ran out'}.`;
   $('final').innerHTML=ORDER.slice().sort((a,b)=>G.pts[b]-G.pts[a]).map(k=>`<div class="r"><span>${ALLI[k].name}</span><div class="bar ${k}"><i style="width:${Math.min(100,G.pts[k]/C.WIN*100)}%"></i></div><span>${Math.floor(G.pts[k])}</span></div>`).join('');
   $('endLb').innerHTML=lbHTML(true);$('hud').hidden=true;show('end');drawTimeline();for(const id of['lb','upg','dead'])$(id).hidden=true;
@@ -1252,8 +1247,6 @@ $('bInput').onclick=()=>{inputPref={auto:'touch',touch:'kbm',kbm:'auto'}[inputPr
   if(inputPref!=='auto')setTouch(inputPref==='touch');else updInputBtn()};
 setTouch(TOUCH);updInputBtn();
 addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
-for(const b of document.querySelectorAll('.musicbtn'))b.onclick=()=>MUS.cycle();
-MUS.setLevel(MUS.li);
 {const first=()=>{SND.init();removeEventListener('pointerdown',first);removeEventListener('keydown',first)};addEventListener('pointerdown',first);addEventListener('keydown',first)}
 $('abil').onclick=()=>{if(state==='play'&&!paused&&player)doAbility()};
 $('help').onclick=()=>{$('help').hidden=true};
@@ -1313,7 +1306,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    musicTick(dt);wheelTick(dt);sailTick(dt);if(mouse.l||mouse.r||touch.fl||touch.fr)markCombat();
+    wheelTick(dt);sailTick(dt);
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
@@ -1451,7 +1444,7 @@ function backToLobby(){
 }
 function snap(){
   const m={t:'s',tm:+G.time.toFixed(2),p:ORDER.map(k=>Math.floor(G.pts[k])),
-    is:G.islands.map(i=>[ORDER.indexOf(i.owner),+i.prog.toFixed(3),i.capBy?ORDER.indexOf(i.capBy):-1,i.contested?1:0]),
+    is:G.islands.map(i=>[ORDER.indexOf(i.owner),+i.prog.toFixed(3),i.capBy?ORDER.indexOf(i.capBy):-1,i.contested?1:0,i.blocked?1:0]),
     sh:G.ships.map(s=>[s.id,Math.round(s.x),Math.round(s.y),+s.a.toFixed(3),Math.round(s.v),s.sail,Math.round(s.hp*10)/10,+Math.max(0,s.dead).toFixed(2),Math.floor(s.gold),
       +s.shield.toFixed(2),+s.stealth.toFixed(2),+s.rlL.toFixed(2),+s.rlR.toFixed(2),+s.abCd.toFixed(2),s.kills,s.caps,s.deaths,UPG.map(u=>s.up[u.k]),s.killer?s.killer.id:0,s.name,Math.floor(s.banked)])};
   if(G.crVer!==NET.crSent){NET.crSent=G.crVer;m.cr=G.crates.map(c=>[c.id,Math.round(c.x),Math.round(c.y),c.val])}
@@ -1496,7 +1489,7 @@ function cleanTl(tl){const out={s:[],e:[]};if(!tl||typeof tl!=='object')return o
   return out}
 function applySnap(m){
   G.time=num(m.tm);if(Array.isArray(m.p))ORDER.forEach((k,i)=>G.pts[k]=num(m.p[i]));
-  if(Array.isArray(m.is))m.is.forEach((v,i)=>{const I=G.islands[i];if(!I||!Array.isArray(v))return;I.owner=ORDER[v[0]]||I.owner;I.prog=num(v[1]);I.capBy=v[2]>=0&&ORDER[v[2]]||null;I.contested=!!v[3]});
+  if(Array.isArray(m.is))m.is.forEach((v,i)=>{const I=G.islands[i];if(!I||!Array.isArray(v))return;I.owner=ORDER[v[0]]||I.owner;I.prog=num(v[1]);I.capBy=v[2]>=0&&ORDER[v[2]]||null;I.contested=!!v[3];I.blocked=!!v[4]});
   if(Array.isArray(m.sh))for(const r of m.sh){if(!Array.isArray(r))continue;const s=byId(num(r[0]));if(!s)continue;
     const wasDead=s.dead>0;s.tx=num(r[1]);s.ty=num(r[2]);s.ta=num(r[3]);s.v=num(r[4]);if(s!==player||player.throttle!=null)s.sail=clamp(r[5]|0,0,3);
     s.hp=num(r[6]);s.dead=num(r[7]);s.gold=num(r[8]);s.shield=num(r[9]);s.stealth=num(r[10]);s.rlL=num(r[11]);s.rlR=num(r[12]);s.abCd=num(r[13]);
@@ -1540,7 +1533,7 @@ addEventListener('beforeunload',leaveNet);
 
 attract();
 {const h=(location.hash||'').slice(1).toUpperCase();if(/^[A-Z2-9]{5}$/.test(h))$('codeIn').value=h}
-window.__plunder={MUS,SND,songs:SONGS,get G(){return G},update,get state(){return state},endGame,C,get L(){return L},get NET(){return NET},hostLobby,hostStart,joinLobby};
+window.__plunder={SND,stats,get G(){return G},update,get state(){return state},endGame,C,get L(){return L},get NET(){return NET},hostLobby,hostStart,joinLobby};
 requestAnimationFrame(frame);
 }
 </script>
