@@ -417,7 +417,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 
 /* ---------- Tuning: GDD numbers where the GDD gives them, placeholders (marked) where it doesn't ---------- */
 const C={
-  WORLD:4200, MATCH:600, WIN:1000,               // 10:00 timer from video; 1000 points from GDD
+  WORLD:4400, MATCH:600, WIN:1000,                // WORLD = bounding box of the round sea (ARENA)               // 10:00 timer from video; 1000 points from GDD
   BASE:{speed:210,accel:60,hp:40,guns:2,reload:2.0,dmg:10,hold:100}, // hold = max gold carried; each Coffers level adds 50% of this // placeholder base stats (210 px/s = 30 m/s as in video)
   PXM:7, TURN:1.5, BALL_SPEED:560, BALL_LIFE:0.95,
   HEAL:0.10,                                    // repair over time: 10% of max HP per second inside yer own uncontested ring
@@ -428,10 +428,16 @@ const C={
 };
 /* The Maelstrom: a whirlpool in the middle of the sea. Chests inside it are pulled in and swirl in the eye;
    ships drift inward and spin, but any ship under sail can steer out. */
-const WH={x:2100,y:2350,r:600,eye:110,name:'The Maelstrom',
+/* the sea is a circle; the Maelstrom sits at its centre */
+const ARENA={x:2200,y:2200,r:2150};
+const arenaD=o=>Math.hypot(o.x-ARENA.x,o.y-ARENA.y);
+const inArena=(m)=>{const a=rnd(0,TAU),r=(ARENA.r-m)*Math.sqrt(Math.random());return[ARENA.x+Math.cos(a)*r,ARENA.y+Math.sin(a)*r]};
+const WH={x:2200,y:2200,r:600,eye:110,name:'The Maelstrom',
   shipPull:[8,32],shipSwirl:[8,30],shipSpin:.35,     // px/s at the rim and extra at the centre; spin in rad/s at the centre
-  chestPull:[8,22],chestSwirl:[14,46],chestRest:36}; // chests stop sinking inward at chestRest and circle the eye
-function whirl(o,dt,ship){const dx=WH.x-o.x,dy=WH.y-o.y,d=Math.hypot(dx,dy);if(d>WH.r||d<1)return 0;
+  chestPull:[8,22],chestSwirl:[14,46],chestRest:36,  // chests stop sinking inward at chestRest and circle the eye
+  chestFar:[7,4]};                                     // outside the ring every chest still drifts in (px/s) and slowly circles
+function whirl(o,dt,ship){const dx=WH.x-o.x,dy=WH.y-o.y,d=Math.hypot(dx,dy);if(d<1)return 0;
+  if(d>WH.r){if(ship)return 0;const ux=dx/d,uy=dy/d;o.x+=(ux*WH.chestFar[0]-uy*WH.chestFar[1])*dt;o.y+=(uy*WH.chestFar[0]+ux*WH.chestFar[1])*dt;return 1e-6}
   const f=1-d/WH.r,ux=dx/d,uy=dy/d,P=ship?WH.shipPull:WH.chestPull,S=ship?WH.shipSwirl:WH.chestSwirl;
   const pull=!ship&&d<WH.chestRest?0:P[0]+P[1]*f,sw=S[0]+S[1]*f;
   o.x+=(ux*pull-uy*sw)*dt;o.y+=(uy*pull+ux*sw)*dt;return f}
@@ -442,9 +448,9 @@ const ALLI={
 };
 const ORDER=['azure','crimson','emerald'];
 const ISL_DEF=[
-  {id:'lapis',name:'Lapis Laguna',home:'azure',x:2100,y:900},
-  {id:'jade',name:'Jade Point',home:'emerald',x:950,y:3150},
-  {id:'ruby',name:'Ruby Reef',home:'crimson',x:3250,y:3150}
+  {id:'lapis',name:'Lapis Laguna',home:'azure',x:2200,y:750},
+  {id:'jade',name:'Jade Point',home:'emerald',x:1050,y:3000},
+  {id:'ruby',name:'Ruby Reef',home:'crimson',x:3350,y:3000}
 ];
 const UPG=[
   {k:'speed',tag:'Sails',max:4,text:'+5% max speed',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
@@ -505,7 +511,7 @@ const ocean=(()=>{const c=document.createElement('canvas');c.width=c.height=640;
   return ctx.createPattern(c,'repeat')})();
 const shoals=[];
 for(let i=0;i<18;i++){let x,y,ok=false,tries=0;
-  while(!ok&&tries++<50){x=rnd(200,C.WORLD-200);y=rnd(200,C.WORLD-200);ok=ISL_DEF.every(d=>Math.hypot(d.x-x,d.y-y)>C.ZONE_R+300)&&Math.hypot(WH.x-x,WH.y-y)>WH.r+150}
+  while(!ok&&tries++<50){[x,y]=inArena(250);ok=ISL_DEF.every(d=>Math.hypot(d.x-x,d.y-y)>C.ZONE_R+300)&&Math.hypot(WH.x-x,WH.y-y)>WH.r+150}
   shoals.push({x,y,pts:blob(rnd(110,230),11,.3)})}
 
 /* ---------- Audio (synthesised, no files) ---------- */
@@ -698,8 +704,8 @@ function spawn(s,first){
 function spawnCrate(){
   let x,y,tries=0;
   do{if(Math.random()<C.CRATE_NEAR_HOT){const i=G.islands[Math.random()*3|0],a=rnd(0,TAU),r=rnd(C.LAND_R+60,C.ZONE_R+260);x=i.x+Math.cos(a)*r;y=i.y+Math.sin(a)*r}
-    else{x=rnd(120,C.WORLD-120);y=rnd(120,C.WORLD-120)}}
-  while(tries++<20&&G.islands.some(i=>Math.hypot(i.x-x,i.y-y)<C.LAND_R+30));
+    else[x,y]=inArena(120)}
+  while(tries++<20&&(G.islands.some(i=>Math.hypot(i.x-x,i.y-y)<C.LAND_R+30)||Math.hypot(x-ARENA.x,y-ARENA.y)>ARENA.r-80));
   G.crates.push({id:++G.crUid,x,y,val:5*(2+(Math.random()*4|0)),ph:rnd(0,TAU)});G.crVer++
 }
 
@@ -797,8 +803,7 @@ function steerTo(s,tx,ty){
   {const wx=s.x-WH.x,wy=s.y-WH.y,wd=Math.hypot(wx,wy)||1,R=WH.eye+260;if(wd<R){const w=(R-wd)/90;dx+=wx/wd*w;dy+=wy/wd*w}}
   for(const i of G.islands){const ix=s.x-i.x,iy=s.y-i.y,id=Math.hypot(ix,iy)||1,R=C.LAND_R+150;
     if(id<R){const w=(R-id)/70,sg=Math.sign(ix*dy-iy*dx)||1;dx+=(ix/id)*w+(-iy/id)*w*.8*sg;dy+=(iy/id)*w+(ix/id)*w*.8*sg}}
-  const W=C.WORLD,m=220;
-  if(s.x<m)dx+=(m-s.x)/m*2;if(s.x>W-m)dx-=(s.x-W+m)/m*2;if(s.y<m)dy+=(m-s.y)/m*2;if(s.y>W-m)dy-=(s.y-W+m)/m*2;
+  {const ad=arenaD(s),m=240;if(ad>ARENA.r-m){const w=(ad-(ARENA.r-m))/m*2;dx-=(s.x-ARENA.x)/ad*w;dy-=(s.y-ARENA.y)/ad*w}}
   return Math.atan2(dy,dx)}
 function botDecide(s){
   const b=s.bot;let foe=null,fd=b.aggro;
@@ -818,7 +823,7 @@ function botDecide(s){
     if(en.length&&Math.random()<b.raidBias){b.mode='raid';b.modeT=rnd(35,50);if(!G.raid[s.al]||G.raid[s.al].owner===s.al)G.raid[s.al]=en[Math.random()*en.length|0];b.raid=G.raid[s.al]}else{b.mode='loot';b.modeT=rnd(10,18)}}
   if(b.mode==='raid'&&b.raid.owner===s.al){b.mode='loot';b.modeT=rnd(4,8)}
   if(b.mode==='loot'){let best=null,bd=1500;for(const c of G.crates){if(Math.hypot(c.x-WH.x,c.y-WH.y)<WH.eye+220)continue;const d=dist(s,c);if(d<bd){bd=d;best=c}}b.crate=best;
-    if(!best&&(!b.wx||Math.hypot(b.wx-s.x,b.wy-s.y)<160)){b.wx=rnd(300,C.WORLD-300);b.wy=rnd(300,C.WORLD-300)}}
+    if(!best&&(!b.wx||Math.hypot(b.wx-s.x,b.wy-s.y)<160)){[b.wx,b.wy]=inArena(400)}}
 }
 function botUpdate(s,dt){
   const b=s.bot;b.t-=dt;b.modeT-=dt;b.shopT-=dt;
@@ -853,7 +858,7 @@ function shipPhysics(s,dt){
   const tr=C.TURN*(.4+.6*clamp(s.v/(C.BASE.speed*.5),0,1));
   s.a=wrapA(s.a+s.turn*tr*dt);s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;
   for(const i of G.islands){const dx=s.x-i.x,dy=s.y-i.y,d=Math.hypot(dx,dy)||1;if(d<C.LAND_R){s.x=i.x+dx/d*C.LAND_R;s.y=i.y+dy/d*C.LAND_R;s.v=Math.max(0,s.v-500*dt)}}
-  const m=40;if(s.x<m||s.x>C.WORLD-m||s.y<m||s.y>C.WORLD-m){s.x=clamp(s.x,m,C.WORLD-m);s.y=clamp(s.y,m,C.WORLD-m);s.v=Math.max(0,s.v-400*dt)}
+  {const ad=arenaD(s),lim=ARENA.r-40;if(ad>lim){s.x=ARENA.x+(s.x-ARENA.x)/ad*lim;s.y=ARENA.y+(s.y-ARENA.y)/ad*lim;s.v=Math.max(0,s.v-400*dt)}}
   const wf=whirl(s,dt,true);if(wf)s.a=wrapA(s.a-WH.shipSpin*wf*dt);
   trailTick(s,dt);
 }
@@ -1064,9 +1069,11 @@ function render(){
   if(!G)return;
   const v=[cam.x-W/2/z,cam.y-H/2/z,cam.x+W/2/z,cam.y+H/2/z];
   ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-cam.x,-cam.y);
-  const x0=Math.max(0,v[0]),y0=Math.max(0,v[1]),x1=Math.min(C.WORLD,v[2]),y1=Math.min(C.WORLD,v[3]);
+  ctx.save();ctx.beginPath();ctx.arc(ARENA.x,ARENA.y,ARENA.r,0,TAU);ctx.clip();
+  const x0=Math.max(ARENA.x-ARENA.r,v[0]),y0=Math.max(ARENA.y-ARENA.r,v[1]),x1=Math.min(ARENA.x+ARENA.r,v[2]),y1=Math.min(ARENA.y+ARENA.r,v[3]);
   if(x1>x0&&y1>y0){ctx.fillStyle=ocean;ctx.fillRect(x0,y0,x1-x0,y1-y0)}
-  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=8;ctx.setLineDash([40,30]);ctx.strokeRect(0,0,C.WORLD,C.WORLD);ctx.setLineDash([]);
+  ctx.restore();
+  ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=8;ctx.setLineDash([40,30]);ctx.beginPath();ctx.arc(ARENA.x,ARENA.y,ARENA.r,0,TAU);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='rgba(214,250,252,.7)';for(const sh of shoals)if(visible(sh.x,sh.y,300,v)){blobPath(sh.pts,sh.x,sh.y);ctx.fill()}
   drawWhirl(v);
   for(const i of G.islands)drawIsland(i,v);
@@ -1134,10 +1141,10 @@ function lbHTML(final){const S=G.ships,top=(arr,f,fmt)=>arr.slice(0,5).map(s=>`<
 function drawMini(){
   const mc=$('mini');if(!G||!player||!mc.clientWidth)return;
   const dd=Math.min(2,window.devicePixelRatio||1),N=Math.round(mc.clientWidth*dd);if(mc.width!==N){mc.width=N;mc.height=N}
-  const m=mc.getContext('2d'),R=N/2,sc=N*.86/C.WORLD,o=N*.07,X=x=>o+x*sc,Y=y=>o+y*sc;
+  const m=mc.getContext('2d'),R=N/2,sc=R*.93/ARENA.r,X=x=>R+(x-ARENA.x)*sc,Y=y=>R+(y-ARENA.y)*sc;
   m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,N,N);m.save();m.beginPath();m.arc(R,R,R,0,TAU);m.clip();
-  m.fillStyle='#f4e7c9';m.fillRect(0,0,N,N);m.fillStyle='rgba(49,160,180,.16)';m.fillRect(X(0),Y(0),C.WORLD*sc,C.WORLD*sc);
-  m.strokeStyle='rgba(107,74,34,.16)';m.lineWidth=dd;for(let k=1;k<6;k++){const g=C.WORLD*k/6;m.beginPath();m.moveTo(X(g),Y(0));m.lineTo(X(g),Y(C.WORLD));m.moveTo(X(0),Y(g));m.lineTo(X(C.WORLD),Y(g));m.stroke()}
+  m.fillStyle='#f4e7c9';m.fillRect(0,0,N,N);m.fillStyle='rgba(49,160,180,.16)';m.beginPath();m.arc(R,R,ARENA.r*sc,0,TAU);m.fill();
+  m.strokeStyle='rgba(107,74,34,.16)';m.lineWidth=dd;for(let k=1;k<6;k++){const g=N*k/6;m.beginPath();m.moveTo(g,0);m.lineTo(g,N);m.moveTo(0,g);m.lineTo(N,g);m.stroke()}
   for(const i of G.islands){const x=X(i.x),y=Y(i.y),zr=C.ZONE_R*sc;
     m.globalAlpha=.6;m.fillStyle=ALLI[i.owner].zone;m.beginPath();m.arc(x,y,zr,0,TAU);m.fill();
     if(i.capBy&&i.prog>0){m.fillStyle=ALLI[i.capBy].zone;m.beginPath();m.moveTo(x,y);m.arc(x,y,zr,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,i.prog));m.closePath();m.fill()}
