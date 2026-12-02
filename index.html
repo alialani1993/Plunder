@@ -81,9 +81,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 
 #bottom{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:380px;height:150px}
 /* speed sail: the faint full-size sail is max speed; the solid sail rises and falls with actual speed */
-#sailp{position:absolute;left:50%;transform:translateX(-50%);bottom:48px;width:210px;height:90px;background:rgba(255,255,255,.32);border-radius:3px}
-#sailfill{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(#fffaf0,#efe2c4);border:2px solid #cdb68b;border-radius:3px;transition:height .08s linear;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-#sailfill::after{content:"";position:absolute;left:8%;right:8%;top:10px;height:6px;background:var(--allc,#888);opacity:.55;border-radius:3px}
+#sailp{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;width:210px;height:100px}
+#sailp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
 #wheel{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:120px;height:120px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 #goldp{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:2px 10px;font:400 22px/1.1 "Pirata One",Georgia,serif;color:#fff4d4;border-radius:5px;border-width:3px}
 #goldp small{font:800 13px 'Alegreya Sans',sans-serif;opacity:.8;margin-left:-3px}#goldp.full{background:linear-gradient(#c2582b,#8a3412)}
@@ -298,7 +297,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
     <p>Bank gold at yer own islands to fill yer alliance bar. First to 1000 wins.</p>
   </div>
   <div id="bottom">
-    <div id="sailp"><i id="sailfill"></i></div>
+    <div id="sailp"><svg viewBox="0 0 210 100" aria-hidden="true"><path id="sailghost" fill="#ffffff" fill-opacity=".32"/><path id="sailcloth" fill="#f6eedb" stroke="#cdb68b" stroke-width="2"/><rect id="sailspar" height="6" rx="3" fill="#8a5428" stroke="#5a3214" stroke-width="1"/></svg></div>
     <svg id="wheel" viewBox="-60 -60 120 120" aria-hidden="true">
       <g stroke="#6b3f1c" stroke-linecap="round">
         <g stroke-width="9"><line x1="0" y1="-56" x2="0" y2="56"/><line x1="-56" y1="0" x2="56" y2="0"/><line x1="-40" y1="-40" x2="40" y2="40"/><line x1="40" y1="-40" x2="-40" y2="40"/></g>
@@ -629,6 +628,14 @@ function wheelTick(dt){if(state!=='play'||!player)return;const t=player.dead>0?0
   if(Math.abs(t)>.05){const tgt=t*WHEEL.max,d=tgt-wheelDeg,stp=WHEEL.speed*Math.abs(t)*dt;wheelDeg+=Math.abs(d)<stp?d:Math.sign(d)*stp}
   else wheelDeg+=(0-wheelDeg)*Math.min(1,WHEEL.back*dt);
   $('wheel').style.transform=`translateX(-50%) rotate(${wheelDeg.toFixed(1)}deg)`}
+/* Speed sail (flared square-rigger): height follows speed / max speed; the sides bow and the foot lifts less as it fills.
+   The faint sail behind it is the full sail = max speed. */
+const SAIL={L:4,R:206,yb:96,inset:12};let sailF=0;
+function sailPath(f){const{L,R,yb,inset}=SAIL,top=yb-(6+80*f),mid=(top+yb)/2,c=18*(1-f)+2,lift=12*(1-f)+4,cx=(L+R)/2;
+  return{top,d:`M${L+inset} ${top}L${R-inset} ${top}Q${R-inset/2+c} ${mid} ${R} ${yb}Q${cx} ${yb-lift} ${L} ${yb}Q${L+inset/2-c} ${mid} ${L+inset} ${top}Z`}}
+function sailTick(dt){if(state!=='play'||!player)return;const t=player.dead>0?0:clamp(player.v/player.st.maxSpeed,0,1);sailF+=(t-sailF)*Math.min(1,dt*12);
+  const p=sailPath(sailF);$('sailcloth').setAttribute('d',p.d);const sp=$('sailspar');sp.setAttribute('x',SAIL.L+2);sp.setAttribute('y',(p.top-5).toFixed(1));sp.setAttribute('width',SAIL.R-SAIL.L-4)}
+document.getElementById('sailghost').setAttribute('d',sailPath(1).d);
 function musicTick(dt){
   musT-=dt;if(musT>0)return;musT=.4;
   if(state==='title'||state==='menu'||state==='lobby'){MUS.setWant('title');return}
@@ -879,7 +886,6 @@ function update(dt){
   for(let k=G.balls.length-1;k>=0;k--){const b=G.balls[k];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=false;
     for(const s of S){if(s.dead||s.al===b.owner.al)continue;const dx=b.x-s.x,dy=b.y-s.y,c=Math.cos(s.a),sn=Math.sin(s.a);
       if(Math.abs(dx*c+dy*sn)<32&&Math.abs(-dx*sn+dy*c)<14){damage(s,b.dmg,b.owner);G.stat.hits++;hit=true;break}}
-    if(!hit&&G.islands.some(i=>Math.hypot(b.x-i.x,b.y-i.y)<C.LAND_R-25)){hit=true;part(b.x,b.y,'smoke',4,{s0:10,s1:40})}
     if(hit)G.balls.splice(k,1);else if(b.life<=0){G.balls.splice(k,1);part(b.x,b.y,'splash',6,{s0:10,s1:60,life:.7});sfx('splash',b.x,b.y)}}
   // crates
   G.crateT-=dt;if(G.crateT<=0){G.crateT=C.CRATE_EVERY;if(G.crates.length<C.CRATES)spawnCrate()}
@@ -1104,7 +1110,6 @@ function hud(){
   $('hp').classList.toggle('healing',p.hp>(p.hpSeen??p.hp)+.01&&!(p.dead>0));p.hpSeen=p.hp;
   $('hp').querySelector('i').style.width=clamp(p.hp/p.st.maxHp,0,1)*100+'%';$('hp').querySelector('span').textContent=Math.max(0,Math.ceil(p.hp))+' / '+Math.round(p.st.maxHp);
   for(const[id,r]of[['canL',p.rlL],['canR',p.rlR],['tFL',p.rlL],['tFR',p.rlR]]){const el=$(id);el.style.setProperty('--p',1-r/p.st.reload);el.classList.toggle('ready',r<=0)}
-  $('sailfill').style.height=(6+84*clamp((p.dead>0?0:p.v)/p.st.maxSpeed,0,1)).toFixed(1)+'px';
   const ab=$('abil'),A=ALLI[p.al];ab.querySelector('.cd').style.setProperty('--c',p.abCd/A.cd);ab.querySelector('.n').textContent=p.abCd>0?Math.ceil(p.abCd):'';ab.classList.toggle('on',p.shield>0||p.stealth>0);
   $('dead').hidden=!(p.dead>0);if(p.dead>0)$('deadT').textContent=(p.killer?`Sunk by ${p.killer.name}. `:'')+`Back at sea in ${Math.ceil(p.dead)}…`;
   const i=p.dead>0?null:islandAt(p);const q=!i?'':i.owner===p.al?'own':'enemy';
@@ -1301,7 +1306,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    musicTick(dt);wheelTick(dt);if(mouse.l||mouse.r||touch.fl||touch.fr)markCombat();
+    musicTick(dt);wheelTick(dt);sailTick(dt);if(mouse.l||mouse.r||touch.fl||touch.fr)markCombat();
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
@@ -1508,7 +1513,6 @@ function clientUpdate(dt){
   for(let i=G.balls.length-1;i>=0;i--){const b=G.balls[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=false;
     for(const s of G.ships){if(s.dead>0||s.al===b.al)continue;const dx=b.x-s.x,dy=b.y-s.y,c=Math.cos(s.a),sn=Math.sin(s.a);
       if(Math.abs(dx*c+dy*sn)<32&&Math.abs(-dx*sn+dy*c)<14){hit=true;break}}
-    if(!hit&&G.islands.some(I=>Math.hypot(b.x-I.x,b.y-I.y)<C.LAND_R-25)){hit=true;part(b.x,b.y,'smoke',4,{s0:10,s1:40})}
     if(hit)G.balls.splice(i,1);else if(b.life<=0){G.balls.splice(i,1);part(b.x,b.y,'splash',6,{s0:10,s1:60,life:.7});sfx('splash',b.x,b.y)}}
   NET.sendT-=dt;
   if(NET.sendT<=0&&NET.conn){NET.sendT=.05;try{NET.conn.send({t:'i',tu:player.turn,ja:joy.active?joy.ang:null,sa:player.sail,th:player.throttle,fl:!!(mouse.l||touch.fl),fr:!!(mouse.r||touch.fr)})}catch(e){}}
