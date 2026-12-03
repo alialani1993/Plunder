@@ -145,9 +145,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 #upg .shipwrap{position:relative;flex:none}
 .shipup{position:absolute;left:0;top:0;width:816px;height:362px;transform-origin:0 0;background:#1f6f86;border:4px solid #7a5530;border-radius:8px;overflow:hidden;font-family:"Alegreya Sans",sans-serif;color:#fff3d6}
 .su-hull{position:absolute;left:0;top:0}
-.su-bar{position:absolute;left:0;top:0;height:6px;width:0;background:#ffe089;z-index:2}
 .su-head{position:absolute;left:10px;top:8px;right:10px;display:flex;align-items:center;gap:10px}
 .su-rib{flex:none;font:400 22px/1 "Pirata One",serif;color:#fff3d6;background:#c0453a;border:3px solid #fff3d6;outline:2px solid #7a2a22;padding:4px 18px}
+.su-reset{display:block;margin-top:6px;min-height:36px;padding:0 10px;border:3px solid #fff3d6;border-radius:6px;background:#c0453a;color:#fff3d6;font:400 16px "Pirata One",serif;cursor:pointer}
+.su-cap{display:none;position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;white-space:nowrap;padding:8px 26px;border-radius:10px;background:rgba(42,25,12,.92);border:3px solid #e9c64e;font:400 32px/1.1 "Pirata One",serif;color:#fff3d6;text-shadow:0 2px 0 #000}
+.su-cap #suCapT{display:block;text-align:center}.su-capbar{display:none;height:8px;margin:6px 0 2px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden}.su-capbar b{display:block;height:100%;width:0;border-radius:4px;background:#ffe089}
+.shipup.grace .su-cap{display:block;color:#ffe089;background:rgba(42,25,12,.8)}.shipup.grace .su-capbar{display:block}.shipup.off .su-cap{display:block}
+.shipup.off .su-hull,.shipup.off .su-bonus{filter:grayscale(.75) brightness(.7)}.shipup.off .part.max,.shipup.off .fac.max{filter:grayscale(.75) brightness(.7)}
 .su-msg{position:absolute;left:12px;top:282px;width:160px;font-weight:800;font-size:13px;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.5)}.shipup.grace .su-msg{color:#ffe089}.shipup.off .su-msg{color:#ffd0b0}
 .su-gold{flex:none;display:flex;align-items:center;gap:6px;background:#4a2a12;color:#ffe089;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px}
 .su-x{width:44px;height:44px;border:3px solid #fff3d6;border-radius:6px;background:#c0453a;color:#fff3d6;font-size:22px;font-weight:800;cursor:pointer}
@@ -307,7 +311,8 @@ body.touch #toasts{top:64px!important}
 body.touch #bottom{transform:translateX(-50%) scale(.5)!important;bottom:2px!important}
 body.touch #tq{bottom:80px!important}
 body.touch #corner{display:flex!important;top:6px!important;right:6px!important}
-body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px;padding:2px 12px;font-size:16px}
+#bGod.godon{color:#9dffa8}
+body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{display:flex;min-height:38px;padding:2px 12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -332,6 +337,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
   <div id="toasts"></div>
   <div id="corner">
     <button class="hb board" id="bUpg">Upgrades <small>R</small></button>
+    <button class="hb board" id="bGod" hidden>Damage: On <small>G</small></button>
     <button class="hb board" id="bLb">Ranks <small>Tab</small></button>
     <button class="hb board" id="bSnd" aria-label="Toggle sound effects">Sound</button>
         <button class="hb board" id="bPause"><span class="pl">Pause</span> <small>Esc</small></button>
@@ -378,11 +384,11 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
   <div id="dead" hidden><h2>Ye've been sunk!</h2><p id="deadT"></p></div>
   <div id="lb" class="modal" hidden><div class="board"><button class="x" data-close="lb" aria-label="Close">✕</button><h2>Leaderboards</h2><div class="lbg" id="lbg"></div></div></div>
   <div id="upg" class="modal" hidden><div class="shipwrap" id="shipwrap"><div class="shipup" id="shipup">
-    <div class="su-bar" id="suBar"></div>
     <svg class="su-hull" width="816" height="362" viewBox="0 0 816 362" aria-hidden="true"><path d="M596 286Q616 306 626 314" fill="none" stroke="#e9cf8f" stroke-width="3" stroke-dasharray="4 4"/><g transform="translate(-29.8 -26.5) scale(1.55)"><path d="M450 150Q410 92 300 90L80 96Q36 100 36 150Q36 200 80 204L300 210Q410 208 450 150Z" fill="#a8683c" stroke="#5a3418" stroke-width="5"/><path d="M300 150H470" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/></g></svg>
     <div class="su-head"><b class="su-rib">Upgrades</b><span id="suFac"></span><span class="su-gold"><i class="coin"></i><span id="suGold"></span></span><button class="su-x" data-close="upg" aria-label="Close">✕</button></div>
     <div id="urows"></div>
     <div class="su-msg" id="suMsg"></div>
+    <div class="su-cap" id="suCap"><span id="suCapT" aria-live="polite"></span><i class="su-capbar"><b id="suBar"></b></i></div>
     <div class="su-bonus" id="suBonus"></div>
   </div></div></div>
 </div>
@@ -399,6 +405,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
     <div class="ribbon">Set Sail</div>
     <div class="namebox"><label for="shipName">Ship name</label><input id="shipName" maxlength="18" value="The Salty Gull" autocomplete="off"></div>
     <button class="btn" id="bHost">Host a lobby</button>
+    <button class="btn ghost" id="bPractice">Practice mode</button>
     <div class="or"><span>or join a crew</span></div>
     <div class="joinrow"><label class="sr" for="codeIn">Lobby code</label><input id="codeIn" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="bJoin">Join</button></div>
     <p id="menuMsg" class="msg" role="status"></p>
@@ -409,7 +416,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
 <div id="lobby" class="screen dim" hidden>
   <div class="panel board wide">
     <div class="lhead">
-      <div class="ribbon">Who's Flag Do Ye Wave?</div>
+      <div class="ribbon" id="lrib">Who's Flag Do Ye Wave?</div>
       <div class="codebox"><span>Lobby code</span><b id="lcode">·····</b><button class="btn small" id="bCopy">Copy invite</button></div>
     </div>
     <p id="lstatus" class="msg" role="status"></p>
@@ -443,7 +450,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
     </table>
     <p id="pauseNote" class="msg"></p>
     <div class="selrow"><button class="hb board" id="bTut2">How to play</button><button class="hb board" id="bRanks2">Ranks</button><button class="hb board" id="bSnd2" aria-label="Toggle sound effects">Sound</button><button class="hb board" id="bFull">Full screen</button><button class="hb board" id="bInput" aria-label="Control scheme">Controls <small>Auto</small></button></div>
-    <div class="selrow"><button class="btn red small" id="bQuit">Leave match</button><button class="btn" id="bResume">Resume</button></div>
+    <div class="selrow"><button class="btn small" id="bToLobby" hidden>Back to lobby</button><button class="btn red small" id="bQuit">Leave match</button><button class="btn" id="bResume">Resume</button></div>
   </div>
 </div>
 
@@ -515,16 +522,16 @@ function whirl(o,dt,ship){const dx=WH.x-o.x,dy=WH.y-o.y,d=Math.hypot(dx,dy);if(d
   const pull=!ship&&d<WH.chestRest?0:P[0]+P[1]*f,sw=S[0]+S[1]*f;
   o.x+=(ux*pull-uy*sw)*dt;o.y+=(uy*pull+ux*sw)*dt;return f}
 const ALLI={
-  azure:{name:'Azure Corsairs',theme:'Swift',zone:'#3e5f96',deep:'#1f3459',sail:'#2d6fd1',ui:'#2350a8',passive:'+10% max move speed',active:'Stealth',cd:20,dur:6,adesc:'Vanish from enemy eyes for 6 s (firing reveals you)'},
-  crimson:{name:'Crimson Fleet',theme:'Aggressive',zone:'#a84c4c',deep:'#5a1212',sail:'#c63434',ui:'#8e1717',passive:'+10% cannon damage',active:'Instant Reload',cd:10,dur:0,adesc:'Both broadsides reload instantly'},
-  emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+20% max health',active:'Shield',cd:10,dur:3,adesc:'Block all cannon damage for 3 s'}
+  azure:{name:'Azure Corsairs',theme:'Swift',zone:'#3e5f96',deep:'#1f3459',sail:'#2d6fd1',ui:'#2350a8',passive:'+10% max move speed',active:'Stealth',cd:20,dur:3,adesc:'Vanish from enemy eyes for 3 s (firing reveals you)'},
+  crimson:{name:'Crimson Fleet',theme:'Aggressive',zone:'#a84c4c',deep:'#5a1212',sail:'#c63434',ui:'#8e1717',passive:'+10% cannon damage',active:'Instant Reload',cd:20,dur:0,adesc:'Both broadsides reload instantly'},
+  emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+20% max health',active:'Shield',cd:20,dur:3,adesc:'Block all cannon damage for 3 s'}
 };
 const ORDER=['azure','crimson','emerald'];
-/* Faction upgrade: 2 levels that improve the alliance's active ability. Level 1 cuts its cooldown by ×1.5 for everyone. */
-const FAC_COST=[100,150],FACU={k:'fac',max:2,tag:'Faction'};
-const FAC={azure:[{t:'Quick vanish',d:'Cooldown 20 → 13 s'},{t:'Slip away',d:'Adds a short dash'}],
-  crimson:[{t:'Quick reload',d:'Cooldown 10 → 7 s'},{t:'Heavy shot',d:'Bigger cannonballs'}],
-  emerald:[{t:'Quick shield',d:'Cooldown 10 → 7 s'},{t:'Mending ward',d:'Shield heals 30% HP'}]};
+/* Faction upgrade: 2 levels that improve the alliance's active ability. Level 1 halves its cooldown (20 → 10 s) for everyone. */
+const FAC_COST=[150,200],FACU={k:'fac',max:2,tag:'Faction'};
+const FAC={azure:[{t:'Quick vanish',d:'Cooldown 20 → 10 s'},{t:'Slip away',d:'Adds a short dash'}],
+  crimson:[{t:'Quick reload',d:'Cooldown 20 → 10 s'},{t:'Heavy shot',d:'All cannonballs bigger'}],
+  emerald:[{t:'Quick shield',d:'Cooldown 20 → 10 s'},{t:'Mending ward',d:'Shield heals 30% HP'}]};
 const ISL_DEF=[
   {id:'lapis',name:'Lapis Laguna',home:'azure',x:2200,y:750},
   {id:'jade',name:'Jade Point',home:'emerald',x:1050,y:3000},
@@ -665,7 +672,7 @@ function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;ret
   chest:full('coffers')?1.25:1,
   steal:STEAL[u.raid],
   hitGold:full('raid')?2:1,
-  abCd:ALLI[a].cd/((u.fac||0)>=1?1.5:1)}}
+  abCd:ALLI[a].cd/((u.fac||0)>=1?2:1)}}
 /* every gold gain goes through here so the hold cap applies; returns what actually fit */
 function addGold(s,amt){const room=Math.max(0,s.st.hold-s.gold),g=Math.min(amt,room);s.gold+=g;
   if(g<amt&&s.human&&s.fullT<=0){s.fullT=1.5;fx('full',s.id)}return g}
@@ -733,6 +740,7 @@ const FX={
   bk(sid,g){const s=byId(sid);if(!s||!isMe(sid))return;g=g|0;toast(`Banked <b>${g}</b> gold for ${tag(s.al,ALLI[s.al].name)}`);float(s.x,s.y-40,'+'+g+' banked','#ffe27a',22);sfx('bank',s.x,s.y);part(s.x,s.y,'spark',14,{s0:40,s1:140})},
   rp(sid,amt){const s=byId(sid);if(s&&isMe(sid)&&amt>0)float(s.x,s.y-36,'+'+(amt|0)+' HP','#8dffa0',16)},
   st(sid,got){const s=byId(sid);if(!s||!isMe(sid))return;if(got>0){float(s.x,s.y-36,'+'+(got|0)+' stolen','#ffe27a',18);sfx('coin',s.x,s.y)}else float(s.x,s.y-36,'Coffers empty','#fff',15)},
+  rs(sid){if(isMe(sid)){float(player.x,player.y-40,'Upgrades reset','#ffe27a',18);if(!$('upg').hidden)renderUpg()}},
   up(sid,k,lv){const s=byId(sid),u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!s||!u||!isMe(sid))return;
     const done=lv>=u.max,F=k==='fac'?FAC[s.al][Math.max(0,(lv||1)-1)]:null;
     if(done){sfx('max',s.x,s.y);part(s.x,s.y,'star',28,{s0:70,s1:200,life:1.2,r:7});
@@ -750,7 +758,7 @@ const FX={
 /* ---------- Combat ---------- */
 function fire(s,side){
   if(s.dead)return;const k=side<0?'rlL':'rlR';if(s[k]>0)return;s[k]=s.st.reload;
-  const bk=side<0?'bigL':'bigR',big=s[bk]?1:0;s[bk]=0;
+  const big=s.al==='crimson'&&(s.up.fac||0)>=2?1:0;   // Heavy shot
   const hx=Math.cos(s.a),hy=Math.sin(s.a),nx=side<0?hy:-hy,ny=side<0?-hx:hx,n=s.st.guns;
   for(let i=0;i<n;i++){const off=n===1?0:(-1+2*i/(n-1))*(big?34:22);const px=s.x+hx*off+nx*13,py=s.y+hy*off+ny*13;
     const sp=C.BALL_SPEED*rnd(.95,1.05),spr=big?(-1+2*i/Math.max(1,n-1))*.06+rnd(-.02,.02):rnd(-.04,.04);
@@ -761,6 +769,7 @@ function fire(s,side){
 }
 function damage(t,amt,src){
   if(t.dead)return;
+  if(G.practice&&t.god){fx('h',t.id,0,1,src?src.id:0);return}
   if(t.shield>0){fx('h',t.id,0,1,src?src.id:0);return}
   t.hp-=amt;t.killer=src;
   if(src&&src.al!==t.al)G.stat.hitg+=addGold(src,Math.round(amt*C.GOLD_PER_DMG*src.st.hitGold));
@@ -777,8 +786,8 @@ function sink(t,src){
 }
 function useAbility(s){
   if(s.dead||s.abCd>0)return;const A=ALLI[s.al],f2=(s.up.fac||0)>=2;s.abCd=s.st.abCd;
-  if(s.al==='crimson'){s.rlL=0;s.rlR=0;if(f2)s.bigL=s.bigR=1}          // Heavy shot: the next volley on each side
-  else if(s.al==='azure'){s.stealth=A.dur;if(f2)s.dashT=.6}            // Slip away: short burst of speed
+  if(s.al==='crimson'){s.rlL=0;s.rlR=0}
+  else if(s.al==='azure'){s.stealth=A.dur;if(f2)s.dashT=.25}           // Slip away: a quick lunge
   else{s.shield=A.dur;if(f2)s.regenT=A.dur}                            // Mending ward: heal while shielded
   fx('a',s.id);
 }
@@ -795,10 +804,13 @@ function steal(s,i){if(s.stealCd>0||i.owner===s.al)return;s.stealCd=1;
   if(amt<=0){if(s.human)fx('st',s.id,0);return}
   addGold(s,amt);G.pts[i.owner]-=amt;G.stat.steal+=amt;if(s.human)fx('st',s.id,amt)}
 const upCost=(s,k)=>k==='fac'?FAC_COST[s.up.fac]:C.UPG_COST[s.up[k]];
-function buy(s,k){const u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!u||s.up[k]>=u.max)return false;const c=upCost(s,k);if(s.gold<c)return false;
-  if(!((s.portT??99)<=C.SHOP_GRACE+.5))return false;
+function buy(s,k){const u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!u||s.up[k]>=u.max)return false;const c=G.practice?0:upCost(s,k);if(s.gold<c)return false;
+  if(!G.practice&&!((s.portT??99)<=C.SHOP_GRACE+.5))return false;
   s.gold-=c;s.spent+=c;const oldMax=s.st.maxHp;s.up[k]++;s.st=stats(s);s.hp+=s.st.maxHp-oldMax;
   if(s.human)fx('up',s.id,k,s.up[k]);return true}
+
+function resetUp(s){if(!G.practice)return;for(const k in s.up)s.up[k]=0;s.st=stats(s);s.hp=Math.min(s.hp,s.st.maxHp);s.gold=Math.min(s.gold,s.st.hold);if(s.human)fx('rs',s.id)}
+function setGod(s,v){if(G.practice)s.god=!!v}
 
 /* ---------- Bots ---------- */
 const nearest=(s,list)=>{let b=null,bd=1e9;for(const o of list){const d=dist(s,o);if(d<bd){bd=d;b=o}}return b};
@@ -864,7 +876,7 @@ function botUpdate(s,dt){
 
 /* ---------- Update ---------- */
 function shipPhysics(s,dt){
-  if(s.dashT>0){s.dashT-=dt;s.v=Math.max(s.v,s.st.maxSpeed*1.9)}
+  if(s.dashT>0){s.dashT-=dt;s.v=s.st.maxSpeed*2.8;if(s.dashT<=0)s.v=s.st.maxSpeed}
   if(s.regenT>0){s.regenT-=dt;if(!s.dead)s.hp=Math.min(s.st.maxHp,s.hp+.1*s.st.maxHp*dt)}
   if(s.throttle!=null){ /* keyboard: hold W to speed up, S to slow down, neither = keep current speed */
     const mx=s.st.maxSpeed;
@@ -888,7 +900,7 @@ function localInput(){if(!player||player.dead>0)return;
   player.turn=joy.active?clamp(wrapA(joy.ang-player.a)*3,-1,1):clamp((keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0),-1,1)}
 function update(dt){
   G.t+=dt;
-  if(state==='play'){G.time-=dt;G.tlT-=dt;if(G.tlT<=0){G.tlT=5;tlSample()}if(G.time<=0){G.time=0;endGame()}}
+  if(state==='play'){if(!G.practice)G.time-=dt;G.tlT-=dt;if(G.tlT<=0){G.tlT=5;tlSample()}if(!G.practice&&G.time<=0){G.time=0;endGame()}}
   if(player&&!player.dead){
     localInput();
     if(mouse.l||touch.fl)fire(player,-1);if(mouse.r||touch.fr)fire(player,1);
@@ -953,7 +965,7 @@ function capture(i,c){
 }
 const tlNow=()=>Math.round((C.MATCH-G.time)*10)/10;
 function tlSample(){const t=tlNow(),last=G.tl.s[G.tl.s.length-1];if(last&&last[0]===t)G.tl.s.pop();G.tl.s.push([t,...ORDER.map(k=>Math.floor(G.pts[k]))])}
-function checkWin(){if(state!=='play')return;for(const k of ORDER)if(G.pts[k]>=C.WIN){endGame(k);return}}
+function checkWin(){if(state!=='play'||G.practice)return;for(const k of ORDER)if(G.pts[k]>=C.WIN){endGame(k);return}}
 
 /* ---------- Rendering ---------- */
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;const m=Math.min(innerWidth,innerHeight);cam.z=clamp(m/(m<500?620:900),.4,1.25)}
@@ -1136,7 +1148,7 @@ function pulseGold(){const g=$('goldp');g.classList.remove('pulse');void g.offse
 let lastQ='';
 function hud(){
   for(const k of ORDER){const p=G.pts[k];bars[k].firstChild.style.width=Math.min(100,p/C.WIN*100)+'%';bars[k].lastChild.textContent=Math.floor(p)+' / '+C.WIN;bars[k].classList.toggle('mine',!!player&&player.al===k)}
-  const t=Math.ceil(G.time);$('timer').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  const t=Math.ceil(G.time);$('timer').textContent=G.practice?'Practice':String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
   $('chips').innerHTML=G.islands.map(i=>`<div class="chip" style="background:${ALLI[i.owner].ui}">${esc(i.name.split(' ')[0])}${i.capBy?`<i style="width:${Math.min(100,i.prog*100)}%;background:${i.contested?'#fff':ALLI[i.capBy].sail}"></i>`:''}</div>`).join('');
   if(!player)return;const p=player;
   $('gold').textContent=Math.floor(p.gold);$('hold').textContent='/'+p.st.hold;$('goldp').classList.toggle('full',p.gold>=p.st.hold-.5);
@@ -1151,18 +1163,19 @@ function hud(){
 /* Upgrade shop: buy inside an own island ring or for C.SHOP_GRACE s after leaving it; after that the window stays
    open with the parts dimmed until the player closes it or sails back into one of their rings. */
 let shopT=99,upSig='';
-const shopMode=()=>!player||player.dead>0?'off':shopT<=0?'on':shopT<C.SHOP_GRACE?'grace':'off';
+const shopMode=()=>!player||player.dead>0?'off':G&&G.practice?'on':shopT<=0?'on':shopT<C.SHOP_GRACE?'grace':'off';
 function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
   const sh=$('shipup');sh.classList.toggle('grace',mode==='grace');sh.classList.toggle('off',mode==='off');
   $('suGold').textContent=Math.floor(p.gold)+' / '+p.st.hold;
   const tap=TOUCH?'Tap':'Click';
-  $('suMsg').textContent=mode==='on'?`${tap} a part to buy it · max one for a free ★ bonus`:mode==='grace'?'Leaving port… buy now!':
-    'Planning only · sail to yer own port to buy';
-  $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
+  // practice keeps its note + reset button; otherwise the only message is the big centred one when out of range
+  $('suMsg').innerHTML=G.practice?`Practice: every upgrade is free.<button class="su-reset" id="bReset">Reset upgrades</button>`:'';
+  $('suCapT').textContent=mode==='grace'?'Leaving island…':mode==='off'?'Return to Island to Upgrade':'';
+  $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed||G.practice?0:upCost(p,u.k);
     const nx=stats({...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}});
     const cls=['part',L.v?'v':'',L.left?'left':'',L.stack?'stack':'',maxed?'max':p.gold<cost?'poor':''].join(' ');
     const st=maxed?'★ '+u.bs:`${u.n(p.st)} → ${u.n(nx)} ${u.u}`;
-    const pr=maxed?'Max':cost+' <i class="coin"></i>';
+    const pr=maxed?'Max':G.practice?'Free':cost+' <i class="coin"></i>';
     const sty=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;--c:${u.c};--bg:${mixHex(u.c,.38)};border-radius:${L.r||'10px'};${L.clip?`clip-path:${L.clip};`:''}${L.pad?`padding:${L.pad};`:''}`;
     return `<button class="${cls}" data-buy="${u.k}" style="${sty}" title="${u.tag}: ${u.text}. Max bonus: ${u.bonus}" aria-label="${u.tag}, ${u.lbl}, level ${lv} of ${u.max}${maxed?', maxed':', '+cost+' gold'}">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></span>
@@ -1171,13 +1184,13 @@ function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
   // bonus board: every max bonus, lit once earned
   $('suBonus').innerHTML='<h4>★ Max bonuses</h4>'+UPG.map(u=>`<div class="${p.up[u.k]>=u.max?'on':''}" style="--c:${u.c}" title="${u.tag}: ${u.bonus}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></i>${u.bs}${p.up[u.k]>=u.max?' ✓':''}</div>`).join('');
   // faction pill in the header: upgrades the alliance's active ability; level 2 is its max bonus
-  {const A=ALLI[p.al],fl=p.up.fac||0,fmax=fl>=2,fc=fmax?0:FAC_COST[fl],F=FAC[p.al];
+  {const A=ALLI[p.al],fl=p.up.fac||0,fmax=fl>=2,fc=fmax||G.practice?0:FAC_COST[fl],F=FAC[p.al];
    $('suFac').innerHTML=`<button class="fac${fmax?' max':p.gold<fc?' poor':''}" data-buy="fac" style="--c:${A.sail};--bg:${mixHex(A.sail,.38)}" title="Faction Ability · ${A.active}. ${F[0].t}: ${F[0].d}. Max bonus, ${F[1].t}: ${F[1].d}." aria-label="Faction Ability, ${A.active}, level ${fl} of 2${fmax?', maxed':', '+fc+' gold'}">
      <span class="flag">${emblemSVG(p.al,'#fff')}</span>
      <span class="fn"><small>Faction Ability</small><b>${A.active}</b></span>
      <span class="pp">${[0,1].map(k=>`<i class="${k<fl?'on':''}"></i>`).join('')}<b class="stp">★</b></span>
      <span class="fx"><span class="nx">${fl>=1?'✓ '+F[0].d:'Next: '+F[0].d}</span><span class="mx">${fmax?'★ '+F[1].d+' ✓':'★ Max: '+F[1].d}</span></span>
-     ${fmax?'':`<span class="pr">${fc} <i class="coin"></i></span>`}</button>`}
+     ${fmax?'':`<span class="pr">${G.practice?'Free':fc+' <i class="coin"></i>'}</span>`}</button>`}
   upSig=shopSig()}
 const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player),player.al].join('|'):'';
 function fitUpg(){const k=Math.min((innerWidth-16)/824,(innerHeight-16)/370,1.6),w=$('shipwrap');w.style.width=824*k+'px';w.style.height=370*k+'px';$('shipup').style.transform=`scale(${k})`}
@@ -1283,7 +1296,7 @@ const Tut={i:0,
 function show(id){for(const s of['title','menu','lobby','pause','end'])$(s).hidden=s!==id}
 function enterPlay(){
   document.body.classList.add('ingame');
-  state='play';paused=false;show(null);$('hud').hidden=false;
+  state='play';paused=false;show(null);$('hud').hidden=false;syncGod();
   for(const k in keys)keys[k]=false;mouse.l=mouse.r=false;touch.fl=touch.fr=false;
   const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff');
   $('help').hidden=false;helpT=14;$('touch').hidden=!TOUCH;
@@ -1344,7 +1357,7 @@ function drawTimeline(){
 }
 {const ro=new ResizeObserver(()=>{if(state==='over')drawTimeline()});ro.observe($('tlfig'))}
 function toTitle(){leaveNet();document.body.classList.remove('ingame');state='title';paused=false;$('hud').hidden=true;show('title');attract()}
-function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
+function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('bToLobby').hidden=!(G&&G.practice&&isHost()&&L);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
 function toggle(id,force){if(state!=='play')return;const el=$(id),open=force!==undefined?force:el.hidden;if(open===!el.hidden)return;for(const o of['lb','upg'])$(o).hidden=true;el.hidden=!open;
   if(open&&id==='lb')$('lbg').innerHTML=lbHTML();if(open&&id==='upg'){fitUpg();renderUpg()}}
 function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');return}const i=islandAt(player);if(!i)return;
@@ -1355,9 +1368,9 @@ function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');ret
 function goLandscape(toggleOff){if(!TOUCH)return;try{if(document.fullscreenElement){if(toggleOff===true)document.exitFullscreen().catch(()=>{});return}const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 $('bPlay').onclick=()=>{SND.init();goLandscape();toMenu('')};
 $('bBack').onclick=()=>{state='title';show('title')};
-$('bResume').onclick=()=>togglePause(false);$('bQuit').onclick=toTitle;
+$('bResume').onclick=()=>togglePause(false);$('bQuit').onclick=toTitle;$('bToLobby').onclick=()=>{paused=false;show(null);backToLobby()};
 $('bAgain').onclick=backToLobby;$('bTitle').onclick=toTitle;
-$('bLb').onclick=()=>toggle('lb');$('bUpg').onclick=()=>{if(player&&!(player.dead>0))toggle('upg')};$('bPause').onclick=()=>togglePause(true);
+$('bLb').onclick=()=>toggle('lb');$('bGod').onclick=()=>toggleGod();$('bUpg').onclick=()=>{if(player&&!(player.dead>0))toggle('upg')};$('bPause').onclick=()=>togglePause(true);
 const sndToggle=()=>{SND.init();SND.on=!SND.on;for(const id of['bSnd','bSnd2'])$(id).textContent=SND.on?'Sound':'Muted';if(SND.m)SND.m.gain.value=SND.on?.45:0};
 $('bSnd').onclick=sndToggle;$('bSnd2').onclick=sndToggle;
 $('bRanks2').onclick=()=>{togglePause(false);toggle('lb',true)};
@@ -1371,8 +1384,9 @@ addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscr
 $('abil').onclick=()=>{if(state==='play'&&!paused&&player)doAbility()};
 $('help').onclick=()=>{$('help').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true});
+$('suMsg').onclick=e=>{if(e.target.id==='bReset'&&player&&G.practice){if(!act('reset'))resetUp(player);setTimeout(renderUpg,60)}};
 $('urows').onclick=$('suFac').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||!player)return;const k=b.dataset.buy,u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!u||player.up[k]>=u.max)return;
-  if(shopMode()==='off'||player.gold<upCost(player,k))return;
+  if(shopMode()==='off'||(!G.practice&&player.gold<upCost(player,k)))return;
   if(act('buy',k))return;if(buy(player,k))renderUpg()};
 $('tq').onclick=e=>{const b=e.target.closest('[data-k]');if(b)portKey(b.dataset.k)};
 
@@ -1386,6 +1400,7 @@ addEventListener('keydown',e=>{
   if(k===' ')doAbility();
   else if(k==='q'||k==='r')portKey(k);
   else if(k==='tab')toggle('lb',true);
+  else if(k==='g')toggleGod();
 });
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==='tab'&&state==='play'){e.preventDefault();toggle('lb',false)}});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.l=mouse.r=false});
@@ -1446,6 +1461,8 @@ const myId=()=>!NET||NET.role==='host'?'host':NET.me;
 const myMember=()=>L&&L.members.find(m=>m.id===myId());
 const teamCount=k=>L.members.filter(m=>m.al===k).length;
 function broadcast(m){if(!NET||NET.role!=='host')return;for(const c of NET.conns.values()){try{c.send(m)}catch(e){}}}
+function toggleGod(){if(!G||!G.practice||!player)return;const v=!player.god;player.god=v;act('god',v)||setGod(player,v);syncGod()}
+function syncGod(){const b=$('bGod');b.hidden=!(G&&G.practice);if(!b.hidden)b.innerHTML=`Damage: ${player&&player.god?'Off':'On'} <small>G</small>`;b.classList.toggle('godon',!!(player&&player.god))}
 function act(a,v){if(NET&&NET.role==='client'&&NET.conn){try{NET.conn.send({t:'x',a,v})}catch(e){}return true}return false}
 function doFire(side){if(!act('fire',side))fire(player,side)}
 function doAbility(){if(!act('ab'))useAbility(player)}
@@ -1457,12 +1474,13 @@ function showLobby(){document.body.classList.remove('ingame');state='lobby';paus
 function renderLobby(){
   if(!L||$('lobby').hidden)return;
   const host=isHost(),me=myMember(),mid=myId();
-  $('lcode').textContent=L.code||'·····';$('bCopy').disabled=!L.code;
+  $('lcode').textContent=L.code||'·····';$('bCopy').disabled=!L.code;$('lrib').textContent=L.practice?'Practice Waters':'Who\'s Flag Do Ye Wave?';
   const humans=L.members.filter(m=>!m.bot&&!m.host),waiting=humans.filter(m=>!m.ready);
   let st='';
   if(host){st=NET.status==='online'?(waiting.length?`Waiting for ${waiting.length} captain${waiting.length>1?'s':''} to ready up`:humans.length?'All hands ready. Start when ye like.':'Share the code so friends can join, or fill the seas with bots.')
       :NET.status==='offline'?'Offline: online play isn’t available here (use the GitHub Pages version). Ye can still play with bots.':'Opening lobby…'}
   else st=L.phase==='lobby'?(me&&me.ready?'Ready! Waiting for the host to start.':'Pick yer flag, then press Ready.'):'Waiting for the host to return to the lobby…';
+  if(L.practice)st='Practice: free upgrades, damage on or off, no winner. '+st;
   const ls=$('lstatus');ls.textContent=st;ls.classList.toggle('err',host&&NET.status==='offline');
   $('cols').innerHTML=ORDER.map(k=>{const A=ALLI[k],mem=L.members.filter(m=>m.al===k),room=mem.length<TEAM_MAX,open=L.phase==='lobby';
     const rows=mem.map(m=>`<li class="${m.id===mid?'me':''}"><span class="nm">${esc(m.name)}</span><span class="tags">${m.host?'<i>Host</i>':''}${m.bot?'<i>Bot</i>':''}${!m.bot&&!m.host?(m.ready?'<i class="ok">Ready</i>':'<i class="no">Not ready</i>'):''}${m.id===mid?'<i class="you">You</i>':''}</span>${host&&m.bot&&open?`<button class="rm" data-rm="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">✕</button>`:''}</li>`).join('');
@@ -1477,6 +1495,7 @@ function renderLobby(){
 $('cols').onclick=e=>{const j=e.target.closest('[data-join]'),b=e.target.closest('[data-bot]'),r=e.target.closest('[data-rm]');
   if(j)setTeam(j.dataset.join);else if(b)addBot(b.dataset.bot);else if(r)removeBot(r.dataset.rm)};
 $('bHost').onclick=()=>{SND.init();goLandscape();hostLobby()};
+$('bPractice').onclick=()=>{SND.init();goLandscape();hostLobby(true)};
 $('bJoin').onclick=()=>{SND.init();goLandscape();const c=$('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){toMenu('Enter the 5-character lobby code.',true);return}joinLobby(c)};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('bJoin').click()});
 $('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
@@ -1497,12 +1516,12 @@ function addBot(k,quiet){if(!isHost()||!L||L.phase!=='lobby'||teamCount(k)>=TEAM
   const used=new Set(L.members.map(m=>m.name)),pool=NAMES.filter(n=>!used.has(n)),name=pool.length?pool[Math.random()*pool.length|0]:'Bot '+(L.members.length+1);
   L.members.push({id:'bot-'+(++L.botN),name,al:k,ready:true,bot:true,host:false});if(!quiet)pushLobby()}
 function removeBot(id){if(!isHost()||!L)return;const i=L.members.findIndex(m=>m.id===id&&m.bot);if(i>=0){L.members.splice(i,1);pushLobby()}}
-function pushLobby(){if(!L)return;broadcast({t:'lobby',L:{code:L.code,phase:L.phase,members:L.members}});renderLobby()}
+function pushLobby(){if(!L)return;broadcast({t:'lobby',L:{code:L.code,phase:L.phase,practice:!!L.practice,members:L.members}});renderLobby()}
 
 /* ---------- host ---------- */
-function hostLobby(){
+function hostLobby(practice){
   leaveNet();
-  L={code:null,phase:'lobby',botN:0,members:[{id:'host',name:myName(),al:'azure',ready:true,bot:false,host:true}]};
+  L={code:null,phase:'lobby',botN:0,practice:!!practice,members:[{id:'host',name:myName(),al:'azure',ready:true,bot:false,host:true}]};
   NET={role:'host',peer:null,conns:new Map(),status:'opening',sendT:0,crSent:-1};
   showLobby();openHostPeer(0);
 }
@@ -1543,7 +1562,8 @@ function hostMsg(id,m){
       if(a==='fire')fire(s,m.v<0?-1:1);
       else if(a==='ab')useAbility(s);
       else if(a==='q'){const i=islandAt(s);if(i)i.owner===s.al?deposit(s,i):steal(s,i)}
-      else if(a==='buy'&&typeof m.v==='string')buy(s,m.v)}}
+      else if(a==='buy'&&typeof m.v==='string')buy(s,m.v)
+      else if(a==='reset')resetUp(s);else if(a==='god')setGod(s,m.v)}}
 }
 function dropConn(id){
   NET.conns.delete(id);const i=L.members.findIndex(m=>m.id===id);if(i>=0)L.members.splice(i,1);
@@ -1553,9 +1573,9 @@ function dropConn(id){
 function hostStart(){
   if(!L||L.phase!=='lobby'||L.members.some(m=>!m.bot&&!m.host&&!m.ready))return;
   L.phase='game';
-  buildGame(L.members.map(m=>({name:m.name,al:m.al,kind:m.host?'me':m.bot?'bot':'remote',peer:m.host||m.bot?null:m.id})));
+  buildGame(L.members.map(m=>({name:m.name,al:m.al,kind:m.host?'me':m.bot?'bot':'remote',peer:m.host||m.bot?null:m.id})));G.practice=!!L.practice;
   NET.crSent=-1;NETEV.length=0;
-  broadcast({t:'lobby',L:{code:L.code,phase:L.phase,members:L.members}});
+  broadcast({t:'lobby',L:{code:L.code,phase:L.phase,practice:!!L.practice,members:L.members}});
   broadcast({t:'start',ships:G.ships.map(s=>({id:s.id,name:s.name,al:s.al,peer:s.peer,x:Math.round(s.x),y:Math.round(s.y),a:+s.a.toFixed(3)}))});
   enterPlay();
 }
@@ -1594,12 +1614,13 @@ function clientMsg(m){
   if(m.t==='welcome'){NET.me=String(m.you)}
   else if(m.t==='deny'){toMenu(String(m.r||'Couldn’t join.'),true)}
   else if(m.t==='lobby'&&m.L&&Array.isArray(m.L.members)){
-    L={code:typeof m.L.code==='string'?m.L.code.slice(0,8):null,phase:String(m.L.phase),members:m.L.members.slice(0,TEAM_MAX*3).map(x=>({id:String(x.id),name:cleanName(x.name),al:ORDER.includes(x.al)?x.al:'azure',ready:!!x.ready,bot:!!x.bot,host:!!x.host}))};
+    L={code:typeof m.L.code==='string'?m.L.code.slice(0,8):null,phase:String(m.L.phase),practice:!!m.L.practice,members:m.L.members.slice(0,TEAM_MAX*3).map(x=>({id:String(x.id),name:cleanName(x.name),al:ORDER.includes(x.al)?x.al:'azure',ready:!!x.ready,bot:!!x.bot,host:!!x.host}))};
     if(state==='menu'||state==='lobby'||(state==='play'&&L.phase==='lobby')){if($('lobby').hidden)showLobby();else renderLobby()}
     else if(state==='over')renderLobby()}
   else if(m.t==='start'&&Array.isArray(m.ships)){
     buildGame(m.ships.slice(0,40).map(x=>({id:+x.id,name:cleanName(x.name),al:ORDER.includes(x.al)?x.al:'azure',kind:x.peer!=null&&String(x.peer)===NET.me?'me':'view',x:x.x,y:x.y,a:x.a})),true);
     if(!player){toMenu('Joined a match without a ship. Try again.',true);return}
+    G.practice=!!(L&&L.practice);
     NET.phases={};enterPlay()}
   else if(m.t==='s'){if(state==='play'&&G&&G.client)applySnap(m)}
   else if(m.t==='end'){if(state==='play'&&G&&G.client){G.tl=cleanTl(m.tl);endGame(ORDER.includes(m.w)?m.w:null)}}
