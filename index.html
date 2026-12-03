@@ -166,6 +166,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .part.poor .pr{background:#7a6a50;color:#d8c8a8}.part.max .pr{background:#2e6b3a;color:#c8ffd0}
 .part:hover{filter:brightness(1.12)}.part:active{transform:translateY(1px)}
 .shipup.off .part:not(.max){filter:grayscale(.7) brightness(.78);cursor:default}
+.part .pp{align-items:center}.part .pp .stp{font-style:normal;font-size:13px;line-height:1;margin-left:2px;color:rgba(255,255,255,.35)}.part.max .pp .stp{color:#ffd54a}
+.part.max{border-color:#f2c230;box-shadow:inset 0 0 0 2px #ffe089}
+.su-bonus{position:absolute;left:698px;top:60px;width:112px;box-sizing:border-box;padding:6px;background:rgba(42,25,12,.88);border:2px solid #e9c64e;border-radius:8px;display:flex;flex-direction:column;gap:3px}
+.su-bonus h4{margin:0 0 1px;font:400 16px/1.1 "Pirata One",serif;color:#ffe089}
+.su-bonus div{display:flex;align-items:center;gap:5px;padding:1px 3px;border-radius:5px;font-weight:800;font-size:11px;line-height:18px;color:#e9cf8f;white-space:nowrap}
+.su-bonus div.on{background:rgba(46,107,58,.55);color:#9dffa8}
+.su-bonus i{width:16px;height:16px;flex:none;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center}.su-bonus i svg{width:11px;height:11px}
+.fac{position:absolute;left:8px;top:58px;width:168px;height:74px;box-sizing:border-box;border:3px solid var(--c);border-radius:10px;background:var(--bg);color:#fff3d6;padding:4px 6px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;text-align:left}
+.fac .r1{display:flex;align-items:center;gap:6px}.fac .em{width:28px;height:28px;flex:none;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center}.fac .em svg{width:22px;height:22px}
+.fac .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.05}.fac .nm b{font:400 17px/1 "Pirata One",serif;white-space:nowrap}.fac .nm small{font-weight:800;font-size:11px;line-height:1;color:#ffe089;white-space:nowrap;margin-left:4px}
+.fac .r2{display:flex;align-items:center;gap:6px}.fac .nx{flex:1;min-width:0}
+.fac .pr{flex:none;min-width:44px;padding:0 5px;box-sizing:border-box;text-align:center;font:400 16px/24px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:3px}
+.fac .nx{font-weight:800;font-size:11px;line-height:1.2;color:#9dffa8}
+.fac .pp{display:flex;gap:2px;align-items:center}.fac .pp i{width:14px;height:5px;border-radius:3px;background:rgba(0,0,0,.35)}.fac .pp i.on{background:#fff}
+.fac.poor .pr{background:#7a6a50;color:#d8c8a8}.fac.max .pr{background:#2e6b3a;color:#c8ffd0}.fac.max{border-color:#f2c230;box-shadow:inset 0 0 0 2px #ffe089}
+.fac:hover{filter:brightness(1.12)}.shipup.off .fac:not(.max){filter:grayscale(.7) brightness(.78);cursor:default}
 #touch{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none}
 #tq button{height:44px;padding:0 14px;border-radius:6px;border:3px solid var(--edge);background:rgba(140,90,50,.92);color:#fff;font:400 18px "Pirata One",serif}
@@ -366,6 +382,8 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
     <svg class="su-hull" width="816" height="362" viewBox="0 0 816 362" aria-hidden="true"><path d="M596 286Q616 306 626 314" fill="none" stroke="#e9cf8f" stroke-width="3" stroke-dasharray="4 4"/><g transform="translate(-29.8 -26.5) scale(1.55)"><path d="M450 150Q410 92 300 90L80 96Q36 100 36 150Q36 200 80 204L300 210Q410 208 450 150Z" fill="#a8683c" stroke="#5a3418" stroke-width="5"/><path d="M300 150H470" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/></g></svg>
     <div class="su-head"><b class="su-rib">Upgrades</b><span class="su-msg" id="suMsg"></span><span class="su-gold"><i class="coin"></i><span id="suGold"></span></span><button class="su-x" data-close="upg" aria-label="Close">✕</button></div>
     <div id="urows"></div>
+    <div id="suFac"></div>
+    <div class="su-bonus" id="suBonus"></div>
   </div></div></div>
 </div>
 
@@ -502,6 +520,11 @@ const ALLI={
   emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+20% max health',active:'Shield',cd:10,dur:3,adesc:'Block all cannon damage for 3 s'}
 };
 const ORDER=['azure','crimson','emerald'];
+/* Faction upgrade: 2 levels that improve the alliance's active ability. Level 1 cuts its cooldown by ×1.5 for everyone. */
+const FAC_COST=[100,150],FACU={k:'fac',max:2,tag:'Faction'};
+const FAC={azure:[{t:'Quick vanish',d:'Cooldown 20 → 13 s'},{t:'Slip away',d:'Adds a short dash'}],
+  crimson:[{t:'Quick reload',d:'Cooldown 10 → 7 s'},{t:'Heavy shot',d:'Bigger cannonballs'}],
+  emerald:[{t:'Quick shield',d:'Cooldown 10 → 7 s'},{t:'Mending ward',d:'Shield heals 30% HP'}]};
 const ISL_DEF=[
   {id:'lapis',name:'Lapis Laguna',home:'azure',x:2200,y:750},
   {id:'jade',name:'Jade Point',home:'emerald',x:1050,y:3000},
@@ -598,7 +621,8 @@ const SND={ctx:null,on:true,m:null,nb:null,
     else if(kind==='bank'){[880,1100,1320,1760].forEach((f,i)=>this.tone(t+i*.06,f,f,.12,.13*vol,'triangle'))}
     else if(kind==='sink'){this.noise(t,1.4,400,.6,.6*vol);this.tone(t,160,40,1.2,.25*vol,'sawtooth')}
     else if(kind==='cap'){[523,659,784,1046].forEach((f,i)=>this.tone(t+i*.12,f,f,.3,.18*vol,'triangle'))}
-    else if(kind==='abil')this.tone(t,300,900,.3,.2*vol,'sine')},
+    else if(kind==='abil')this.tone(t,300,900,.3,.2*vol,'sine')
+    else if(kind==='max'){[784,988,1175,1568].forEach((f,i)=>this.tone(t+i*.07,f,f,.24,.16*vol,'triangle'));this.tone(t+.32,1568,2093,.55,.13*vol,'sine')}},
   sea(){const c=this.ctx,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=380;
     const g=c.createGain();g.gain.value=.07;const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.12;lg.gain.value=.04;l.connect(lg);lg.connect(g.gain);
     s.connect(f);f.connect(g);g.connect(this.m);s.start();l.start()}
@@ -640,24 +664,25 @@ function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;ret
   hold:Math.round(C.BASE.hold*(1+.5*u.coffers)),
   chest:full('coffers')?1.25:1,
   steal:STEAL[u.raid],
-  hitGold:full('raid')?2:1}}
+  hitGold:full('raid')?2:1,
+  abCd:ALLI[a].cd/((u.fac||0)>=1?1.5:1)}}
 /* every gold gain goes through here so the hold cap applies; returns what actually fit */
 function addGold(s,amt){const room=Math.max(0,s.st.hold-s.gold),g=Math.min(amt,room);s.gold+=g;
   if(g<amt&&s.human&&s.fullT<=0){s.fullT=1.5;fx('full',s.id)}return g}
 /* kind: 'me' (this device's ship), 'remote' (another player, host side), 'bot', 'view' (client-side mirror) */
 function makeShip(name,al,kind){
   const isPlayer=kind==='me';
-  const s={id:++uid,name,al,isPlayer,throttle:null,remote:kind==='remote',human:kind==='me'||kind==='remote',peer:null,inp:{tu:0,ja:null,sa:0,fl:false,fr:false},x:0,y:0,a:0,v:0,sail:0,turn:0,up:{speed:0,accel:0,hp:0,guns:0,reload:0,coffers:0,raid:0},fullT:0,spent:0,
+  const s={id:++uid,name,al,isPlayer,throttle:null,remote:kind==='remote',human:kind==='me'||kind==='remote',peer:null,inp:{tu:0,ja:null,sa:0,fl:false,fr:false},x:0,y:0,a:0,v:0,sail:0,turn:0,up:{speed:0,accel:0,hp:0,guns:0,reload:0,coffers:0,raid:0,fac:0},fullT:0,spent:0,
     gold:0,banked:0,healAcc:0,healT:1,kills:0,caps:0,deaths:0,dead:0,rlL:0,rlR:0,abCd:0,shield:0,stealth:0,repCd:0,stealCd:0,trail:[],trailT:0,flash:0,dmgF:null,killer:null};
   s.st=stats(s);s.hp=s.st.maxHp;
   if(kind==='bot')s.bot=newBrain();
   return s}
-const newBrain=()=>({t:0,mode:'loot',modeT:0,bank:rnd(90,220),aggro:rnd(520,700),raidBias:rnd(.25,.6),wx:0,wy:0,foe:null,raid:null,port:null,crate:null,shopT:0});
+const newBrain=()=>({t:0,mode:'loot',modeT:0,bank:rnd(90,220),aggro:rnd(460,620),raidBias:rnd(.2,.45),greed:rnd(.8,1.2),wx:0,wy:0,foe:null,raid:null,port:null,crate:null,shopT:0});
 function makeIslands(){return ISL_DEF.map(d=>({...d,owner:d.home,prog:0,capBy:null,contested:false,
   shape:blob(118,13,.16),palms:[[rnd(-40,-10),rnd(-40,-15)],[rnd(10,40),rnd(-30,0)],[rnd(-20,20),rnd(10,35)]]}))}
 /* roster: [{name,al,kind,peer?,id?,x?,y?,a?}]; client=true builds a mirror that only renders host snapshots */
 function buildGame(roster,client){
-  G={time:C.MATCH,pts:{azure:0,crimson:0,emerald:0},caps:{azure:0,crimson:0,emerald:0},stat:{shots:0,hits:0},raid:{},ships:[],balls:[],crates:[],parts:[],floats:[],islands:makeIslands(),crateT:0,crVer:0,crUid:0,over:false,t:0,client:!!client,tl:{s:[[0,0,0,0]],e:[]},tlT:5};
+  G={time:C.MATCH,pts:{azure:0,crimson:0,emerald:0},caps:{azure:0,crimson:0,emerald:0},stat:{shots:0,hits:0,chest:0,steal:0,hitg:0},raid:{},ships:[],balls:[],crates:[],parts:[],floats:[],islands:makeIslands(),crateT:0,crVer:0,crUid:0,over:false,t:0,client:!!client,tl:{s:[[0,0,0,0]],e:[]},tlT:5};
   player=null;
   for(const r of roster){const s=makeShip(r.name,r.al,r.kind);if(r.id!=null)s.id=r.id;s.peer=r.peer||null;G.ships.push(s);if(r.kind==='me')player=s;
     if(client){s.x=s.tx=+r.x||0;s.y=s.ty=+r.y||0;s.a=s.ta=+r.a||0}}
@@ -694,7 +719,7 @@ const byId=id=>(G&&G.ships.find(s=>s.id===id))||null;
 const isMe=id=>!!player&&player.id===id;
 function fx(...e){FX[e[0]](...e.slice(1));if(NET&&NET.role==='host'&&NET.conns.size&&state==='play')NETEV.push(e)}
 const FX={
-  b(x,y,vx,vy,ai,lf){if(G.client)G.balls.push({x,y,vx,vy,life:C.BALL_LIFE*(lf||1),al:ORDER[ai]});const n=Math.hypot(vx,vy)||1;part(x+vx/n*6,y+vy/n*6,'smoke',3,{s0:10,s1:40,vx:vx/n*60,vy:vy/n*60,life:.8})},
+  b(x,y,vx,vy,ai,lf,big){if(G.client)G.balls.push({x,y,vx,vy,life:C.BALL_LIFE*(lf||1),al:ORDER[ai],big});const n=Math.hypot(vx,vy)||1;part(x+vx/n*6,y+vy/n*6,'smoke',3,{s0:10,s1:40,vx:vx/n*60,vy:vy/n*60,life:.8})},
   boom(x,y){sfx('boom',x,y)},
   h(tid,amt,blocked,sid){const t=byId(tid);if(!t)return;
     if(blocked){if(isMe(tid)||isMe(sid))float(t.x,t.y-34,'Blocked','#b8ffd0',16);return}
@@ -708,7 +733,12 @@ const FX={
   bk(sid,g){const s=byId(sid);if(!s||!isMe(sid))return;g=g|0;toast(`Banked <b>${g}</b> gold for ${tag(s.al,ALLI[s.al].name)}`);float(s.x,s.y-40,'+'+g+' banked','#ffe27a',22);sfx('bank',s.x,s.y);part(s.x,s.y,'spark',14,{s0:40,s1:140})},
   rp(sid,amt){const s=byId(sid);if(s&&isMe(sid)&&amt>0)float(s.x,s.y-36,'+'+(amt|0)+' HP','#8dffa0',16)},
   st(sid,got){const s=byId(sid);if(!s||!isMe(sid))return;if(got>0){float(s.x,s.y-36,'+'+(got|0)+' stolen','#ffe27a',18);sfx('coin',s.x,s.y)}else float(s.x,s.y-36,'Coffers empty','#fff',15)},
-  up(sid,k){const s=byId(sid),u=UPG.find(x=>x.k===k);if(!s||!u||!isMe(sid))return;sfx('bank',s.x,s.y);float(s.x,s.y-40,u.tag+' upgraded','#ffe27a',18);if(!$('upg').hidden)renderUpg()},
+  up(sid,k,lv){const s=byId(sid),u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!s||!u||!isMe(sid))return;
+    const done=lv>=u.max,F=k==='fac'?FAC[s.al][Math.max(0,(lv||1)-1)]:null;
+    if(done){sfx('max',s.x,s.y);part(s.x,s.y,'star',28,{s0:70,s1:200,life:1.2,r:7});
+      toast(k==='fac'?`★ <b>${F.t}</b> unlocked: ${F.d}`:`★ <b>${u.tag}</b> maxed: ${u.bonus}`,true)}
+    else sfx('bank',s.x,s.y);
+    float(s.x,s.y-40,k==='fac'?F.t+'!':u.tag+' upgraded','#ffe27a',18);if(!$('upg').hidden)renderUpg()},
   full(sid){const s=byId(sid);if(s&&isMe(sid))float(s.x,s.y-50,'Hold full! Bank it','#ffb35c',18)},
   c(sid,x,y,got){if(!isMe(sid))return;float(x,y-14,'+'+(got|0),'#ffe27a',20);part(x,y,'spark',8,{s0:30,s1:110});sfx('coin',x,y);pulseGold()},
   cp(ii,ci,pi){const i=G.islands[ii],c=ORDER[ci],p=ORDER[pi];if(!i||!c||!p)return;part(i.x,i.y,'spark',40,{s0:60,s1:260,life:1.4});sfx('cap',i.x,i.y);
@@ -720,19 +750,20 @@ const FX={
 /* ---------- Combat ---------- */
 function fire(s,side){
   if(s.dead)return;const k=side<0?'rlL':'rlR';if(s[k]>0)return;s[k]=s.st.reload;
+  const bk=side<0?'bigL':'bigR',big=s[bk]?1:0;s[bk]=0;
   const hx=Math.cos(s.a),hy=Math.sin(s.a),nx=side<0?hy:-hy,ny=side<0?-hx:hx,n=s.st.guns;
-  for(let i=0;i<n;i++){const off=n===1?0:(-1+2*i/(n-1))*22;const px=s.x+hx*off+nx*13,py=s.y+hy*off+ny*13;
-    const sp=C.BALL_SPEED*rnd(.95,1.05),spr=rnd(-.04,.04);
+  for(let i=0;i<n;i++){const off=n===1?0:(-1+2*i/(n-1))*(big?34:22);const px=s.x+hx*off+nx*13,py=s.y+hy*off+ny*13;
+    const sp=C.BALL_SPEED*rnd(.95,1.05),spr=big?(-1+2*i/Math.max(1,n-1))*.06+rnd(-.02,.02):rnd(-.04,.04);
     const vx=(nx+hx*spr)*sp+hx*s.v*.6,vy=(ny+hy*spr)*sp+hy*s.v*.6;
-    G.balls.push({x:px,y:py,vx,vy,life:C.BALL_LIFE*s.st.range,owner:s,dmg:s.st.dmg});G.stat.shots++;
-    fx('b',Math.round(px),Math.round(py),Math.round(vx),Math.round(vy),ORDER.indexOf(s.al),s.st.range)}
+    G.balls.push({x:px,y:py,vx,vy,life:C.BALL_LIFE*s.st.range,owner:s,dmg:s.st.dmg,big});G.stat.shots++;
+    fx('b',Math.round(px),Math.round(py),Math.round(vx),Math.round(vy),ORDER.indexOf(s.al),s.st.range,big)}
   s.stealth=0;fx('boom',Math.round(s.x),Math.round(s.y));
 }
 function damage(t,amt,src){
   if(t.dead)return;
   if(t.shield>0){fx('h',t.id,0,1,src?src.id:0);return}
   t.hp-=amt;t.killer=src;
-  if(src&&src.al!==t.al)addGold(src,Math.round(amt*C.GOLD_PER_DMG*src.st.hitGold));
+  if(src&&src.al!==t.al)G.stat.hitg+=addGold(src,Math.round(amt*C.GOLD_PER_DMG*src.st.hitGold));
   fx('h',t.id,Math.round(amt*10)/10,0,src?src.id:0);
   if(t.hp<=0)sink(t,src);
 }
@@ -745,10 +776,10 @@ function sink(t,src){
   fx('k',t.id,src?src.id:0);
 }
 function useAbility(s){
-  if(s.dead||s.abCd>0)return;const A=ALLI[s.al];s.abCd=A.cd;
-  if(s.al==='crimson'){s.rlL=0;s.rlR=0}
-  else if(s.al==='azure')s.stealth=A.dur;
-  else s.shield=A.dur;
+  if(s.dead||s.abCd>0)return;const A=ALLI[s.al],f2=(s.up.fac||0)>=2;s.abCd=s.st.abCd;
+  if(s.al==='crimson'){s.rlL=0;s.rlR=0;if(f2)s.bigL=s.bigR=1}          // Heavy shot: the next volley on each side
+  else if(s.al==='azure'){s.stealth=A.dur;if(f2)s.dashT=.6}            // Slip away: short burst of speed
+  else{s.shield=A.dur;if(f2)s.regenT=A.dur}                            // Mending ward: heal while shielded
   fx('a',s.id);
 }
 
@@ -762,22 +793,29 @@ function steal(s,i){if(s.stealCd>0||i.owner===s.al)return;s.stealCd=1;
   const room=Math.floor(s.st.hold-s.gold);if(room<=0){addGold(s,1);return}
   const amt=Math.min(s.st.steal,Math.floor(G.pts[i.owner]),room);
   if(amt<=0){if(s.human)fx('st',s.id,0);return}
-  addGold(s,amt);G.pts[i.owner]-=amt;if(s.human)fx('st',s.id,amt)}
-const upCost=(s,k)=>C.UPG_COST[s.up[k]];
-function buy(s,k){const u=UPG.find(x=>x.k===k);if(!u||s.up[k]>=u.max)return false;const c=upCost(s,k);if(s.gold<c)return false;
+  addGold(s,amt);G.pts[i.owner]-=amt;G.stat.steal+=amt;if(s.human)fx('st',s.id,amt)}
+const upCost=(s,k)=>k==='fac'?FAC_COST[s.up.fac]:C.UPG_COST[s.up[k]];
+function buy(s,k){const u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!u||s.up[k]>=u.max)return false;const c=upCost(s,k);if(s.gold<c)return false;
   if(!((s.portT??99)<=C.SHOP_GRACE+.5))return false;
   s.gold-=c;s.spent+=c;const oldMax=s.st.maxHp;s.up[k]++;s.st=stats(s);s.hp+=s.st.maxHp-oldMax;
-  if(s.human)fx('up',s.id,k);return true}
+  if(s.human)fx('up',s.id,k,s.up[k]);return true}
 
 /* ---------- Bots ---------- */
 const nearest=(s,list)=>{let b=null,bd=1e9;for(const o of list){const d=dist(s,o);if(d<bd){bd=d;b=o}}return b};
 function steerTo(s,tx,ty){
   let dx=tx-s.x,dy=ty-s.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
-  {const wx=s.x-WH.x,wy=s.y-WH.y,wd=Math.hypot(wx,wy)||1,R=WH.eye+260;if(wd<R){const w=(R-wd)/90;dx+=wx/wd*w;dy+=wy/wd*w}}
+  if(Math.hypot(tx-WH.x,ty-WH.y)>WH.eye+80){const wx=s.x-WH.x,wy=s.y-WH.y,wd=Math.hypot(wx,wy)||1,R=WH.eye+260;if(wd<R){const w=(R-wd)/90;dx+=wx/wd*w;dy+=wy/wd*w}}
   for(const i of G.islands){const ix=s.x-i.x,iy=s.y-i.y,id=Math.hypot(ix,iy)||1,R=C.LAND_R+150;
     if(id<R){const w=(R-id)/70,sg=Math.sign(ix*dy-iy*dx)||1;dx+=(ix/id)*w+(-iy/id)*w*.8*sg;dy+=(iy/id)*w+(ix/id)*w*.8*sg}}
   {const ad=arenaD(s),m=240;if(ad>ARENA.r-m){const w=(ad-(ARENA.r-m))/m*2;dx-=(s.x-ARENA.x)/ad*w;dy-=(s.y-ARENA.y)/ad*w}}
   return Math.atan2(dy,dx)}
+/* chest value to a bot: gold it can actually carry, divided by travel distance; the Maelstrom's eye only when its pile is rich */
+function bestCrate(s,range,cone){const room=s.st.hold-s.gold;if(room<8)return null;let best=null,bv=0;
+  for(const c of G.crates){const d=dist(s,c);if(d>range)continue;const inEye=Math.hypot(c.x-WH.x,c.y-WH.y)<WH.eye+60;
+    if(cone){const rel=Math.abs(wrapA(Math.atan2(c.y-s.y,c.x-s.x)-s.a));if(rel>cone)continue}
+    let v=Math.min(c.val*s.st.chest,room);if(inEye){let pile=0;for(const o of G.crates)if(Math.hypot(o.x-WH.x,o.y-WH.y)<WH.eye+60)pile+=o.val;if(pile<70)continue;v=Math.min(pile,room)}
+    const score=v*(s.bot.greed||1)/(d+260);if(score>bv){bv=score;best=c}}
+  return best}
 function botDecide(s){
   const b=s.bot;let foe=null,fd=b.aggro;
   for(const o of G.ships){if(o.dead||o.al===s.al||o.stealth>0)continue;const d=dist(s,o);if(d<fd){fd=d;foe=o}}
@@ -786,6 +824,7 @@ function botDecide(s){
     if(s.al==='azure'&&low&&foe&&fd<350)useAbility(s);return}
   if(b.mode==='port')b.mode='loot';
   if(!own.length&&b.mode!=='raid'&&b.mode!=='fight'){const en=G.islands.filter(i=>i.owner!==s.al);b.mode='raid';b.modeT=rnd(35,50);b.raid=G.raid[s.al]=nearest(s,en)}
+  if(foe&&fd>380&&b.mode!=='raid'){const gc=bestCrate(s,650,0);if(gc&&dist(s,gc)<fd){b.mode='loot';b.crate=gc;b.modeT=Math.max(b.modeT,3);return}}
   if(foe&&(b.mode!=='raid'||fd<360)){b.mode='fight';b.foe=foe;return}
   if(b.mode==='fight'&&b.raid&&b.raid.owner!==s.al&&b.modeT>0){b.mode='raid';return}
   if(b.mode==='fight'){b.mode='loot';b.modeT=0}
@@ -793,9 +832,9 @@ function botDecide(s){
   if(threat){b.mode='defend';b.raid=threat;return}
   if(b.mode==='defend'){b.mode='loot';b.modeT=0}
   if(b.modeT<=0){const en=G.islands.filter(i=>i.owner!==s.al);
-    if(en.length&&Math.random()<b.raidBias){b.mode='raid';b.modeT=rnd(35,50);if(!G.raid[s.al]||G.raid[s.al].owner===s.al)G.raid[s.al]=en[Math.random()*en.length|0];b.raid=G.raid[s.al]}else{b.mode='loot';b.modeT=rnd(10,18)}}
+    if(en.length&&Math.random()<b.raidBias){b.mode='raid';b.modeT=rnd(35,50);if(!G.raid[s.al]||G.raid[s.al].owner===s.al)G.raid[s.al]=en[Math.random()*en.length|0];b.raid=G.raid[s.al]}else{b.mode='loot';b.modeT=rnd(14,24)}}
   if(b.mode==='raid'&&b.raid.owner===s.al){b.mode='loot';b.modeT=rnd(4,8)}
-  if(b.mode==='loot'){let best=null,bd=1500;for(const c of G.crates){if(Math.hypot(c.x-WH.x,c.y-WH.y)<WH.eye+220)continue;const d=dist(s,c);if(d<bd){bd=d;best=c}}b.crate=best;
+  if(b.mode==='loot'){b.crate=bestCrate(s,2600,0)||null;const best=b.crate;
     if(!best&&(!b.wx||Math.hypot(b.wx-s.x,b.wy-s.y)<160)){[b.wx,b.wy]=inArena(400)}}
 }
 function botUpdate(s,dt){
@@ -804,7 +843,7 @@ function botUpdate(s,dt){
   let tx=s.x+Math.cos(s.a)*200,ty=s.y+Math.sin(s.a)*200,sail=3;
   if(b.mode==='port'){const i=b.port,dx=s.x-i.x,dy=s.y-i.y,d=Math.hypot(dx,dy)||1;tx=i.x+dx/d*240;ty=i.y+dy/d*240;
     if(d<C.ZONE_R-40&&i.owner===s.al){sail=1;
-      if(b.shopT<=0){b.shopT=1;if(Math.random()<.6){const opts=UPG.filter(u=>s.up[u.k]<u.max&&s.gold>=upCost(s,u.k));if(opts.length)buy(s,opts[Math.random()*opts.length|0].k)}}
+      if(b.shopT<=0){b.shopT=1;if(Math.random()<.6){const opts=[...UPG,FACU].filter(u=>s.up[u.k]<u.max&&s.gold>=upCost(s,u.k));if(opts.length)buy(s,opts[Math.random()*opts.length|0].k)}}
       deposit(s,i);
       if(s.gold<1&&s.hp>=s.st.maxHp-.5){b.mode='loot';b.modeT=0;b.bank=rnd(90,240)}}}
   else if(b.mode==='fight'&&b.foe&&!b.foe.dead){const f=b.foe,d=dist(s,f),lead=d/C.BALL_SPEED;
@@ -817,14 +856,19 @@ function botUpdate(s,dt){
   else if((b.mode==='raid'||b.mode==='defend')&&b.raid){const i=b.raid,dx=s.x-i.x,dy=s.y-i.y,d=Math.hypot(dx,dy)||1;
     if(d>C.ZONE_R-60){tx=i.x+dx/d*230;ty=i.y+dy/d*230}else{const a=Math.atan2(dy,dx)+.6;tx=i.x+Math.cos(a)*230;ty=i.y+Math.sin(a)*230;sail=2;if(b.mode==='raid')steal(s,i)}}
   else{const c=b.crate;if(c&&G.crates.includes(c)){tx=c.x;ty=c.y}else if(b.wx){tx=b.wx;ty=b.wy}}
+  if(b.mode!=='fight'&&b.mode!=='loot'&&!(b.mode==='port'&&(s.hp<s.st.maxHp*.4||dist(s,b.port)<C.ZONE_R))&&!((b.mode==='raid'||b.mode==='defend')&&b.raid&&dist(s,b.raid)<C.ZONE_R+60)){
+    if(!(b.grab&&G.crates.includes(b.grab)&&dist(s,b.grab)<520))b.grab=bestCrate(s,420,1.2);
+    if(b.grab){tx=b.grab.x;ty=b.grab.y;sail=3}}
   const ang=steerTo(s,tx,ty);s.turn=clamp(wrapA(ang-s.a)*3,-1,1);s.sail=sail;
 }
 
 /* ---------- Update ---------- */
 function shipPhysics(s,dt){
+  if(s.dashT>0){s.dashT-=dt;s.v=Math.max(s.v,s.st.maxSpeed*1.9)}
+  if(s.regenT>0){s.regenT-=dt;if(!s.dead)s.hp=Math.min(s.st.maxHp,s.hp+.1*s.st.maxHp*dt)}
   if(s.throttle!=null){ /* keyboard: hold W to speed up, S to slow down, neither = keep current speed */
     const mx=s.st.maxSpeed;
-    if(s.throttle>0)s.v=Math.min(mx,s.v+s.st.accel*dt);else if(s.throttle<0)s.v=Math.max(0,s.v-s.st.accel*1.5*dt);else if(s.v>mx)s.v=Math.max(mx,s.v-s.st.accel*dt);
+    if(s.throttle>0)s.v=s.v>mx?Math.max(mx,s.v-s.st.accel*dt):Math.min(mx,s.v+s.st.accel*dt);else if(s.throttle<0)s.v=Math.max(0,s.v-s.st.accel*1.5*dt);else if(s.v>mx)s.v=Math.max(mx,s.v-s.st.accel*dt);
     s.sail=s.v<4?0:Math.min(3,Math.ceil(s.v/mx*3-.05))}
   else{const tgt=s.st.maxSpeed*s.sail/3;
     s.v=s.v<tgt?Math.min(tgt,s.v+s.st.accel*dt):Math.max(tgt,s.v-s.st.accel*1.5*dt)}
@@ -863,13 +907,13 @@ function update(dt){
   // cannonballs
   for(let k=G.balls.length-1;k>=0;k--){const b=G.balls[k];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=false;
     for(const s of S){if(s.dead||s.al===b.owner.al)continue;const dx=b.x-s.x,dy=b.y-s.y,c=Math.cos(s.a),sn=Math.sin(s.a);
-      if(Math.abs(dx*c+dy*sn)<32&&Math.abs(-dx*sn+dy*c)<14){damage(s,b.dmg,b.owner);G.stat.hits++;hit=true;break}}
+      if(Math.abs(dx*c+dy*sn)<(b.big?40:32)&&Math.abs(-dx*sn+dy*c)<(b.big?22:14)){damage(s,b.dmg,b.owner);G.stat.hits++;hit=true;break}}
     if(hit)G.balls.splice(k,1);else if(b.life<=0){G.balls.splice(k,1);part(b.x,b.y,'splash',6,{s0:10,s1:60,life:.7});sfx('splash',b.x,b.y)}}
   // crates
   G.crateT-=dt;if(G.crateT<=0){G.crateT=C.CRATE_EVERY;if(G.crates.length<C.CRATES)spawnCrate()}
   {let moved=false;for(const c of G.crates)if(whirl(c,dt,false))moved=true;if(moved)G.crVer++}
   for(let k=G.crates.length-1;k>=0;k--){const c=G.crates[k];for(const s of S){if(s.dead)continue;if(Math.abs(s.x-c.x)<30&&Math.abs(s.y-c.y)<30){
-    const got=addGold(s,Math.round(c.val*s.st.chest));if(got<=0)continue;c.val=Math.max(0,c.val-Math.ceil(got/s.st.chest));G.crVer++;if(c.val<=0)G.crates.splice(k,1);if(s.human)fx('c',s.id,Math.round(c.x),Math.round(c.y),got);break}}}
+    const got=addGold(s,Math.round(c.val*s.st.chest));if(got<=0)continue;G.stat.chest+=got;c.val=Math.max(0,c.val-Math.ceil(got/s.st.chest));G.crVer++;if(c.val<=0)G.crates.splice(k,1);if(s.human)fx('c',s.id,Math.round(c.x),Math.round(c.y),got);break}}}
   // time since each ship was last inside one of its own island rings (shop grace period)
   for(const s of S){const pi=s.dead>0?null:islandAt(s);s.portT=pi&&pi.owner===s.al?0:(s.portT??99)+dt}
   // hotspots
@@ -1064,11 +1108,13 @@ function render(){
     ctx.fillStyle='#f2c230';ctx.beginPath();ctx.arc(0,0,5+(c.val>15?1.5:0),0,TAU);ctx.fill();ctx.restore()}
   if(player&&!(player.dead>0)&&state==='play')drawFans(player,z);
   for(const s of G.ships)if(!s.dead&&visible(s.x,s.y,140,v))drawShip(s);
-  ctx.fillStyle='#22252a';for(const b of G.balls){if(!visible(b.x,b.y,20,v))continue;ctx.fillStyle='rgba(0,40,60,.25)';ctx.beginPath();ctx.arc(b.x+3,b.y+5,4,0,TAU);ctx.fill();ctx.fillStyle='#24272c';ctx.beginPath();ctx.arc(b.x,b.y,4.5,0,TAU);ctx.fill()}
+  ctx.fillStyle='#22252a';for(const b of G.balls){if(!visible(b.x,b.y,20,v))continue;const br=b.big?9:4.5;ctx.fillStyle='rgba(0,40,60,.25)';ctx.beginPath();ctx.arc(b.x+3,b.y+5,br-.5,0,TAU);ctx.fill();ctx.fillStyle='#24272c';ctx.beginPath();ctx.arc(b.x,b.y,br,0,TAU);ctx.fill()}
   for(const p of G.parts){if(!visible(p.x,p.y,30,v))continue;const t=p.life/p.max;
     if(p.type==='smoke'){ctx.fillStyle=`rgba(235,235,235,${.55*t})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(2-t),0,TAU);ctx.fill()}
     else if(p.type==='splash'){ctx.strokeStyle=`rgba(255,255,255,${.9*t})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1.6-t),0,TAU);ctx.stroke()}
     else if(p.type==='wood'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=t;ctx.fillStyle='#8a5a2f';ctx.fillRect(-p.r/2,-2,p.r,4);ctx.restore()}
+    else if(p.type==='star'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+G.t*3);ctx.globalAlpha=t;ctx.fillStyle='#ffe27a';ctx.beginPath();
+      for(let q=0;q<8;q++){const rr=q%2?p.r*.35:p.r,aa=q*Math.PI/4;ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ctx.closePath();ctx.fill();ctx.restore()}
     else{ctx.fillStyle=`rgba(255,220,80,${t})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,TAU);ctx.fill()}}
   for(const i of G.islands)drawIslandLabels(i,v);
   for(const s of G.ships)if(!s.dead&&visible(s.x,s.y,140,v))drawShipTag(s,z);
@@ -1097,7 +1143,7 @@ function hud(){
   $('hp').classList.toggle('healing',p.hp>(p.hpSeen??p.hp)+.01&&!(p.dead>0));p.hpSeen=p.hp;
   $('hp').querySelector('i').style.width=clamp(p.hp/p.st.maxHp,0,1)*100+'%';$('hp').querySelector('span').textContent=Math.max(0,Math.ceil(p.hp))+' / '+Math.round(p.st.maxHp);
   for(const[id,r]of[['canL',p.rlL],['canR',p.rlR],['tFL',p.rlL],['tFR',p.rlR]]){const el=$(id);el.style.setProperty('--p',1-r/p.st.reload);el.classList.toggle('ready',r<=0)}
-  const ab=$('abil'),A=ALLI[p.al];ab.querySelector('.cd').style.setProperty('--c',p.abCd/A.cd);ab.querySelector('.n').textContent=p.abCd>0?Math.ceil(p.abCd):'';ab.classList.toggle('on',p.shield>0||p.stealth>0);
+  const ab=$('abil'),A=ALLI[p.al];ab.querySelector('.cd').style.setProperty('--c',p.abCd/p.st.abCd);ab.querySelector('.n').textContent=p.abCd>0?Math.ceil(p.abCd):'';ab.classList.toggle('on',p.shield>0||p.stealth>0);
   $('dead').hidden=!(p.dead>0);if(p.dead>0)$('deadT').textContent=(p.killer?`Sunk by ${p.killer.name}. `:'')+`Back at sea in ${Math.ceil(p.dead)}…`;
   const i=p.dead>0?null:islandAt(p);const q=!i?'':i.owner===p.al?'own':'enemy';
   if(q!==lastQ){lastQ=q;const tq=$('tq');tq.hidden=!q;tq.innerHTML=q==='own'?'<button data-k="q">Bank</button><button data-k="r">Upgrade</button>':q?'<button data-k="q">Steal</button>':''}
@@ -1120,10 +1166,17 @@ function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
     const sty=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;--c:${u.c};--bg:${mixHex(u.c,.38)};border-radius:${L.r||'10px'};${L.clip?`clip-path:${L.clip};`:''}${L.pad?`padding:${L.pad};`:''}`;
     return `<button class="${cls}" data-buy="${u.k}" style="${sty}" title="${u.tag}: ${u.text}. Max bonus: ${u.bonus}" aria-label="${u.tag}, ${u.lbl}, level ${lv} of ${u.max}${maxed?', maxed':', '+cost+' gold'}">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></span>
-      <span class="tx"><span class="nm"><b>${u.tag}</b><small>${u.lbl}</small></span><span class="pp">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</span><span class="st">${st}</span></span>
+      <span class="tx"><span class="nm"><b>${u.tag}</b><small>${u.lbl}</small></span><span class="pp">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}<b class="stp">★</b></span><span class="st">${st}</span></span>
       <span class="pr">${pr}</span></button>`}).join('');
+  // bonus board: every max bonus, lit once earned
+  $('suBonus').innerHTML='<h4>★ Max bonuses</h4>'+UPG.map(u=>`<div class="${p.up[u.k]>=u.max?'on':''}" style="--c:${u.c}" title="${u.tag}: ${u.bonus}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></i>${u.bs}${p.up[u.k]>=u.max?' ✓':''}</div>`).join('');
+  // faction card: upgrades the alliance's active ability
+  {const A=ALLI[p.al],fl=p.up.fac||0,fmax=fl>=2,fc=fmax?0:FAC_COST[fl],F=FAC[p.al];
+   $('suFac').innerHTML=`<button class="fac${fmax?' max':p.gold<fc?' poor':''}" data-buy="fac" style="--c:${A.sail};--bg:${mixHex(A.sail,.38)}" title="${F[0].t}: ${F[0].d}. ${F[1].t}: ${F[1].d}." aria-label="${A.active} upgrade, level ${fl} of 2${fmax?', maxed':', '+fc+' gold'}">
+     <span class="r1"><span class="em">${emblemSVG(p.al,'#fff')}</span><span class="nm"><b>${A.active}</b><span class="pp">${[0,1].map(k=>`<i class="${k<fl?'on':''}"></i>`).join('')}<small>Ability</small></span></span></span>
+     <span class="r2"><span class="nx">${fmax?'★ '+F[1].d:F[fl].d}</span>${fmax?'':`<span class="pr">${fc} <i class="coin"></i></span>`}</span></button>`}
   upSig=shopSig()}
-const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player)].join('|'):'';
+const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player),player.al].join('|'):'';
 function fitUpg(){const k=Math.min((innerWidth-16)/824,(innerHeight-16)/370,1.6),w=$('shipwrap');w.style.width=824*k+'px';w.style.height=370*k+'px';$('shipup').style.transform=`scale(${k})`}
 addEventListener('resize',()=>{if(!$('upg').hidden)fitUpg()});
 function shopTick(dt){if(state!=='play'||!player||!G)return;const p=player,dead=p.dead>0,i=dead?null:islandAt(p),inPort=!!i&&i.owner===p.al;
@@ -1132,7 +1185,7 @@ function shopTick(dt){if(state!=='play'||!player||!G)return;const p=player,dead=
   if(dead){$('upg').hidden=true;return}
   const mode=shopMode();$('suBar').style.width=mode==='grace'?(1-shopT/C.SHOP_GRACE)*100+'%':'0';
   if(shopSig()!==upSig)renderUpg()}
-const upLv=s=>UPG.reduce((t,u)=>t+s.up[u.k],0);
+const upLv=s=>UPG.reduce((t,u)=>t+s.up[u.k],0)+(s.up.fac||0);
 function lbHTML(final){const S=G.ships,top=(arr,f,fmt)=>arr.slice(0,5).map(s=>`<li class="${s===player?'me':''}"><span><i class="dot" style="background:${ALLI[s.al].sail}"></i>${esc(s.name)}</span><span>${fmt(f(s))}</span></li>`).join('');
   const by=(f,g)=>[...S].sort((a,b)=>f(b)-f(a)||(g?g(b)-g(a):0));
   const al=ORDER.map(k=>({k,g:S.filter(s=>s.al===k).reduce((t,s)=>t+s.gold,0)})).sort((a,b)=>b.g-a.g);
@@ -1315,7 +1368,7 @@ addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscr
 $('abil').onclick=()=>{if(state==='play'&&!paused&&player)doAbility()};
 $('help').onclick=()=>{$('help').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true});
-$('urows').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||!player)return;const k=b.dataset.buy,u=UPG.find(x=>x.k===k);if(!u||player.up[k]>=u.max)return;
+$('urows').onclick=$('suFac').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||!player)return;const k=b.dataset.buy,u=k==='fac'?FACU:UPG.find(x=>x.k===k);if(!u||player.up[k]>=u.max)return;
   if(shopMode()==='off'||player.gold<upCost(player,k))return;
   if(act('buy',k))return;if(buy(player,k))renderUpg()};
 $('tq').onclick=e=>{const b=e.target.closest('[data-k]');if(b)portKey(b.dataset.k)};
@@ -1512,7 +1565,7 @@ function snap(){
   const m={t:'s',tm:+G.time.toFixed(2),p:ORDER.map(k=>Math.floor(G.pts[k])),
     is:G.islands.map(i=>[ORDER.indexOf(i.owner),+i.prog.toFixed(3),i.capBy?ORDER.indexOf(i.capBy):-1,i.contested?1:0,i.blocked?1:0]),
     sh:G.ships.map(s=>[s.id,Math.round(s.x),Math.round(s.y),+s.a.toFixed(3),Math.round(s.v),s.sail,Math.round(s.hp*10)/10,+Math.max(0,s.dead).toFixed(2),Math.floor(s.gold),
-      +s.shield.toFixed(2),+s.stealth.toFixed(2),+s.rlL.toFixed(2),+s.rlR.toFixed(2),+s.abCd.toFixed(2),s.kills,s.caps,s.deaths,UPG.map(u=>s.up[u.k]),s.killer?s.killer.id:0,s.name,Math.floor(s.banked)])};
+      +s.shield.toFixed(2),+s.stealth.toFixed(2),+s.rlL.toFixed(2),+s.rlR.toFixed(2),+s.abCd.toFixed(2),s.kills,s.caps,s.deaths,[...UPG.map(u=>s.up[u.k]),s.up.fac||0],s.killer?s.killer.id:0,s.name,Math.floor(s.banked)])};
   if(G.crVer!==NET.crSent){NET.crSent=G.crVer;m.cr=G.crates.map(c=>[c.id,Math.round(c.x),Math.round(c.y),c.val])}
   if(NETEV.length)m.ev=NETEV.splice(0);
   return m;
@@ -1560,7 +1613,7 @@ function applySnap(m){
     const wasDead=s.dead>0;s.tx=num(r[1]);s.ty=num(r[2]);s.ta=num(r[3]);s.v=num(r[4]);if(s!==player||player.throttle!=null)s.sail=clamp(r[5]|0,0,3);
     s.hp=num(r[6]);s.dead=num(r[7]);s.gold=num(r[8]);s.shield=num(r[9]);s.stealth=num(r[10]);s.rlL=num(r[11]);s.rlR=num(r[12]);s.abCd=num(r[13]);
     s.kills=num(r[14]);s.caps=num(r[15]);s.deaths=num(r[16]);
-    if(Array.isArray(r[17])){const key=r[17].join(',');if(key!==s.upKey){s.upKey=key;UPG.forEach((u,i)=>s.up[u.k]=clamp(r[17][i]|0,0,u.max));s.st=stats(s);if(s===player&&!$('upg').hidden)renderUpg()}}
+    if(Array.isArray(r[17])){const key=r[17].join(',');if(key!==s.upKey){s.upKey=key;UPG.forEach((u,i)=>s.up[u.k]=clamp(r[17][i]|0,0,u.max));s.up.fac=clamp(r[17][UPG.length]|0,0,2);s.st=stats(s);if(s===player&&!$('upg').hidden)renderUpg()}}
     s.killer=r[18]?byId(num(r[18])):null;if(typeof r[19]==='string')s.name=cleanName(r[19]);s.banked=num(r[20]);
     if(wasDead&&!(s.dead>0)){s.x=s.tx;s.y=s.ty;s.a=s.ta;s.trail=[]}}
   if(Array.isArray(m.cr)){const ph={};for(const c of G.crates)ph[c.id]=c.ph;
@@ -1578,7 +1631,7 @@ function clientUpdate(dt){
     if(!(s.dead>0)){s.tx+=Math.cos(s.ta)*s.v*dt;s.ty+=Math.sin(s.ta)*s.v*dt;trailTick(s,dt)}}
   for(let i=G.balls.length-1;i>=0;i--){const b=G.balls[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=false;
     for(const s of G.ships){if(s.dead>0||s.al===b.al)continue;const dx=b.x-s.x,dy=b.y-s.y,c=Math.cos(s.a),sn=Math.sin(s.a);
-      if(Math.abs(dx*c+dy*sn)<32&&Math.abs(-dx*sn+dy*c)<14){hit=true;break}}
+      if(Math.abs(dx*c+dy*sn)<(b.big?40:32)&&Math.abs(-dx*sn+dy*c)<(b.big?22:14)){hit=true;break}}
     if(hit)G.balls.splice(i,1);else if(b.life<=0){G.balls.splice(i,1);part(b.x,b.y,'splash',6,{s0:10,s1:60,life:.7});sfx('splash',b.x,b.y)}}
   NET.sendT-=dt;
   if(NET.sendT<=0&&NET.conn){NET.sendT=.05;try{NET.conn.send({t:'i',tu:player.turn,ja:joy.active?joy.ang:null,sa:player.sail,th:player.throttle,fl:!!(mouse.l||touch.fl),fr:!!(mouse.r||touch.fr)})}catch(e){}}
@@ -1599,7 +1652,7 @@ addEventListener('beforeunload',leaveNet);
 
 attract();
 {const h=(location.hash||'').slice(1).toUpperCase();if(/^[A-Z2-9]{5}$/.test(h))$('codeIn').value=h}
-window.__plunder={SND,stats,get G(){return G},update,get state(){return state},endGame,C,get L(){return L},get NET(){return NET},hostLobby,hostStart,joinLobby};
+window.__plunder={SND,stats,useAbility,fire,buy,get G(){return G},update,get state(){return state},endGame,C,get L(){return L},get NET(){return NET},hostLobby,hostStart,joinLobby};
 requestAnimationFrame(frame);
 }
 </script>
