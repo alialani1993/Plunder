@@ -562,7 +562,7 @@ const C={
   HEAL:0.10,                                    // repair over time: 10% of max HP per second inside yer own uncontested ring
   CAP_TIME:10,SHOP_GRACE:4, HOT_INCOME:5,                    // 10 s capture (GDD said ~30 s), +5 gold/s (prototype: captured islands only, shared by the alliance). GDD's +300 capture reward removed
   UPG_COST:[50,75,100,150],                     // cost of level 1/2/3/4 on any track; level 4 (150) needs one Coffers level to carry; maxing all 6 tracks = 1,800 gold
-  CRATES:35, CRATE_EVERY:4, GOLD_PER_DMG:0.5, CRATE_NEAR_HOT:0.45, RESPAWN:5,
+  CRATES:35, CRATE_EVERY:4, GOLD_PER_HIT:5, CRATE_NEAR_HOT:0.45, RESPAWN:5,
   ZONE_R:380, LAND_R:150, BOTS_PER_TEAM:3
 };
 /* The Maelstrom: a whirlpool in the middle of the sea. Chests inside it are pulled in and swirl in the eye;
@@ -581,8 +581,8 @@ function whirl(o,dt,ship){const dx=WH.x-o.x,dy=WH.y-o.y,d=Math.hypot(dx,dy);if(d
   const pull=!ship&&d<WH.chestRest?0:P[0]+P[1]*f,sw=S[0]+S[1]*f;
   o.x+=(ux*pull-uy*sw)*dt;o.y+=(uy*pull+ux*sw)*dt;return f}
 const ALLI={
-  azure:{name:'Azure Corsairs',theme:'Swift',zone:'#3e5f96',deep:'#1f3459',sail:'#2d6fd1',ui:'#2350a8',passive:'+10% max move speed',active:'Stealth',cd:20,dur:3,adesc:'Vanish from enemy eyes for 3 s (firing reveals you)'},
-  crimson:{name:'Crimson Fleet',theme:'Aggressive',zone:'#a84c4c',deep:'#5a1212',sail:'#c63434',ui:'#8e1717',passive:'+10% cannon damage',active:'Instant Reload',cd:20,dur:0,adesc:'Both broadsides reload instantly'},
+  azure:{name:'Azure Corsairs',theme:'Swift',zone:'#3e5f96',deep:'#1f3459',sail:'#2d6fd1',ui:'#2350a8',passive:'+20% max move speed',active:'Stealth',cd:20,dur:3,adesc:'Vanish from enemy eyes for 3 s (firing reveals you)'},
+  crimson:{name:'Crimson Fleet',theme:'Aggressive',zone:'#a84c4c',deep:'#5a1212',sail:'#c63434',ui:'#8e1717',passive:'+50% cannon damage',active:'Instant Reload',cd:20,dur:0,adesc:'Both broadsides reload instantly'},
   emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+25% max health',active:'Shield',cd:20,dur:3,adesc:'Block all cannon damage for 3 s'}
 };
 const ORDER=['azure','crimson','emerald'];
@@ -737,7 +737,7 @@ let helpT=0,hudT=0,lbT=0,miniT=0;
 
 /* maxing a track ("full") adds a small free bonus on top */
 function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;return{
-  maxSpeed:C.BASE.speed*(1+.10*u.speed+(full('speed')?.10:0))*(a==='azure'?1.1:1),
+  maxSpeed:C.BASE.speed*(1+.10*u.speed+(full('speed')?.10:0))*(a==='azure'?1.2:1),
   accel:C.BASE.accel*(1+.10*u.accel),
   turn:full('accel')?1.2:1,
   maxHp:(C.BASE.hp+20*u.hp)*(a==='emerald'?1.25:1),   // Hull: +20 HP per level (two cannonballs)
@@ -745,7 +745,7 @@ function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;ret
   guns:C.BASE.guns+u.guns,
   range:full('guns')?1.2:1,
   reload:C.BASE.reload*(1-.10*u.reload-(full('reload')?.10:0)),
-  dmg:C.BASE.dmg*(a==='crimson'?1.1:1),
+  dmg:C.BASE.dmg*(a==='crimson'?1.5:1),
   hold:Math.round(C.BASE.hold*(1+.5*u.coffers)),
   chest:full('coffers')?1.25:1,
   steal:STEAL[u.raid],
@@ -850,7 +850,7 @@ function damage(t,amt,src){
   if(G.practice&&t.god){fx('h',t.id,0,1,src?src.id:0);return}
   if(t.shield>0){fx('h',t.id,0,1,src?src.id:0);return}
   t.hp-=amt;t.killer=src;
-  if(src&&src.al!==t.al)G.stat.hitg+=addGold(src,Math.round(amt*C.GOLD_PER_DMG*src.st.hitGold));
+  if(src&&src.al!==t.al)G.stat.hitg+=addGold(src,C.GOLD_PER_HIT*src.st.hitGold);   // gold per hit, whatever the damage
   fx('h',t.id,Math.round(amt*10)/10,0,src?src.id:0);
   if(t.hp<=0)sink(t,src);
 }
@@ -1399,6 +1399,10 @@ flagTick(0);
 /* ---------- Changelog: version history from the button next to the build number on the title screen.
    Add a new entry at the TOP of CHANGELOG with every build you publish. Tags: new | balance | fix | visual | online ---------- */
 const CHANGELOG=[
+  {build:17,date:'2026-12-03',changes:[
+    ['balance','Crimson Fleet passive raised to +50% cannon damage'],
+    ['balance','Azure Corsairs passive raised to +20% max speed'],
+    ['balance','Hitting an enemy pays a flat 5 gold per cannonball, whatever its damage']]},
   {build:16,date:'2026-12-03',changes:[
     ['visual','Title screen centred, with a big gold-trimmed Plunder nameplate on top of the menu'],
     ['new','Tap an alliance flag on the title screen to read what that faction is about'],
