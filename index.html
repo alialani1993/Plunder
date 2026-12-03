@@ -142,7 +142,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .pips i.on{background:#ffb35c}
 .urow .btn{font-size:21px;padding:6px 12px;display:flex;align-items:center;gap:6px}
 #upg .note{margin:10px 2px 0;font-size:14px;text-align:center}
-@media(min-width:1000px){#upg .frame{width:min(980px,96vw)}#urows{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
+#upg .shipwrap{position:relative;flex:none}
+.shipup{position:absolute;left:0;top:0;width:816px;height:362px;transform-origin:0 0;background:#1f6f86;border:4px solid #7a5530;border-radius:8px;overflow:hidden;font-family:"Alegreya Sans",sans-serif;color:#fff3d6}
+.su-hull{position:absolute;left:0;top:0}
+.su-bar{position:absolute;left:0;top:0;height:6px;width:0;background:#ffe089;z-index:2}
+.su-head{position:absolute;left:10px;top:8px;right:10px;display:flex;align-items:center;gap:10px}
+.su-rib{font:400 24px/1 "Pirata One",serif;color:#fff3d6;background:#c0453a;border:3px solid #fff3d6;outline:2px solid #7a2a22;padding:4px 18px}
+.su-msg{font-weight:800;font-size:14px;line-height:1.2}.shipup.grace .su-msg{color:#ffe089}.shipup.off .su-msg{color:#ffd0b0}
+.su-gold{margin-left:auto;display:flex;align-items:center;gap:6px;background:#4a2a12;color:#ffe089;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px}
+.su-x{width:44px;height:44px;border:3px solid #fff3d6;border-radius:6px;background:#c0453a;color:#fff3d6;font-size:22px;font-weight:800;cursor:pointer}
+.part{position:absolute;box-sizing:border-box;border:3px solid var(--c);background:var(--bg);color:#fff3d6;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;text-align:left;padding:0 8px 0 6px;transition:filter .2s}
+.part.v{flex-direction:column;justify-content:center;gap:4px;padding:4px}.part.left{align-items:flex-start}
+.part .ic{width:30px;height:30px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.part .ic svg{width:20px;height:20px}
+.part .tx{display:flex;flex-direction:column;gap:2px;min-width:0}.part.v .tx{align-items:center}.part.left .tx{align-items:flex-start}
+.part .nm{display:flex;gap:6px;align-items:baseline}.part.v .nm,.part.stack .nm{flex-direction:column;align-items:inherit;gap:1px}
+.part .nm b{font:400 17px/1 "Pirata One",serif;white-space:nowrap}
+.part .nm small{font-weight:800;font-size:12px;line-height:1.1;color:#ffe089;white-space:nowrap}
+.part .pp{display:flex;gap:2px}.part .pp i{width:12px;height:5px;border-radius:3px;background:rgba(0,0,0,.35)}.part .pp i.on{background:#fff}
+.part .st{font-weight:800;font-size:12px;color:#9dffa8;white-space:nowrap}
+.part .pr{flex:none;min-width:48px;padding:0 6px;box-sizing:border-box;text-align:center;font:400 17px/26px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:4px}
+.part:not(.v) .pr{margin-left:auto}
+.part.poor .pr{background:#7a6a50;color:#d8c8a8}.part.max .pr{background:#2e6b3a;color:#c8ffd0}.part.q .pr{background:#2d63c4;color:#fff}
+.part:hover{filter:brightness(1.12)}.part:active{transform:translateY(1px)}
+.shipup.off .part:not(.q):not(.max){filter:grayscale(.7) brightness(.78)}
 #touch{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none}
 #tq button{height:44px;padding:0 14px;border-radius:6px;border:3px solid var(--edge);background:rgba(140,90,50,.92);color:#fff;font:400 18px "Pirata One",serif}
@@ -337,7 +360,12 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
   </div>
   <div id="dead" hidden><h2>Ye've been sunk!</h2><p id="deadT"></p></div>
   <div id="lb" class="modal" hidden><div class="board"><button class="x" data-close="lb" aria-label="Close">✕</button><h2>Leaderboards</h2><div class="lbg" id="lbg"></div></div></div>
-  <div id="upg" class="modal" hidden><div class="frame"><div class="ribbon">Upgrades</div><button class="x" data-close="upg" aria-label="Close">✕</button><div id="urows"></div><p class="note">Each level costs 50 → 75 → 100 → 150 gold. Level 4 needs a Coffers upgrade to carry 150. Max a track for a free bonus. Upgrades last this match only; buy them inside a port yer alliance holds.</p></div></div>
+  <div id="upg" class="modal" hidden><div class="shipwrap" id="shipwrap"><div class="shipup" id="shipup">
+    <div class="su-bar" id="suBar"></div>
+    <svg class="su-hull" width="816" height="362" viewBox="0 0 816 362" aria-hidden="true"><path d="M596 286Q616 306 626 314" fill="none" stroke="#e9cf8f" stroke-width="3" stroke-dasharray="4 4"/><g transform="translate(-29.8 -26.5) scale(1.55)"><path d="M450 150Q410 92 300 90L80 96Q36 100 36 150Q36 200 80 204L300 210Q410 208 450 150Z" fill="#a8683c" stroke="#5a3418" stroke-width="5"/><path d="M300 150H470" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/></g></svg>
+    <div class="su-head"><b class="su-rib">Upgrades</b><span class="su-msg" id="suMsg"></span><span class="su-gold"><i class="coin"></i><span id="suGold"></span></span><button class="su-x" data-close="upg" aria-label="Close">✕</button></div>
+    <div id="urows"></div>
+  </div></div></div>
 </div>
 
 <div id="title" class="screen">
@@ -447,7 +475,7 @@ const C={
   BASE:{speed:210,accel:60,hp:40,guns:2,reload:2.0,dmg:10,hold:100}, // hold = max gold carried; each Coffers level adds 50% of this // placeholder base stats (210 px/s = 30 m/s as in video)
   PXM:7, TURN:1.5, BALL_SPEED:560, BALL_LIFE:0.95,
   HEAL:0.10,                                    // repair over time: 10% of max HP per second inside yer own uncontested ring
-  CAP_TIME:10, HOT_INCOME:5,                    // 10 s capture (GDD said ~30 s), +5 gold/s (prototype: captured islands only, shared by the alliance). GDD's +300 capture reward removed
+  CAP_TIME:10,SHOP_GRACE:4, HOT_INCOME:5,                    // 10 s capture (GDD said ~30 s), +5 gold/s (prototype: captured islands only, shared by the alliance). GDD's +300 capture reward removed
   UPG_COST:[50,75,100,150],                     // cost of level 1/2/3/4 on any track; level 4 (150) needs one Coffers level to carry; maxing all 6 tracks = 1,800 gold
   CRATES:35, CRATE_EVERY:4, GOLD_PER_DMG:0.5, CRATE_NEAR_HOT:0.45, RESPAWN:5,
   ZONE_R:380, LAND_R:150, BOTS_PER_TEAM:3
@@ -479,14 +507,24 @@ const ISL_DEF=[
   {id:'ruby',name:'Ruby Reef',home:'crimson',x:3350,y:3000}
 ];
 const UPG=[
-  {k:'speed',tag:'Sails',max:4,text:'+10% max speed',bonus:'+10% more max speed',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
-  {k:'accel',tag:'Rigging',max:4,text:'+10% acceleration',bonus:'+20% turning speed',fmt:s=>(s.accel/C.PXM).toFixed(1)+' m/s²'},
-  {k:'hp',tag:'Hull',max:4,text:'+15% max health',bonus:'repairs 50% faster in yer ring',fmt:s=>Math.round(s.maxHp)+' HP'},
-  {k:'guns',tag:'Guns',max:3,text:'+1 cannon per side',bonus:'cannonballs fly 20% farther',fmt:s=>s.guns+' per side'},
-  {k:'reload',tag:'Powder crew',max:3,text:'−10% reload time',bonus:'another −10% reload time',fmt:s=>s.reload.toFixed(2)+' s'},
-  {k:'coffers',tag:'Coffers',max:3,text:'+50% max gold held',bonus:'chests worth +25%',fmt:s=>s.hold+' gold'},
-  {k:'raid',tag:'Raiders',max:3,text:'Steal more per raid',bonus:'double gold from cannon hits',fmt:s=>s.steal+' gold per steal'}
+  {k:'speed',tag:'Sails',lbl:'Max speed',max:4,text:'+10% max speed',bonus:'+10% more max speed',bs:'+10% speed',c:'#3d8fd6',ic:'M12 3v17M12 5c5 2 7 6 7 11h-7M12 7c-3 2-5 5-5 9h5M5 20h14',n:s=>(s.maxSpeed/C.PXM).toFixed(1),u:'m/s',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
+  {k:'accel',tag:'Rigging',lbl:'Acceleration',max:4,text:'+10% acceleration',bonus:'+20% turning speed',bs:'+20% turning',c:'#c98a3a',ic:'M3 8h10a3 3 0 1 0-3-3M3 12h14a3 3 0 1 1-3 3M3 16h7',n:s=>(s.accel/C.PXM).toFixed(1),u:'m/s²',fmt:s=>(s.accel/C.PXM).toFixed(1)+' m/s²'},
+  {k:'hp',tag:'Hull',lbl:'Max health',max:4,text:'+15% max health',bonus:'repairs 50% faster in yer ring',bs:'faster repairs',c:'#2f9e86',ic:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM8 11h8',n:s=>Math.round(s.maxHp),u:'HP',fmt:s=>Math.round(s.maxHp)+' HP'},
+  {k:'guns',tag:'Guns',lbl:'Cannons',max:3,text:'+1 cannon per side',bonus:'cannonballs fly 20% farther',bs:'+20% range',c:'#d24b3c',ic:'M3 11l11-5 2.5 5.5-11 5zM16.5 8.5l4-1.8M6.5 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',n:s=>s.guns,u:'per side',fmt:s=>s.guns+' per side'},
+  {k:'reload',tag:'Powder crew',lbl:'Reload speed',max:3,text:'−10% reload time',bonus:'another −10% reload time',bs:'−10% reload',c:'#ee8a2c',ic:'M7 3h10M7 21h10M8 3c0 6 8 5 8 9s-8 3-8 9M16 3c0 6-8 5-8 9s8 3 8 9',n:s=>s.reload.toFixed(2),u:'s',fmt:s=>s.reload.toFixed(2)+' s'},
+  {k:'coffers',tag:'Coffers',lbl:'Gold capacity',max:3,text:'+50% max gold held',bonus:'chests worth +25%',bs:'chests +25%',c:'#d9ad2a',ic:'M3 10h18v10H3zM3 10c0-5 18-5 18 0M3 14h18M12 13v3',n:s=>s.hold,u:'gold',fmt:s=>s.hold+' gold'},
+  {k:'raid',tag:'Raiders',lbl:'Steal amount',max:3,text:'Steal more per raid',bonus:'double gold from cannon hits',bs:'2× hit gold',c:'#8b5fd6',ic:'M5 4l11 11M19 4L8 15M13 17l4-4M7 13l4 4M4 20l3-3M20 20l-3-3',n:s=>s.steal,u:'gold',fmt:s=>s.steal+' gold per steal'}
 ];
+/* where each part sits on the ship-shaped upgrade screen (px inside the 816×362 board) */
+const PART={
+  coffers:{x:36,y:138,w:138,h:132,v:1,r:'62px 10px 10px 62px',pad:'4px 4px 4px 18px'},
+  speed:{x:182,y:138,w:140,h:132,v:1},
+  accel:{x:330,y:138,w:142,h:132,v:1},
+  hp:{x:480,y:138,w:210,h:132,v:1,left:1,r:'10px 0 0 10px',clip:'polygon(0 0,62% 0,100% 50%,62% 100%,0 100%)',pad:'4px 70px 4px 14px'},
+  guns:{x:182,y:78,w:290,h:54},
+  reload:{x:182,y:276,w:290,h:54},
+  raid:{x:574,y:284,w:236,h:62,stack:1,r:'0',clip:'polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)',pad:'0 26px 0 24px'}};
+const mixHex=(a,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h('#3a200e');return`rgb(${A.map((v,i)=>Math.round(v*t+B[i]*(1-t))).join(',')})`};
 const STEAL=[10,15,30,50];   // gold taken per steal at Raiders level 0..3
 const NAMES=['Salty Meg','Barnacle Bill','One-Eyed Jack','Mad Morgan','Cutlass Kate','Bilge Rat Bob','Stormy Pete','Old Gristle','Captain Kelp','Sea Biscuit','Lady Scurvy','Davy Deckhand','Rum Runner','Iron Annie','Squid Lips','Gunpowder Gus','Black Bess','Peg-Leg Pam'];
 
@@ -726,7 +764,7 @@ function steal(s,i){if(s.stealCd>0||i.owner===s.al)return;s.stealCd=1;
   addGold(s,amt);G.pts[i.owner]-=amt;if(s.human)fx('st',s.id,amt)}
 const upCost=(s,k)=>C.UPG_COST[s.up[k]];
 function buy(s,k){const u=UPG.find(x=>x.k===k);if(!u||s.up[k]>=u.max)return false;const c=upCost(s,k);if(s.gold<c)return false;
-  const i=islandAt(s);if(!i||i.owner!==s.al)return false;
+  if(!((s.portT??99)<=C.SHOP_GRACE+.5))return false;
   s.gold-=c;s.spent+=c;const oldMax=s.st.maxHp;s.up[k]++;s.st=stats(s);s.hp+=s.st.maxHp-oldMax;
   if(s.human)fx('up',s.id,k);return true}
 
@@ -831,6 +869,8 @@ function update(dt){
   {let moved=false;for(const c of G.crates)if(whirl(c,dt,false))moved=true;if(moved)G.crVer++}
   for(let k=G.crates.length-1;k>=0;k--){const c=G.crates[k];for(const s of S){if(s.dead)continue;if(Math.abs(s.x-c.x)<30&&Math.abs(s.y-c.y)<30){
     const got=addGold(s,Math.round(c.val*s.st.chest));if(got<=0)continue;c.val=Math.max(0,c.val-Math.ceil(got/s.st.chest));G.crVer++;if(c.val<=0)G.crates.splice(k,1);if(s.human)fx('c',s.id,Math.round(c.x),Math.round(c.y),got);break}}}
+  // time since each ship was last inside one of its own island rings (shop grace period)
+  for(const s of S){const pi=s.dead>0?null:islandAt(s);s.portT=pi&&pi.owner===s.al?0:(s.portT??99)+dt}
   // hotspots
   for(const i of G.islands){const cnt={azure:0,crimson:0,emerald:0};
     for(const s of S)if(!s.dead&&Math.hypot(s.x-i.x,s.y-i.y)<C.ZONE_R)cnt[s.al]++;
@@ -1060,13 +1100,40 @@ function hud(){
   $('dead').hidden=!(p.dead>0);if(p.dead>0)$('deadT').textContent=(p.killer?`Sunk by ${p.killer.name}. `:'')+`Back at sea in ${Math.ceil(p.dead)}…`;
   const i=p.dead>0?null:islandAt(p);const q=!i?'':i.owner===p.al?'own':'enemy';
   if(q!==lastQ){lastQ=q;const tq=$('tq');tq.hidden=!q;tq.innerHTML=q==='own'?'<button data-k="q">Bank</button><button data-k="r">Upgrade</button>':q?'<button data-k="q">Steal</button>':''}
-  if(!$('upg').hidden&&(!i||i.owner!==p.al))$('upg').hidden=true;
 }
-function renderUpg(){const p=player;$('urows').innerHTML=UPG.map(u=>{const lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
-  const nx={...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}};
-  return `<div class="urow${maxed?' maxed':''}"><span class="tg">${u.tag}</span><div><b>${u.text}</b><small>${u.fmt(p.st)}${maxed?' · maxed':` → <em>${u.fmt(stats(nx))}</em>`}</small><span class="mb">${maxed?'★ Max bonus: ':'Max bonus: '}${u.bonus}</span></div>
-  <div class="pips">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div>
-  <button class="btn" data-buy="${u.k}" ${maxed||p.gold<cost?'disabled':''}>${maxed?'Max':cost+' <i class="coin"></i>'}</button></div>`}).join('')}
+/* Upgrade shop: buy inside an own island ring or for C.SHOP_GRACE s after leaving it; after that the window stays
+   open with parts dimmed, and tapping a part queues it to buy automatically on the next visit to an own port. */
+let shopT=99,upQueue=[],queueCd=0,upSig='';
+const shopMode=()=>!player||player.dead>0?'off':shopT<=0?'on':shopT<C.SHOP_GRACE?'grace':'off';
+function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
+  const sh=$('shipup');sh.classList.toggle('grace',mode==='grace');sh.classList.toggle('off',mode==='off');
+  $('suGold').textContent=Math.floor(p.gold)+' / '+p.st.hold;
+  const tap=TOUCH?'Tap':'Click',nq=upQueue.length;
+  $('suMsg').textContent=mode==='on'?`${tap} a part to buy it · max one for a free ★ bonus`:mode==='grace'?'Leaving port… buy now!':
+    `Sail back to yer port to buy · ${tap.toLowerCase()} a part to queue it`+(nq?` (${nq} queued)`:'');
+  $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k),q=upQueue.includes(u.k);
+    const nx=stats({...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}});
+    const cls=['part',L.v?'v':'',L.left?'left':'',L.stack?'stack':'',maxed?'max':q?'q':p.gold<cost?'poor':''].join(' ');
+    const st=maxed?'★ '+u.bs:`${u.n(p.st)} → ${u.n(nx)} ${u.u}`;
+    const pr=maxed?'Max':q?'Queued':cost+' <i class="coin"></i>';
+    const sty=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;--c:${u.c};--bg:${mixHex(u.c,.38)};border-radius:${L.r||'10px'};${L.clip?`clip-path:${L.clip};`:''}${L.pad?`padding:${L.pad};`:''}`;
+    return `<button class="${cls}" data-buy="${u.k}" style="${sty}" title="${u.tag}: ${u.text}. Max bonus: ${u.bonus}" aria-label="${u.tag}, ${u.lbl}, level ${lv} of ${u.max}${maxed?', maxed':', '+cost+' gold'}">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></span>
+      <span class="tx"><span class="nm"><b>${u.tag}</b><small>${u.lbl}</small></span><span class="pp">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</span><span class="st">${st}</span></span>
+      <span class="pr">${pr}</span></button>`}).join('');
+  upSig=shopSig()}
+const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player),upQueue.join(',')].join('|'):'';
+function fitUpg(){const k=Math.min((innerWidth-16)/824,(innerHeight-16)/370,1.6),w=$('shipwrap');w.style.width=824*k+'px';w.style.height=370*k+'px';$('shipup').style.transform=`scale(${k})`}
+addEventListener('resize',()=>{if(!$('upg').hidden)fitUpg()});
+function shopTick(dt){if(state!=='play'||!player||!G)return;const p=player,dead=p.dead>0,i=dead?null:islandAt(p),inPort=!!i&&i.owner===p.al;
+  shopT=dead?99:inPort?0:shopT+dt;queueCd-=dt;
+  if(inPort&&upQueue.length&&queueCd<=0){
+    for(const k of upQueue.slice()){const u=UPG.find(x=>x.k===k);if(p.up[k]>=u.max){upQueue=upQueue.filter(x=>x!==k);continue}
+      if(p.gold>=upCost(p,k)){upQueue=upQueue.filter(x=>x!==k);if(!act('buy',k))buy(p,k);queueCd=.4;break}}}
+  if($('upg').hidden)return;
+  if(dead){$('upg').hidden=true;return}
+  const mode=shopMode();$('suBar').style.width=mode==='grace'?(1-shopT/C.SHOP_GRACE)*100+'%':'0';
+  if(shopSig()!==upSig)renderUpg()}
 const upLv=s=>UPG.reduce((t,u)=>t+s.up[u.k],0);
 function lbHTML(final){const S=G.ships,top=(arr,f,fmt)=>arr.slice(0,5).map(s=>`<li class="${s===player?'me':''}"><span><i class="dot" style="background:${ALLI[s.al].sail}"></i>${esc(s.name)}</span><span>${fmt(f(s))}</span></li>`).join('');
   const by=(f,g)=>[...S].sort((a,b)=>f(b)-f(a)||(g?g(b)-g(a):0));
@@ -1166,7 +1233,7 @@ function enterPlay(){
   for(const k in keys)keys[k]=false;mouse.l=mouse.r=false;touch.fl=touch.fr=false;
   const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff');
   $('help').hidden=false;helpT=14;$('touch').hidden=!TOUCH;
-  for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';
+  for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';upQueue=[];shopT=99;
   joyEnd();$('joyHint').hidden=false;setTimeout(()=>{$('joyHint').hidden=true},7000);
   toast(`Ye sail for the ${tag(al,ALLI[al].name)}. ${TOUCH?'Drag the left stick to set sail!':'Hold W to pick up speed!'}`,true);
 }
@@ -1225,9 +1292,8 @@ function drawTimeline(){
 function toTitle(){leaveNet();document.body.classList.remove('ingame');state='title';paused=false;$('hud').hidden=true;show('title');attract()}
 function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
 function toggle(id,force){if(state!=='play')return;const el=$(id),open=force!==undefined?force:el.hidden;if(open===!el.hidden)return;for(const o of['lb','upg'])$(o).hidden=true;el.hidden=!open;
-  if(open&&id==='lb')$('lbg').innerHTML=lbHTML();if(open&&id==='upg')renderUpg()}
-function portKey(k){if(!player||player.dead)return;const i=islandAt(player);if(!i)return;
-  if(k==='r'){if(i.owner===player.al)toggle('upg');return}
+  if(open&&id==='lb')$('lbg').innerHTML=lbHTML();if(open&&id==='upg'){fitUpg();renderUpg()}}
+function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');return}const i=islandAt(player);if(!i)return;
   if(act(k))return;
   if(k==='q'){i.owner===player.al?deposit(player,i):steal(player,i)}
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
@@ -1251,7 +1317,10 @@ addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscr
 $('abil').onclick=()=>{if(state==='play'&&!paused&&player)doAbility()};
 $('help').onclick=()=>{$('help').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true});
-$('urows').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b)return;if(act('buy',b.dataset.buy))return;if(buy(player,b.dataset.buy))renderUpg()};
+$('urows').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||!player)return;const k=b.dataset.buy,u=UPG.find(x=>x.k===k);if(!u||player.up[k]>=u.max)return;
+  if(upQueue.includes(k)){upQueue=upQueue.filter(x=>x!==k);renderUpg();return}
+  if(shopMode()==='off'||player.gold<upCost(player,k)){upQueue.push(k);renderUpg();return}
+  if(act('buy',k))return;if(buy(player,k))renderUpg()};
 $('tq').onclick=e=>{const b=e.target.closest('[data-k]');if(b)portKey(b.dataset.k)};
 
 addEventListener('keydown',e=>{
@@ -1306,7 +1375,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    wheelTick(dt);sailTick(dt);
+    wheelTick(dt);sailTick(dt);shopTick(dt);
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
