@@ -264,6 +264,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .tut-dots button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #ffe089;background:transparent;cursor:pointer}.tut-dots button.on{background:#ffe089}
 .tut-nav{display:flex;gap:10px}.tut-nav .btn{flex:1}
 @media(max-height:500px){.tut-card{padding:10px 14px}.tut-art{height:96px}.tut-title{font-size:22px;margin:4px 0 2px}.tut-body{font-size:13px;margin-bottom:6px}.tut-dots{margin-bottom:6px}.tut .btn{min-height:38px;padding:4px 12px;font-size:18px}}
+.clbtn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:400 22px/1 "Pirata One",serif;color:#fff3d6;background:rgba(42,25,12,.85);border:3px solid #e9c64e;border-radius:8px;padding:6px 14px;min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.clbtn small{font:800 14px "Alegreya Sans",sans-serif;color:#ffe089;border-left:2px solid rgba(233,198,78,.5);padding-left:10px}.clbtn b{font-size:24px;transition:transform .15s}
+.clbtn:hover{background:rgba(70,42,18,.92)}.clbtn:hover b{transform:translateX(3px)}.clbtn:active{transform:translateY(1px)}
+.cl-card{width:min(760px,100%);text-align:left;display:flex;flex-direction:column}.cl-card .tut-title{text-align:center;margin-top:2px}
+.cl-hint{margin:0 0 8px;text-align:center;font-size:15px}.cl-hint b{color:#ffe089}
+.cl-filters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.cl-filter{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:4px 10px;min-height:32px;box-sizing:border-box;border:2px solid rgba(255,243,214,.3);border-radius:6px;font-weight:800;font-size:13px;color:rgba(255,243,214,.6)}
+.cl-filter input{margin:0;accent-color:#e9c64e;cursor:pointer}.cl-filter:has(input:checked){color:#fff3d6;border-color:currentColor;background:rgba(255,243,214,.08)}
+.cl-filter.new:has(input:checked){color:#7fe39a}.cl-filter.balance:has(input:checked){color:#f2c230}.cl-filter.fix:has(input:checked){color:#d6cbb6}.cl-filter.visual:has(input:checked){color:#c9a6ff}.cl-filter.online:has(input:checked){color:#8ccdff}
+.cl-wrap{max-height:min(58vh,540px);overflow-y:auto;border:2px solid rgba(0,0,0,.35);border-radius:6px;background:rgba(0,0,0,.18)}
+.cl-table{width:100%;border-collapse:collapse;font-size:14px}.cl-table th{position:sticky;top:0;z-index:1;background:#4a2a12;text-align:left;font-size:12px;letter-spacing:1px;color:#ffe089;padding:7px 10px}
+.cl-table td{vertical-align:top;padding:8px 10px;border-bottom:1px solid rgba(255,243,214,.12)}.cl-table tr.current td{background:rgba(233,198,78,.1)}
+.cl-table tr[hidden],.cl-table li[hidden]{display:none}
+.cl-build{font:400 20px/1 "Pirata One",serif;color:#ffe089;white-space:nowrap}.cl-now{display:block;margin-top:4px;width:max-content;font:800 10px "Alegreya Sans",sans-serif;letter-spacing:1px;color:#2a190c;background:#e9c64e;padding:1px 5px;border-radius:3px}
+.cl-date{color:rgba(255,243,214,.7);white-space:nowrap}.cl-table ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}.cl-table li{line-height:1.4}
+.cl-tag{display:inline-block;min-width:62px;text-align:center;font-size:10px;font-weight:800;letter-spacing:1px;padding:1px 4px;margin-right:7px;border-radius:3px;vertical-align:1px;color:#2a190c}
+.cl-tag.new{background:#7fe39a}.cl-tag.balance{background:#f2c230}.cl-tag.fix{background:#d6cbb6}.cl-tag.visual{background:#c9a6ff}.cl-tag.online{background:#8ccdff}
+.cl-empty{text-align:center;padding:24px 10px;margin:0}
+@media(max-width:600px),(max-height:500px){.cl-table thead{display:none}.cl-table tr{display:grid;grid-template-columns:auto 1fr}.cl-table td{border:0;padding:5px 8px}.cl-table td:nth-child(3){grid-column:1/-1;padding-top:0;border-bottom:1px solid rgba(255,243,214,.12)}.cl-build{display:flex;gap:8px;align-items:center}.cl-now{margin-top:0}.cl-wrap{max-height:calc(100vh - 150px)}.cl-card .tut-title{font-size:24px;margin:0}.cl-hint{font-size:13px;margin-bottom:4px}.cl-filters{margin-bottom:6px}.clbtn{font-size:18px;min-height:38px;padding:4px 12px}}
 .proto{position:fixed;left:8px;bottom:6px;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:5;pointer-events:none}
 
 /* phones: landscape only */
@@ -398,6 +417,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{dis
   <button class="btn" id="bPlay" style="font-size:40px;padding:12px 60px">Play!</button>
   <button class="btn small" id="bTut1">How to play</button>
   <p class="tag">Host a lobby and share the code, or join a friend's · fill empty slots with bots</p>
+  <button class="clbtn" id="bCl" type="button" title="See what changed in each build"><span>Changelog</span><small id="clBuild">build</small><b aria-hidden="true">›</b></button>
 </div>
 
 <div id="menu" class="screen dim" hidden>
@@ -479,7 +499,16 @@ body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{dis
     <div class="tut-nav"><button class="btn red small tut-back" type="button">Back</button><button class="btn tut-next" type="button">Next</button></div>
   </div>
 </div>
-<div class="proto">Plunder prototype · online lobbies via PeerJS</div>
+<div id="cl" class="tut" hidden role="dialog" aria-modal="true" aria-label="Changelog">
+  <div class="tut-card board cl-card">
+    <button class="tut-skip" type="button" id="clClose">Close</button>
+    <h2 class="tut-title">Changelog</h2>
+    <p class="cl-hint" id="clHint"></p>
+    <div class="cl-filters" id="clFilters" role="group" aria-label="Show categories"></div>
+    <div class="cl-wrap"><table class="cl-table"><thead><tr><th>Build</th><th>Date</th><th>Changes</th></tr></thead><tbody id="clBody"></tbody></table><p class="cl-empty" id="clEmpty" hidden>No changes in the selected categories.</p></div>
+  </div>
+</div>
+<div class="proto">Plunder prototype · <span id="protoBuild"></span></div>
 <script async src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
 <script>
@@ -1291,6 +1320,78 @@ const Tut={i:0,
  $('bTut1').onclick=()=>Tut.open();$('bTut2').onclick=()=>Tut.open();
  let seen=false;try{seen=localStorage.getItem(TUT_KEY)==='1'}catch(e){}
  if(!seen)setTimeout(()=>Tut.open(),400)}
+
+/* ---------- Changelog: version history from the button next to the build number on the title screen.
+   Add a new entry at the TOP of CHANGELOG with every build you publish. Tags: new | balance | fix | visual | online ---------- */
+const CHANGELOG=[
+  {build:13,date:'2026-12-03',changes:[
+    ['new','Changelog: this version history, opened from the Changelog button on the title screen']]},
+  {build:12,date:'2026-12-03',changes:[
+    ['balance','Emerald passive raised to +25% max health: 50 HP to start, 150 HP with max Hull']]},
+  {build:11,date:'2026-12-03',changes:[
+    ['balance','Ships always respawn at their faction\'s home island, even after capturing others'],
+    ['balance','Hull gives +20 HP per level (40 → 120 HP); its max bonus is 2× faster repairs']]},
+  {build:10,date:'2026-12-03',changes:[
+    ['new','Practice mode: a lobby like Play with friends and bots, free upgrades anywhere, damage on/off (G), no clock or winner'],
+    ['balance','Every faction ability has a 20 s cooldown; the first Faction Ability upgrade halves it to 10 s'],
+    ['balance','Faction Ability upgrades cost 150 and 200 gold'],
+    ['balance','Stealth lasts 3 s; Slip away is now a short, fast dash'],
+    ['balance','Heavy shot makes every Crimson cannonball bigger, not just the next volley'],
+    ['visual','Out of range, the upgrade screen greys out with a centred "Return to Island to Upgrade"; "Leaving island…" shows its countdown bar']]},
+  {build:9,date:'2026-12-03',changes:[
+    ['visual','Faction Ability upgrade moved to a pill in the upgrade screen header, with the faction flag and its max bonus'],
+    ['visual','Slightly smaller text on the upgrade parts so nothing overflows']]},
+  {build:8,date:'2026-12-03',changes:[
+    ['new','Faction Ability upgrades: a shorter cooldown, then a bonus (Azure dash, Crimson big cannonballs, Emerald healing shield)'],
+    ['visual','Max bonuses board on the upgrade screen; maxed parts get a gold trim and a gold ★'],
+    ['visual','Maxing an upgrade bursts gold stars with a fanfare'],
+    ['balance','Bots chase chests by value, grab them on the way, and collect the Maelstrom\'s hoard']]},
+  {build:7,date:'2026-12-02',changes:[
+    ['new','Open the upgrade screen anywhere to plan (R or the new Upgrades button); buying still needs yer port']]},
+  {build:6,date:'2026-12-02',changes:[
+    ['fix','Removed queued purchases']]},
+  {build:5,date:'2026-12-02',changes:[
+    ['visual','Ship-shaped upgrade screen: each part of the ship is a buy button, with short labels'],
+    ['new','4-second grace period to keep buying after leaving port'],
+    ['new','The upgrade screen stays open after leaving port instead of snapping shut']]},
+  {build:4,date:'2026-12-02',changes:[
+    ['new','How to play: a 7-slide tutorial on the first visit, reopen it from the title screen or pause menu'],
+    ['new','Raiders upgrade: steal 10 → 15 → 30 → 50 gold per raid'],
+    ['new','Max-level bonus for every upgrade track'],
+    ['balance','Sails give +10% max speed per level, plus +10% at max'],
+    ['balance','Capture an island by outnumbering its defenders in the ring'],
+    ['fix','Removed the background music']]},
+  {build:3,date:'2026-12-02',changes:[
+    ['visual','The sea is now round, centred on the Maelstrom'],
+    ['balance','The Maelstrom slowly pulls every chest in the sea toward its eye']]},
+  {build:2,date:'2026-12-02',changes:[
+    ['visual','Speed indicator is a square-rigger sail with a spar that unfurls with yer speed'],
+    ['balance','Cannonballs fly over islands']]},
+  {build:1,date:'2026-12-02',label:'1',changes:[
+    ['new','First playable prototype: three alliances battle for gold, bank it at their islands, first to 1,000 wins'],
+    ['new','Broadside cannons, gold chests, island capture and repairs in yer own ring'],
+    ['new','Six upgrade tracks, bots, and the Maelstrom whirlpool in the middle of the sea'],
+    ['online','Online lobbies with 5-letter codes: pick teams and fill empty slots with bots'],
+    ['visual','Phone controls in landscape, sea chart, bounty tags, broadside fans and a post-match gold timeline']]}
+];
+const CL_TAGS={new:'NEW',balance:'BALANCE',fix:'FIX',visual:'VISUAL',online:'ONLINE'},CL_DEFAULT=['new','balance'];
+const BUILD=CHANGELOG[0].build;
+{const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ $('clBuild').textContent='build '+BUILD;$('protoBuild').textContent='build '+BUILD;
+ $('clHint').innerHTML=`Ye're on <b>build ${BUILD}</b>. Newest changes first.`;
+ $('clFilters').innerHTML=Object.entries(CL_TAGS).map(([k,n])=>`<label class="cl-filter ${k}"><input type="checkbox" value="${k}"><span>${n}</span></label>`).join('');
+ $('clBody').innerHTML=CHANGELOG.map((v,i)=>`<tr class="${i?'':'current'}"><td class="cl-build">${v.label||v.build}${i?'':'<span class="cl-now">LATEST</span>'}</td><td class="cl-date">${fmt(v.date)}</td>
+   <td><ul>${v.changes.map(([t,x])=>`<li data-tag="${t}"><span class="cl-tag ${t}">${CL_TAGS[t]||t}</span>${esc(x)}</li>`).join('')}</ul></td></tr>`).join('');
+ let shown=CL_DEFAULT;try{const sv=JSON.parse(localStorage.getItem('plunder_cl_filter'));if(Array.isArray(sv))shown=sv}catch(e){}
+ const boxes=[...$('clFilters').querySelectorAll('input')];boxes.forEach(b=>b.checked=shown.includes(b.value));
+ const filter=()=>{const on=boxes.filter(b=>b.checked).map(b=>b.value);try{localStorage.setItem('plunder_cl_filter',JSON.stringify(on))}catch(e){}let any=false;
+   for(const tr of $('clBody').children){let vis=0;for(const li of tr.querySelectorAll('li')){const ok=on.includes(li.dataset.tag);li.hidden=!ok;if(ok)vis++}tr.hidden=!vis;if(vis)any=true}
+   $('clEmpty').hidden=any};
+ $('clFilters').addEventListener('change',filter);filter();
+ const close=()=>{$('cl').hidden=true};
+ $('bCl').onclick=()=>{$('cl').hidden=false;$('clClose').focus({preventScroll:true})};$('clClose').onclick=close;
+ $('cl').addEventListener('click',e=>{if(e.target===$('cl'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cl').hidden){e.preventDefault();close()}})}
 
 /* ---------- Screens & flow ---------- */
 function show(id){for(const s of['title','menu','lobby','pause','end'])$(s).hidden=s!==id}
