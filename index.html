@@ -524,7 +524,7 @@ function whirl(o,dt,ship){const dx=WH.x-o.x,dy=WH.y-o.y,d=Math.hypot(dx,dy);if(d
 const ALLI={
   azure:{name:'Azure Corsairs',theme:'Swift',zone:'#3e5f96',deep:'#1f3459',sail:'#2d6fd1',ui:'#2350a8',passive:'+10% max move speed',active:'Stealth',cd:20,dur:3,adesc:'Vanish from enemy eyes for 3 s (firing reveals you)'},
   crimson:{name:'Crimson Fleet',theme:'Aggressive',zone:'#a84c4c',deep:'#5a1212',sail:'#c63434',ui:'#8e1717',passive:'+10% cannon damage',active:'Instant Reload',cd:20,dur:0,adesc:'Both broadsides reload instantly'},
-  emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+20% max health',active:'Shield',cd:20,dur:3,adesc:'Block all cannon damage for 3 s'}
+  emerald:{name:'Emerald Syndicate',theme:'Defensive',zone:'#47664c',deep:'#15331b',sail:'#2f9a4f',ui:'#1f7a34',passive:'+25% max health',active:'Shield',cd:20,dur:3,adesc:'Block all cannon damage for 3 s'}
 };
 const ORDER=['azure','crimson','emerald'];
 /* Faction upgrade: 2 levels that improve the alliance's active ability. Level 1 halves its cooldown (20 → 10 s) for everyone. */
@@ -662,7 +662,7 @@ function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;ret
   maxSpeed:C.BASE.speed*(1+.10*u.speed+(full('speed')?.10:0))*(a==='azure'?1.1:1),
   accel:C.BASE.accel*(1+.10*u.accel),
   turn:full('accel')?1.2:1,
-  maxHp:(C.BASE.hp+20*u.hp)*(a==='emerald'?1.2:1),   // Hull: +20 HP per level (two cannonballs)
+  maxHp:(C.BASE.hp+20*u.hp)*(a==='emerald'?1.25:1),   // Hull: +20 HP per level (two cannonballs)
   heal:full('hp')?2:1,
   guns:C.BASE.guns+u.guns,
   range:full('guns')?1.2:1,
