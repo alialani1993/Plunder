@@ -36,7 +36,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .dim{background:rgba(8,40,52,.45)}
 
 /* title */
-#title .sign{padding:14px 46px 4px;position:relative}
+#title.screen{align-items:flex-start;padding-left:max(28px,env(safe-area-inset-left))}
+.tmenu{position:relative;width:330px;box-sizing:border-box;padding:14px 20px 16px;display:flex;flex-direction:column;gap:10px;transform:scale(var(--tk,1));transform-origin:0 50%}
+#title .tmenu h1{font-size:76px;text-align:center;margin:2px 0 0}
+.tflags{display:flex;justify-content:center;gap:12px}
+.tflag{position:relative;width:88px;height:82px;margin:0}
+.tflag .pole{position:absolute;left:3px;top:6px;width:6px;height:76px;border-radius:3px;background:#3a200e}
+.tflag .pole::before{content:'';position:absolute;left:-4px;top:-8px;width:14px;height:14px;border-radius:50%;background:#e9c64e;border:2px solid #8a6412;box-sizing:border-box}
+.tflag canvas{position:absolute;left:9px;top:6px;width:78px;height:54px}
+.tflag figcaption{position:absolute;left:9px;right:0;bottom:0;text-align:center;font-weight:800;font-size:12px;color:#ffe089;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#bPlay{font-size:42px;padding:8px 20px;min-height:62px}
+.trow{display:flex;gap:10px}
+.btn2{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 6px;cursor:pointer;font:400 19px/1 "Pirata One",Georgia,serif;white-space:nowrap;color:#3a200e;background:#f3e2bf;border:3px solid #3a200e;border-radius:6px;box-shadow:0 4px 0 #2a190c}
+.btn2:hover{background:#fff1d0}.btn2:active{transform:translateY(2px);box-shadow:0 2px 0 #2a190c}
+#bCl{flex:1.3}.btn2 small{white-space:nowrap;font:800 11px "Alegreya Sans",sans-serif;color:#7a4a26;border-left:2px solid rgba(58,32,14,.35);padding-left:7px}
+#title .tmenu .tag{font-size:12px;line-height:1.3;padding:5px 8px;background:#2a190c;border-radius:6px}
 #title h1{margin:0;font:400 clamp(64px,14vw,138px)/1 "Pirata One",Georgia,serif;color:#f7d23a;text-shadow:0 4px 0 #a8770c,0 7px 0 #5b3a08,0 10px 18px rgba(0,0,0,.35);-webkit-text-stroke:1.5px #7b5208}
 .rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:#9db0b8;box-shadow:inset -1px -1px 0 #5d6d74}
 #title .tag{font-weight:800;color:#fff;background:rgba(0,40,55,.6);padding:6px 14px;border-radius:4px;margin:0;text-align:center}
@@ -303,7 +317,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
   #bottom{bottom:4px;transform:translateX(-50%) scale(.62);transform-origin:50% 100%}
   #abil{width:60px;height:60px;right:34px;bottom:130px}#abil svg{width:38px;height:38px}#abil .k{display:none}#abil .n{font-size:22px}
   #tq{bottom:104px}#tq button{height:42px}
-  .screen{gap:10px;padding:10px}#title h1{font-size:clamp(56px,20vh,96px)}#title .sign{padding:6px 30px 0}
+  .screen{gap:10px;padding:10px}
   .panel{gap:10px;padding:10px 14px 14px}.ribbon{font-size:24px;padding:3px 16px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{display:flex;padding:6px;gap:5px}.card .flag{height:64px}.card .flag svg{width:56px;height:56px}.card dl{font-size:13px}.card .nm{font-size:18px;grid-column:auto}
   #lobby.screen,#menu.screen{padding:6px}#lobby .panel,#menu .panel{gap:6px;padding:8px 12px 10px}#lobby .ribbon,#menu .ribbon{font-size:20px;padding:1px 14px}.namebox input{padding:5px 10px;font-size:16px}.namebox label{font-size:18px}
@@ -413,12 +427,20 @@ body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{dis
 </div>
 
 <div id="title" class="screen">
-  <div class="sign board"><span class="rivet" style="left:8px;top:8px"></span><span class="rivet" style="right:8px;top:8px"></span><span class="rivet" style="left:8px;bottom:8px"></span><span class="rivet" style="right:8px;bottom:8px"></span><h1>Plunder</h1></div>
-  <button class="btn" id="bPlay" style="font-size:40px;padding:12px 60px">Play!</button>
-  <button class="btn small" id="bTut1">How to play</button>
-  <p class="tag">Host a lobby and share the code, or join a friend's · fill empty slots with bots</p>
-  <button class="clbtn" id="bCl" type="button" title="See what changed in each build"><span>Changelog</span><small id="clBuild">build</small><b aria-hidden="true">›</b></button>
+  <div class="tmenu board" id="tmenu">
+    <span class="rivet" style="left:8px;top:8px"></span><span class="rivet" style="right:8px;top:8px"></span><span class="rivet" style="left:8px;bottom:8px"></span><span class="rivet" style="right:8px;bottom:8px"></span>
+    <h1>Plunder</h1>
+    <div class="tflags" id="tflags" aria-label="The three alliances">
+      <figure class="tflag"><span class="pole"></span><canvas width="156" height="108" data-al="azure" aria-label="Azure Corsairs flag" role="img"></canvas><figcaption>Azure</figcaption></figure>
+      <figure class="tflag"><span class="pole"></span><canvas width="156" height="108" data-al="crimson" aria-label="Crimson Fleet flag" role="img"></canvas><figcaption>Crimson</figcaption></figure>
+      <figure class="tflag"><span class="pole"></span><canvas width="156" height="108" data-al="emerald" aria-label="Emerald Syndicate flag" role="img"></canvas><figcaption>Emerald</figcaption></figure>
+    </div>
+    <button class="btn" id="bPlay">Play!</button>
+    <div class="trow"><button class="btn2" id="bTut1" type="button">How to play</button><button class="btn2" id="bCl" type="button" title="See what changed in each build">Changelog<small id="clBuild">build</small></button></div>
+    <p class="tag">Host a lobby and share the code, or join a friend's · fill empty slots with bots</p>
+  </div>
 </div>
+
 
 <div id="menu" class="screen dim" hidden>
   <div class="panel board narrow">
@@ -515,7 +537,7 @@ body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{dis
 {
 'use strict';
 const $=id=>document.getElementById(id);
-const cv=$('cv'),ctx=cv.getContext('2d');
+const cv=$('cv'),ctx=cv.getContext('2d');window.__mainCtx=ctx;
 const TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -634,7 +656,8 @@ function emblemSVG(k,color,bg){
   return `<svg viewBox="-64 -64 128 128" aria-hidden="true">${g}</svg>`;
 }
 const P2C={};const P2=d=>P2C[d]||(P2C[d]=new Path2D(d));
-function drawEmblem(k,x,y,s,color,bg){
+function drawEmblem(k,x,y,s,color,bg,c){
+  const ctx=c||window.__mainCtx;
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineCap='round';ctx.lineJoin='round';
   for(const p of EMB[k]){ctx.save();if(p.t)ctx.translate(p.t[0],p.t[1]);if(p.r)ctx.rotate(p.r);if(p.sx||p.sc)ctx.scale((p.sx||1)*(p.sc||1),p.sc||1);
     if(p.gap&&bg){ctx.fillStyle=ctx.strokeStyle=bg;ctx.lineWidth=p.gap*2;ctx.fill(P2(p.d));ctx.stroke(P2(p.d))}
@@ -1339,9 +1362,28 @@ const Tut={i:0,
  let seen=false;try{seen=localStorage.getItem(TUT_KEY)==='1'}catch(e){}
  if(!seen)setTimeout(()=>Tut.open(),400)}
 
+/* ---------- Title screen: alliance flags waving on their poles (cloth drawn once, then sliced into waving strips) ---------- */
+const TFLAG={azure:'#023484',crimson:'#790000',emerald:'#006400'};
+const tflags=[...document.querySelectorAll('#tflags canvas')].map((c,i)=>{const k=c.dataset.al,W=c.width,H=c.height,o=document.createElement('canvas');o.width=W;o.height=H;
+  const g=o.getContext('2d');g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W*.84,H/2);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fillStyle=TFLAG[k];g.fill();
+  g.save();g.clip();drawEmblem(k,W*.43,H/2,H/122,'#fbf8e7',TFLAG[k],g);g.restore();
+  return {c,g:c.getContext('2d'),o,W,H,ph:i*1.7}});
+const calmFlags=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flagTick(t){for(const f of tflags){const{g,o,W,H}=f;g.clearRect(0,0,W,H);
+  for(let x=0;x<W;x+=3){const q=x/W,a=calmFlags?0:t*.0045+f.ph,y=Math.sin(q*5.2-a)*7*q,sh=Math.cos(q*5.2-a)*q;
+    g.drawImage(o,x,0,3,H,x,y+7,3,H-14+0*y);
+    g.fillStyle=sh>0?`rgba(255,255,255,${sh*.16})`:`rgba(0,0,0,${-sh*.22})`;g.globalCompositeOperation='source-atop';g.fillRect(x,0,3,H);g.globalCompositeOperation='source-over'}}}
+function fitTitle(){const el=$('tmenu');if(!el)return;const k=Math.max(.62,Math.min((innerHeight-24)/el.offsetHeight,innerWidth*.46/el.offsetWidth,1.7));el.style.setProperty('--tk',k.toFixed(3))}
+addEventListener('resize',fitTitle);setTimeout(fitTitle,0);
+flagTick(0);
+
 /* ---------- Changelog: version history from the button next to the build number on the title screen.
    Add a new entry at the TOP of CHANGELOG with every build you publish. Tags: new | balance | fix | visual | online ---------- */
 const CHANGELOG=[
+  {build:15,date:'2026-12-03',changes:[
+    ['visual','New title screen: one nailed board on the left with the live match sailing behind it'],
+    ['visual','The three alliance flags wave on their poles on the title screen'],
+    ['visual','How to play and Changelog are parchment buttons that stand out from the wood']]},
   {build:14,date:'2026-12-03',changes:[
     ['visual','Faction emblems redrawn from the original art: Crimson crossed cannons and flame, Azure winged wheel with an eye, Emerald anchor shield']]},
   {build:13,date:'2026-12-03',changes:[
@@ -1564,7 +1606,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    wheelTick(dt);sailTick(dt);shopTick(dt);
+    wheelTick(dt);sailTick(dt);shopTick(dt);if(state==='title'&&!$('title').hidden&&!calmFlags)flagTick(t);
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
