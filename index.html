@@ -36,10 +36,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .dim{background:rgba(8,40,52,.45)}
 
 /* title */
-.tmenu{position:relative;width:340px;display:flex;flex-direction:column;align-items:center;transform:scale(var(--tk,1));transform-origin:50% 50%}
+.tmenu{position:relative;width:640px;display:flex;flex-direction:column;align-items:center;transform:scale(var(--tk,1));transform-origin:50% 50%}
 .tname{position:relative;z-index:2;width:372px;box-sizing:border-box;padding:6px 18px 4px;text-align:center;background:repeating-linear-gradient(180deg,#8c5a32 0 24px,#774a27 24px 26px);border:4px solid #e9c64e;outline:4px solid #3a200e;border-radius:8px;box-shadow:0 8px 0 rgba(0,0,0,.35);margin-bottom:-30px}
 #title .tname h1{font-size:96px;margin:0;line-height:1}
-.tboard{position:relative;width:340px;box-sizing:border-box;padding:42px 20px 16px;display:flex;flex-direction:column;gap:10px}
+.tboard{position:relative;width:640px;box-sizing:border-box;padding:44px 22px 16px;display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:10px 22px;align-items:start}
+.tcol{display:flex;flex-direction:column;gap:10px}.tsail{gap:9px}.tsail .btn{min-height:46px;padding:6px 14px}#bHost{font-size:28px}#bPractice{font-size:22px;min-height:42px}
+.tsail .or{font-size:18px}.tsail .joinrow input{width:auto;flex:1;min-width:0;font-size:26px;padding:4px}.tsail #bJoin{font-size:24px}
+.tboard .namebox{flex-wrap:nowrap}.tboard .namebox label{font-size:20px;white-space:nowrap}.tboard .namebox input{width:auto;flex:1;min-width:0;font-size:16px;padding:6px 10px}
+.tsail .msg{min-height:0;font-size:13px;line-height:1.25}.tsail .msg:empty{display:none}
 .tflags{display:flex;justify-content:center;gap:10px}
 .tflag{position:relative;width:96px;height:96px;margin:0;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;font:inherit}
 .tflag:focus-visible,.tflag[aria-expanded="true"]{outline:3px dashed #ffe089;outline-offset:2px}
@@ -51,7 +55,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .tblurb::before{content:'';position:absolute;top:-11px;left:var(--ax,40px);border:10px solid transparent;border-top:0;border-bottom:10px solid #3a200e}
 .tblurb .hd{display:flex;align-items:center;gap:8px}.tblurb .tbchip{width:26px;height:26px;flex:none;border-radius:5px;display:flex;align-items:center;justify-content:center}.tblurb .tbchip svg{width:22px;height:22px}
 .tblurb b{font:400 21px/1 "Pirata One",Georgia,serif}.tblurb p{margin:5px 0 2px;font-size:13px;font-weight:800;line-height:1.3}.tblurb p+p{margin:0;font-size:12px;color:#7a4a26}
-#bPlay{font-size:40px;padding:6px 20px;min-height:56px}
 .trow{display:flex;gap:10px;justify-content:center}
 .btn2{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:3px 12px;cursor:pointer;font:400 16px/1 "Pirata One",Georgia,serif;white-space:nowrap;color:#3a200e;background:#f3e2bf;border:3px solid #3a200e;border-radius:6px;box-shadow:0 3px 0 #2a190c}
 .btn2:hover{background:#fff1d0}.btn2:active{transform:translateY(2px);box-shadow:0 1px 0 #2a190c}
@@ -325,8 +328,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
   .screen{gap:10px;padding:10px}
   .panel{gap:10px;padding:10px 14px 14px}.ribbon{font-size:24px;padding:3px 16px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{display:flex;padding:6px;gap:5px}.card .flag{height:64px}.card .flag svg{width:56px;height:56px}.card dl{font-size:13px}.card .nm{font-size:18px;grid-column:auto}
-  #lobby.screen,#menu.screen{padding:6px}#lobby .panel,#menu .panel{gap:6px;padding:8px 12px 10px}#lobby .ribbon,#menu .ribbon{font-size:20px;padding:1px 14px}.namebox input{padding:5px 10px;font-size:16px}.namebox label{font-size:18px}
-  #lobby .btn,#menu .btn{min-height:40px;padding:5px 16px;font-size:20px}.codebox b{font-size:24px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  #lobby.screen{padding:6px}#lobby .panel{gap:6px;padding:8px 12px 10px}#lobby .ribbon{font-size:20px;padding:1px 14px}.namebox input{padding:5px 10px;font-size:16px}.namebox label{font-size:18px}
+  #lobby .btn{min-height:40px;padding:5px 16px;font-size:20px}.codebox b{font-size:24px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
   .col header{padding:3px 6px}.col header .fl svg{width:30px;height:30px}.col header b{font-size:17px}.col header small{display:none}.col ul{padding:4px;gap:3px}.col li{min-height:28px;font-size:14px}.cb{min-height:46px;padding-bottom:5px}
   .joinrow input{font-size:24px;width:140px;padding:4px}
   #lobby .btn{min-height:34px;padding:2px 12px;font-size:18px}.col li{min-height:24px;padding:0 6px;font-size:13px}.rm{width:24px;height:24px;font-size:12px}.cb{min-height:38px;padding-bottom:4px}
@@ -431,37 +434,36 @@ body.touch #corner #bPause,body.touch #corner #bUpg,body.touch #corner #bGod{dis
   </div></div></div>
 </div>
 
-<div id="title" class="screen">
+<div id="title" class="screen dim">
   <div class="tmenu" id="tmenu">
     <div class="tname"><span class="rivet" style="left:8px;top:8px"></span><span class="rivet" style="right:8px;top:8px"></span><span class="rivet" style="left:8px;bottom:8px"></span><span class="rivet" style="right:8px;bottom:8px"></span><h1>Plunder</h1></div>
     <div class="tboard board">
       <span class="rivet" style="left:8px;bottom:8px"></span><span class="rivet" style="right:8px;bottom:8px"></span>
+      <div class="tcol">
       <div class="tflags" id="tflags" aria-label="The three alliances (tap a flag to learn about it)">
       <button class="tflag" type="button" data-al="azure" aria-expanded="false" aria-controls="tblurb"><span class="pole"></span><canvas width="156" height="108" data-al="azure" aria-hidden="true"></canvas><span class="fn">Azure<br>Corsairs</span></button>
       <button class="tflag" type="button" data-al="crimson" aria-expanded="false" aria-controls="tblurb"><span class="pole"></span><canvas width="156" height="108" data-al="crimson" aria-hidden="true"></canvas><span class="fn">Crimson<br>Fleet</span></button>
       <button class="tflag" type="button" data-al="emerald" aria-expanded="false" aria-controls="tblurb"><span class="pole"></span><canvas width="156" height="108" data-al="emerald" aria-hidden="true"></canvas><span class="fn">Emerald<br>Syndicate</span></button>
       </div>
-      <div class="tblurb" id="tblurb" role="tooltip" hidden></div>
-      <button class="btn" id="bPlay">Play!</button>
+      <div class="namebox"><label for="shipName">Ship name</label><input id="shipName" maxlength="18" value="The Salty Gull" autocomplete="off"></div>
       <div class="trow"><button class="btn2" id="bTut1" type="button">How to play</button><button class="btn2" id="bCl" type="button" title="See what changed in each build">Changelog<small id="clBuild">build</small></button></div>
+      </div>
+      <div class="tcol tsail">
+        <button class="btn" id="bHost">Host a lobby</button>
+        <button class="btn ghost" id="bPractice">Practice mode</button>
+        <div class="or"><span>or join a crew</span></div>
+        <div class="joinrow"><label class="sr" for="codeIn">Lobby code</label><input id="codeIn" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="bJoin">Join</button></div>
+        <p id="menuMsg" class="msg" role="status"></p>
+      </div>
+
+      <div class="tblurb" id="tblurb" role="tooltip" hidden></div>
     </div>
   </div>
 </div>
 
 
 
-<div id="menu" class="screen dim" hidden>
-  <div class="panel board narrow">
-    <div class="ribbon">Set Sail</div>
-    <div class="namebox"><label for="shipName">Ship name</label><input id="shipName" maxlength="18" value="The Salty Gull" autocomplete="off"></div>
-    <button class="btn" id="bHost">Host a lobby</button>
-    <button class="btn ghost" id="bPractice">Practice mode</button>
-    <div class="or"><span>or join a crew</span></div>
-    <div class="joinrow"><label class="sr" for="codeIn">Lobby code</label><input id="codeIn" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="bJoin">Join</button></div>
-    <p id="menuMsg" class="msg" role="status"></p>
-    <div class="selrow"><button class="btn red small" id="bBack">Back</button></div>
-  </div>
-</div>
+
 
 <div id="lobby" class="screen dim" hidden>
   <div class="panel board wide">
@@ -1392,13 +1394,16 @@ function showBlurb(btn){const tb=$('tblurb'),k=btn&&btn.dataset.al,open=btn&&btn
 $('tflags').addEventListener('click',e=>{const f=e.target.closest('.tflag');if(f){e.stopPropagation();showBlurb(f)}});
 document.addEventListener('click',e=>{if(!$('tblurb').hidden&&!e.target.closest('#tblurb'))showBlurb(null)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tblurb').hidden)showBlurb(null)});
-function fitTitle(){const el=$('tmenu');if(!el)return;const k=Math.max(.6,Math.min((innerHeight-20)/el.offsetHeight,(innerWidth-20)/372,1.7));el.style.setProperty('--tk',k.toFixed(3))}
+function fitTitle(){const el=$('tmenu');if(!el)return;const k=Math.max(.5,Math.min((innerHeight-16)/el.offsetHeight,(innerWidth-16)/el.offsetWidth,1.5));el.style.setProperty('--tk',k.toFixed(3))}
 addEventListener('resize',fitTitle);setTimeout(fitTitle,0);
 flagTick(0);
 
 /* ---------- Changelog: version history from the button next to the build number on the title screen.
    Add a new entry at the TOP of CHANGELOG with every build you publish. Tags: new | balance | fix | visual | online ---------- */
 const CHANGELOG=[
+  {build:18,date:'2026-12-03',changes:[
+    ['visual','Host, Practice and Join now sit on the title screen next to the flags, so the Plunder nameplate stays in view'],
+    ['visual','Title screen gets the same tinted backdrop as the lobby']]},
   {build:17,date:'2026-12-03',changes:[
     ['balance','Crimson Fleet passive raised to +50% cannon damage'],
     ['balance','Azure Corsairs passive raised to +20% max speed'],
@@ -1483,7 +1488,7 @@ const BUILD=CHANGELOG[0].build;
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cl').hidden){e.preventDefault();close()}})}
 
 /* ---------- Screens & flow ---------- */
-function show(id){for(const s of['title','menu','lobby','pause','end'])$(s).hidden=s!==id}
+function show(id){for(const s of['title','lobby','pause','end'])$(s).hidden=s!==id}
 function enterPlay(){
   document.body.classList.add('ingame');
   state='play';paused=false;show(null);$('hud').hidden=false;syncGod();
@@ -1556,8 +1561,6 @@ function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');ret
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
 
 function goLandscape(toggleOff){if(!TOUCH)return;try{if(document.fullscreenElement){if(toggleOff===true)document.exitFullscreen().catch(()=>{});return}const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
-$('bPlay').onclick=()=>{SND.init();goLandscape();toMenu('')};
-$('bBack').onclick=()=>{state='title';show('title')};
 $('bResume').onclick=()=>togglePause(false);$('bQuit').onclick=toTitle;$('bToLobby').onclick=()=>{paused=false;show(null);backToLobby()};
 $('bAgain').onclick=backToLobby;$('bTitle').onclick=toTitle;
 $('bLb').onclick=()=>toggle('lb');$('bGod').onclick=()=>toggleGod();$('bUpg').onclick=()=>{if(player&&!(player.dead>0))toggle('upg')};$('bPause').onclick=()=>togglePause(true);
@@ -1633,7 +1636,7 @@ function frame(t){
       lbT-=dt;if(lbT<=0&&!$('lb').hidden){lbT=.25;$('lbg').innerHTML=lbHTML()}
       miniT-=dt;if(miniT<=0){miniT=.1;drawMini()}
 }
-    wheelTick(dt);sailTick(dt);shopTick(dt);if(state==='title'&&!$('title').hidden&&!calmFlags)flagTick(t);
+    wheelTick(dt);sailTick(dt);shopTick(dt);if((state==='title'||state==='menu')&&!$('title').hidden&&!calmFlags)flagTick(t);
     render();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
@@ -1658,7 +1661,7 @@ function doFire(side){if(!act('fire',side))fire(player,side)}
 function doAbility(){if(!act('ab'))useAbility(player)}
 
 /* ---------- menu & lobby screens ---------- */
-function toMenu(msg,err){leaveNet();document.body.classList.remove('ingame');state='menu';$('hud').hidden=true;show('menu');const m=$('menuMsg');m.textContent=msg||'';m.classList.toggle('err',!!err);
+function toMenu(msg,err){leaveNet();document.body.classList.remove('ingame');state='title';$('hud').hidden=true;show('title');fitTitle();const m=$('menuMsg');m.textContent=msg||'';m.classList.toggle('err',!!err);
   if(!G||G.client||player)attract()}
 function showLobby(){document.body.classList.remove('ingame');state='lobby';paused=false;$('hud').hidden=true;show('lobby');$('lname').value=(myMember()||{}).name||myName();renderLobby()}
 function renderLobby(){
