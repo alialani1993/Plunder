@@ -589,38 +589,56 @@ const STEAL=[10,15,30,50];   // gold taken per steal at Raiders level 0..3
 const NAMES=['Salty Meg','Barnacle Bill','One-Eyed Jack','Mad Morgan','Cutlass Kate','Bilge Rat Bob','Stormy Pete','Old Gristle','Captain Kelp','Sea Biscuit','Lady Scurvy','Davy Deckhand','Rum Runner','Iron Annie','Squid Lips','Gunpowder Gus','Black Bess','Peg-Leg Pam'];
 
 /* ---------- Emblems: shared by SVG cards and canvas ---------- */
+/* Faction emblems, redrawn from the GDD icons (cream on the faction colour), in a -64..64 box.
+   A part with gap:n is first outlined in the background colour (when one is given) so overlapping shapes read apart. */
 const EMB={
-  azure:[
-    {d:'M22 -6 C34 -22 50 -30 60 -30 C56 -24 54 -20 52 -16 C56 -16 58 -14 58 -10 C52 -8 50 -6 48 -2 C52 0 52 4 50 6 C42 8 34 8 24 6 Z'},
-    {d:'M-22 -6 C-34 -22 -50 -30 -60 -30 C-56 -24 -54 -20 -52 -16 C-56 -16 -58 -14 -58 -10 C-52 -8 -50 -6 -48 -2 C-52 0 -52 4 -50 6 C-42 8 -34 8 -24 6 Z'},
-    {d:'M0 -28 V28 M-28 0 H28 M-20 -20 L20 20 M20 -20 L-20 20',w:5},
-    {d:'M15 0 A15 15 0 1 1 -15 0 A15 15 0 1 1 15 0',w:6},
-    {d:'M5 0 A5 5 0 1 1 -5 0 A5 5 0 1 1 5 0'}
+  azure:[   // winged ship's wheel with an eye at its hub
+    {d:'M-19.0 -9.5 Q-39.3 -26.1 -62.0 -40.0 Q-53.7 -10.0 -27.0 -0.5 Z',gap:1.4},
+    {d:'M-20.9 -2.5 Q-41.7 -16.0 -65.0 -26.0 Q-52.9 0.3 -27.1 6.5 Z',gap:1.4},
+    {d:'M-22.4 -2.7 Q-41.9 -9.2 -63.0 -11.0 Q-47.6 7.8 -25.6 6.7 Z',gap:1.4},
+    {d:'M-24.0 -2.8 Q-40.0 -3.6 -56.0 2.0 Q-40.0 13.6 -24.0 6.8 Z',gap:1.4},
+    {d:'M-25.9 -2.1 Q-37.6 0.6 -45.0 12.0 Q-30.6 15.2 -22.1 6.1 Z',gap:1.4},
+    {d:'M-19.0 -9.5 Q-39.3 -26.1 -62.0 -40.0 Q-53.7 -10.0 -27.0 -0.5 Z',sx:-1,gap:1.4},
+    {d:'M-20.9 -2.5 Q-41.7 -16.0 -65.0 -26.0 Q-52.9 0.3 -27.1 6.5 Z',sx:-1,gap:1.4},
+    {d:'M-22.4 -2.7 Q-41.9 -9.2 -63.0 -11.0 Q-47.6 7.8 -25.6 6.7 Z',sx:-1,gap:1.4},
+    {d:'M-24.0 -2.8 Q-40.0 -3.6 -56.0 2.0 Q-40.0 13.6 -24.0 6.8 Z',sx:-1,gap:1.4},
+    {d:'M-25.9 -2.1 Q-37.6 0.6 -45.0 12.0 Q-30.6 15.2 -22.1 6.1 Z',sx:-1,gap:1.4},
+    {d:'M0 -32 V-21 M0 21 V32 M-32 4 H-21 M21 4 H32 M-22.6 -18.6 L-14.8 -10.8 M14.8 18.8 L22.6 26.6 M22.6 -18.6 L14.8 -10.8 M-14.8 18.8 L-22.6 26.6',w:5,t:[0,0]},
+    {d:'M0 -37 A5 5 0 1 1 0 -27 A5 5 0 1 1 0 -37 Z M0 31 A5 5 0 1 1 0 41 A5 5 0 1 1 0 31 Z M-37 4 A5 5 0 1 1 -27 4 A5 5 0 1 1 -37 4 Z M27 4 A5 5 0 1 1 37 4 A5 5 0 1 1 27 4 Z M-26.2 -22.2 A5 5 0 1 1 -19 -15 A5 5 0 1 1 -26.2 -22.2 Z M19 23 A5 5 0 1 1 26.2 30.2 A5 5 0 1 1 19 23 Z M26.2 -22.2 A5 5 0 1 1 19 -15 A5 5 0 1 1 26.2 -22.2 Z M-19 23 A5 5 0 1 1 -26.2 30.2 A5 5 0 1 1 -19 23 Z'},
+    {d:'M20 4 A20 20 0 1 1 -20 4 A20 20 0 1 1 20 4',w:5},
+    {d:'M0 -16 V-9 M0 17 V24 M-20 4 H-15 M15 4 H20',w:4},
+    {d:'M-13 4 Q0 -7 13 4 Q0 15 -13 4 Z',w:3},
+    {d:'M4.5 4 A4.5 4.5 0 1 1 -4.5 4 A4.5 4.5 0 1 1 4.5 4 Z'}
   ],
-  crimson:[
-    {d:'M-44 -9 H28 L38 -13 V13 L28 9 H-44 C-52 9 -52 -9 -44 -9 Z',t:[0,16],r:-0.62},
-    {d:'M-44 -9 H28 L38 -13 V13 L28 9 H-44 C-52 9 -52 -9 -44 -9 Z',t:[0,16],r:Math.PI+0.62},
-    {d:'M0 -56 C10 -42 24 -32 20 -14 C18 -4 9 2 0 4 C-9 2 -18 -4 -20 -14 C-22 -26 -12 -32 -7 -42 C-5 -34 1 -30 4 -26 C6 -34 4 -46 0 -56 Z'}
+  crimson:[ // crossed cannons under a flame
+    {d:'M-62 -8 H-54 V-6 L36 -9 Q44 -9 44 0 Q44 9 36 9 L-54 6 V8 H-62 Z M-30 -9.5 H-24 V9.5 H-30 Z M42 -3 H48 V3 H42 Z M57 0 A6 6 0 1 1 45 0 A6 6 0 1 1 57 0 Z',t:[0,14],r:0.42},
+    {d:'M-62 -8 H-54 V-6 L36 -9 Q44 -9 44 0 Q44 9 36 9 L-54 6 V8 H-62 Z M-30 -9.5 H-24 V9.5 H-30 Z M42 -3 H48 V3 H42 Z M57 0 A6 6 0 1 1 45 0 A6 6 0 1 1 57 0 Z',t:[0,14],r:Math.PI-0.42,gap:4},
+    {d:'M0 -62 C9 -50 21 -42 19 -26 C18 -15 10 -9 0 -7 C-10 -9 -18 -15 -19 -26 C-20 -36 -11 -42 -7 -50 C-5 -42 -1 -38 2 -35 C4 -44 2 -53 0 -62 Z',t:[0,2],sc:.95},
+    {d:'M-18 -36 C-26 -27 -27 -17 -21 -9 C-18 -6 -14 -4 -10 -4 C-14 -10 -15 -17 -13 -24 C-12 -29 -15 -32 -18 -36 Z M18 -44 C27 -34 28 -22 23 -13 C20 -8 15 -5 10 -4 C15 -11 16 -19 14 -27 C13 -34 15 -39 18 -44 Z',t:[0,2],sc:.95}
   ],
-  emerald:[
-    {d:'M-44 -48 H44 V4 C44 32 22 48 0 58 C-22 48 -44 32 -44 4 Z',w:7},
-    {d:'M0 -24 V38 M-14 -12 H14 M-26 18 C-22 34 -10 40 0 40 C10 40 22 34 26 18',w:6},
-    {d:'M7 -31 A7 7 0 1 1 -7 -31 A7 7 0 1 1 7 -31',w:5},
-    {d:'M-31 12 L-20 18 L-29 26 Z M31 12 L20 18 L29 26 Z'}
+  emerald:[ // anchor inside a shield
+    {d:'M0 -50 C14 -50 30 -51 43 -51 V-4 C43 22 24 40 0 53 C-24 40 -43 22 -43 -4 V-51 C-30 -51 -14 -50 0 -50 Z',w:7},
+    {d:'M0 -24 V36',w:7},
+    {d:'M-15 -15 H15',w:6},
+    {d:'M6.5 -31 A6.5 6.5 0 1 1 -6.5 -31 A6.5 6.5 0 1 1 6.5 -31',w:4.5},
+    {d:'M-24 14 Q-22 34 0 38 Q22 34 24 14',w:6},
+    {d:'M-31 19 L-24 5 L-16 18 Z M31 19 L24 5 L16 18 Z'}
   ]
 };
-function emblemSVG(k,color){
+function emblemSVG(k,color,bg){
   const g=EMB[k].map(p=>{
-    const tf=(p.t?`translate(${p.t[0]} ${p.t[1]}) `:'')+(p.r?`rotate(${p.r*180/Math.PI})`:'');
+    const tf=(p.t?`translate(${p.t[0]} ${p.t[1]}) `:'')+(p.r?`rotate(${p.r*180/Math.PI}) `:'')+(p.sx||p.sc?`scale(${(p.sx||1)*(p.sc||1)} ${p.sc||1})`:'');
     const st=p.w?`fill="none" stroke="${color}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"`:`fill="${color}"`;
-    return `<path d="${p.d}" ${st} transform="${tf}"/>`;}).join('');
+    const gap=p.gap&&bg?`<path d="${p.d}" fill="${bg}" stroke="${bg}" stroke-width="${p.gap*2}" stroke-linejoin="round" transform="${tf}"/>`:'';
+    return gap+`<path d="${p.d}" ${st} transform="${tf}"/>`;}).join('');
   return `<svg viewBox="-64 -64 128 128" aria-hidden="true">${g}</svg>`;
 }
 const P2C={};const P2=d=>P2C[d]||(P2C[d]=new Path2D(d));
-function drawEmblem(k,x,y,s,color){
-  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';
-  for(const p of EMB[k]){ctx.save();if(p.t)ctx.translate(p.t[0],p.t[1]);if(p.r)ctx.rotate(p.r);
-    if(p.w){ctx.lineWidth=p.w;ctx.stroke(P2(p.d))}else ctx.fill(P2(p.d));ctx.restore()}
+function drawEmblem(k,x,y,s,color,bg){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineCap='round';ctx.lineJoin='round';
+  for(const p of EMB[k]){ctx.save();if(p.t)ctx.translate(p.t[0],p.t[1]);if(p.r)ctx.rotate(p.r);if(p.sx||p.sc)ctx.scale((p.sx||1)*(p.sc||1),p.sc||1);
+    if(p.gap&&bg){ctx.fillStyle=ctx.strokeStyle=bg;ctx.lineWidth=p.gap*2;ctx.fill(P2(p.d));ctx.stroke(P2(p.d))}
+    ctx.fillStyle=ctx.strokeStyle=color;if(p.w){ctx.lineWidth=p.w;ctx.stroke(P2(p.d))}else ctx.fill(P2(p.d));ctx.restore()}
   ctx.restore();
 }
 
@@ -1041,7 +1059,7 @@ function drawIsland(i,v){
   ctx.globalAlpha=1;
   ctx.lineWidth=i.contested?10:5;ctx.strokeStyle=i.contested?`rgba(255,255,255,${.5+.4*Math.sin(G.t*8)})`:'rgba(255,255,255,.22)';
   if(i.contested)ctx.setLineDash([30,18]);ctx.beginPath();ctx.arc(i.x,i.y,C.ZONE_R,0,TAU);ctx.stroke();ctx.setLineDash([]);
-  drawEmblem(i.owner,i.x,i.y-6,2.9,A.deep);
+  drawEmblem(i.owner,i.x,i.y-6,2.9,A.deep,A.zone);
   // dock
   ctx.fillStyle='#9a6b45';ctx.fillRect(i.x-10,i.y+80,20,60);ctx.strokeStyle='#6b4428';ctx.lineWidth=2;
   for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(i.x-10,i.y+86+k*9);ctx.lineTo(i.x+10,i.y+86+k*9);ctx.stroke()}
@@ -1215,7 +1233,7 @@ function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
   // faction pill in the header: upgrades the alliance's active ability; level 2 is its max bonus
   {const A=ALLI[p.al],fl=p.up.fac||0,fmax=fl>=2,fc=fmax||G.practice?0:FAC_COST[fl],F=FAC[p.al];
    $('suFac').innerHTML=`<button class="fac${fmax?' max':p.gold<fc?' poor':''}" data-buy="fac" style="--c:${A.sail};--bg:${mixHex(A.sail,.38)}" title="Faction Ability · ${A.active}. ${F[0].t}: ${F[0].d}. Max bonus, ${F[1].t}: ${F[1].d}." aria-label="Faction Ability, ${A.active}, level ${fl} of 2${fmax?', maxed':', '+fc+' gold'}">
-     <span class="flag">${emblemSVG(p.al,'#fff')}</span>
+     <span class="flag">${emblemSVG(p.al,'#fff',A.sail)}</span>
      <span class="fn"><small>Faction Ability</small><b>${A.active}</b></span>
      <span class="pp">${[0,1].map(k=>`<i class="${k<fl?'on':''}"></i>`).join('')}<b class="stp">★</b></span>
      <span class="fx"><span class="nx">${fl>=1?'✓ '+F[0].d:'Next: '+F[0].d}</span><span class="mx">${fmax?'★ '+F[1].d+' ✓':'★ Max: '+F[1].d}</span></span>
@@ -1271,7 +1289,7 @@ const SHIP_SVG=(x,y,sc,rot,sail)=>`<g transform="translate(${x} ${y}) rotate(${r
 const CHEST=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-8" width="16" height="16" fill="#8a5a2f" stroke="#4e3014" stroke-width="2"/><circle r="5" fill="#f2c230"/></g>`;
 const KEY=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="-15" y="-15" width="30" height="30" rx="5" fill="#fff3d6" stroke="#6b4021" stroke-width="2.5"/><text y="7" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="800" font-size="18" fill="#2a190c">${t}</text></g>`;
 const TXT=(x,y,t,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Pirata One,Georgia,serif" font-size="${sz||18}" fill="${c||'#fff'}" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke">${t}</text>`;
-const TEMB=(k,x,y,sz)=>emblemSVG(k,'#fff').replace('<svg ',`<svg x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" `);
+const TEMB=(k,x,y,sz)=>emblemSVG(k,'#fff',ALLI[k].ui).replace('<svg ',`<svg x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" `);
 const TUT=[
   {title:'Welcome, captain',
    art:()=>`<svg viewBox="0 0 320 160">${ORDER.map((k,i)=>`<circle cx="${70+i*90}" cy="66" r="40" fill="${ALLI[k].ui}" stroke="#fff3d6" stroke-width="3"/>${TEMB(k,70+i*90,66,52)}${TXT(70+i*90,134,ALLI[k].name.split(' ')[0],18)}`).join('')}</svg>`,
@@ -1324,6 +1342,8 @@ const Tut={i:0,
 /* ---------- Changelog: version history from the button next to the build number on the title screen.
    Add a new entry at the TOP of CHANGELOG with every build you publish. Tags: new | balance | fix | visual | online ---------- */
 const CHANGELOG=[
+  {build:14,date:'2026-12-03',changes:[
+    ['visual','Faction emblems redrawn from the original art: Crimson crossed cannons and flame, Azure winged wheel with an eye, Emerald anchor shield']]},
   {build:13,date:'2026-12-03',changes:[
     ['new','Changelog: this version history, opened from the Changelog button on the title screen']]},
   {build:12,date:'2026-12-03',changes:[
@@ -1399,7 +1419,7 @@ function enterPlay(){
   document.body.classList.add('ingame');
   state='play';paused=false;show(null);$('hud').hidden=false;syncGod();
   for(const k in keys)keys[k]=false;mouse.l=mouse.r=false;touch.fl=touch.fr=false;
-  const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff');
+  const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff',ALLI[al].ui);
   $('help').hidden=false;helpT=14;$('touch').hidden=!TOUCH;
   for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';shopT=99;
   joyEnd();$('joyHint').hidden=false;setTimeout(()=>{$('joyHint').hidden=true},7000);
@@ -1586,7 +1606,7 @@ function renderLobby(){
   $('cols').innerHTML=ORDER.map(k=>{const A=ALLI[k],mem=L.members.filter(m=>m.al===k),room=mem.length<TEAM_MAX,open=L.phase==='lobby';
     const rows=mem.map(m=>`<li class="${m.id===mid?'me':''}"><span class="nm">${esc(m.name)}</span><span class="tags">${m.host?'<i>Host</i>':''}${m.bot?'<i>Bot</i>':''}${!m.bot&&!m.host?(m.ready?'<i class="ok">Ready</i>':'<i class="no">Not ready</i>'):''}${m.id===mid?'<i class="you">You</i>':''}</span>${host&&m.bot&&open?`<button class="rm" data-rm="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">✕</button>`:''}</li>`).join('');
     const empty=Array.from({length:TEAM_MAX-mem.length},()=>'<li class="open">Open slot</li>').join('');
-    return `<section class="col" style="--tc:${A.ui}"><header><span class="fl">${emblemSVG(k,'#fff')}</span><div><b>${A.name}</b><small>${A.passive} · ${A.active}</small></div></header><ul>${rows}${empty}</ul>
+    return `<section class="col" style="--tc:${A.ui}"><header><span class="fl">${emblemSVG(k,'#fff',A.ui)}</span><div><b>${A.name}</b><small>${A.passive} · ${A.active}</small></div></header><ul>${rows}${empty}</ul>
     <div class="cb">${open&&me&&me.al!==k&&room?`<button class="btn small" data-join="${k}">Join</button>`:''}${open&&host&&room?`<button class="btn small ghost" data-bot="${k}">+ Bot</button>`:''}</div></section>`}).join('');
   $('bFill').hidden=!host;
   const go=$('bGo');
