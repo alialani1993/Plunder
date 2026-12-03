@@ -147,21 +147,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .su-hull{position:absolute;left:0;top:0}
 .su-bar{position:absolute;left:0;top:0;height:6px;width:0;background:#ffe089;z-index:2}
 .su-head{position:absolute;left:10px;top:8px;right:10px;display:flex;align-items:center;gap:10px}
-.su-rib{font:400 24px/1 "Pirata One",serif;color:#fff3d6;background:#c0453a;border:3px solid #fff3d6;outline:2px solid #7a2a22;padding:4px 18px}
-.su-msg{font-weight:800;font-size:14px;line-height:1.2}.shipup.grace .su-msg{color:#ffe089}.shipup.off .su-msg{color:#ffd0b0}
-.su-gold{margin-left:auto;display:flex;align-items:center;gap:6px;background:#4a2a12;color:#ffe089;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px}
+.su-rib{flex:none;font:400 22px/1 "Pirata One",serif;color:#fff3d6;background:#c0453a;border:3px solid #fff3d6;outline:2px solid #7a2a22;padding:4px 18px}
+.su-msg{position:absolute;left:12px;top:282px;width:160px;font-weight:800;font-size:13px;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.5)}.shipup.grace .su-msg{color:#ffe089}.shipup.off .su-msg{color:#ffd0b0}
+.su-gold{flex:none;display:flex;align-items:center;gap:6px;background:#4a2a12;color:#ffe089;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px}
 .su-x{width:44px;height:44px;border:3px solid #fff3d6;border-radius:6px;background:#c0453a;color:#fff3d6;font-size:22px;font-weight:800;cursor:pointer}
 .part{position:absolute;box-sizing:border-box;border:3px solid var(--c);background:var(--bg);color:#fff3d6;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;text-align:left;padding:0 8px 0 6px;transition:filter .2s}
 .part.v{flex-direction:column;justify-content:center;gap:4px;padding:4px}.part.left{align-items:flex-start}
-.part .ic{width:30px;height:30px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.part .ic{width:28px;height:28px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
 .part .ic svg{width:20px;height:20px}
 .part .tx{display:flex;flex-direction:column;gap:2px;min-width:0}.part.v .tx{align-items:center}.part.left .tx{align-items:flex-start}
 .part .nm{display:flex;gap:6px;align-items:baseline}.part.v .nm,.part.stack .nm{flex-direction:column;align-items:inherit;gap:1px}
-.part .nm b{font:400 17px/1 "Pirata One",serif;white-space:nowrap}
-.part .nm small{font-weight:800;font-size:12px;line-height:1.1;color:#ffe089;white-space:nowrap}
+.part .nm b{font:400 15px/1 "Pirata One",serif;white-space:nowrap}
+.part .nm small{font-weight:800;font-size:11px;line-height:1.1;color:#ffe089;white-space:nowrap}
 .part .pp{display:flex;gap:2px}.part .pp i{width:12px;height:5px;border-radius:3px;background:rgba(0,0,0,.35)}.part .pp i.on{background:#fff}
-.part .st{font-weight:800;font-size:12px;color:#9dffa8;white-space:nowrap}
-.part .pr{flex:none;min-width:48px;padding:0 6px;box-sizing:border-box;text-align:center;font:400 17px/26px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:4px}
+.part .st{font-weight:800;font-size:11px;color:#9dffa8;white-space:nowrap}
+.part .pr{flex:none;min-width:48px;padding:0 6px;box-sizing:border-box;text-align:center;font:400 15px/24px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:4px}
 .part:not(.v) .pr{margin-left:auto}
 .part.poor .pr{background:#7a6a50;color:#d8c8a8}.part.max .pr{background:#2e6b3a;color:#c8ffd0}
 .part:hover{filter:brightness(1.12)}.part:active{transform:translateY(1px)}
@@ -173,14 +173,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .su-bonus div{display:flex;align-items:center;gap:5px;padding:1px 3px;border-radius:5px;font-weight:800;font-size:11px;line-height:18px;color:#e9cf8f;white-space:nowrap}
 .su-bonus div.on{background:rgba(46,107,58,.55);color:#9dffa8}
 .su-bonus i{width:16px;height:16px;flex:none;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center}.su-bonus i svg{width:11px;height:11px}
-.fac{position:absolute;left:8px;top:58px;width:168px;height:74px;box-sizing:border-box;border:3px solid var(--c);border-radius:10px;background:var(--bg);color:#fff3d6;padding:4px 6px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;text-align:left}
-.fac .r1{display:flex;align-items:center;gap:6px}.fac .em{width:28px;height:28px;flex:none;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center}.fac .em svg{width:22px;height:22px}
-.fac .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.05}.fac .nm b{font:400 17px/1 "Pirata One",serif;white-space:nowrap}.fac .nm small{font-weight:800;font-size:11px;line-height:1;color:#ffe089;white-space:nowrap;margin-left:4px}
-.fac .r2{display:flex;align-items:center;gap:6px}.fac .nx{flex:1;min-width:0}
-.fac .pr{flex:none;min-width:44px;padding:0 5px;box-sizing:border-box;text-align:center;font:400 16px/24px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:3px}
-.fac .nx{font-weight:800;font-size:11px;line-height:1.2;color:#9dffa8}
-.fac .pp{display:flex;gap:2px;align-items:center}.fac .pp i{width:14px;height:5px;border-radius:3px;background:rgba(0,0,0,.35)}.fac .pp i.on{background:#fff}
-.fac.poor .pr{background:#7a6a50;color:#d8c8a8}.fac.max .pr{background:#2e6b3a;color:#c8ffd0}.fac.max{border-color:#f2c230;box-shadow:inset 0 0 0 2px #ffe089}
+#suFac{flex:1;min-width:0;display:flex}
+.fac{flex:1;min-width:0;height:46px;box-sizing:border-box;border:3px solid var(--c);border-radius:23px;background:var(--bg);color:#fff3d6;display:flex;align-items:center;gap:7px;padding:0 4px 0 3px;cursor:pointer;font:inherit;text-align:left}
+.fac .flag{width:44px;height:32px;flex:none;box-sizing:border-box;padding-left:6px;background:var(--c);border-radius:16px 0 0 16px;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%);display:flex;align-items:center}.fac .flag svg{width:22px;height:22px}
+.fac .fn{display:flex;flex-direction:column;gap:1px;line-height:1.05}.fac .fn small{font-weight:800;font-size:11px;color:#ffe089;white-space:nowrap}.fac .fn b{font:400 16px/1 "Pirata One",serif;white-space:nowrap}
+.fac .pp{display:flex;gap:2px;align-items:center}.fac .pp i{width:13px;height:5px;border-radius:3px;background:rgba(0,0,0,.35)}.fac .pp i.on{background:#fff}.fac .pp .stp{font-style:normal;font-size:12px;line-height:1;margin-left:2px;color:rgba(255,255,255,.35)}.fac.max .pp .stp{color:#ffd54a}
+.fac .fx{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:800;font-size:11px;line-height:1.25}.fac .fx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fac .nx{color:#9dffa8}.fac .mx{color:#e9cf8f}.fac.max .mx{color:#9dffa8}
+.fac .pr{flex:none;min-width:46px;padding:0 6px;box-sizing:border-box;text-align:center;font:400 15px/24px "Pirata One",serif;border-radius:12px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:3px}
+.fac.poor .pr{background:#7a6a50;color:#d8c8a8}.fac.max{border-color:#f2c230;box-shadow:inset 0 0 0 2px #ffe089}
 .fac:hover{filter:brightness(1.12)}.shipup.off .fac:not(.max){filter:grayscale(.7) brightness(.78);cursor:default}
 #touch{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none}
@@ -380,9 +380,9 @@ body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px
   <div id="upg" class="modal" hidden><div class="shipwrap" id="shipwrap"><div class="shipup" id="shipup">
     <div class="su-bar" id="suBar"></div>
     <svg class="su-hull" width="816" height="362" viewBox="0 0 816 362" aria-hidden="true"><path d="M596 286Q616 306 626 314" fill="none" stroke="#e9cf8f" stroke-width="3" stroke-dasharray="4 4"/><g transform="translate(-29.8 -26.5) scale(1.55)"><path d="M450 150Q410 92 300 90L80 96Q36 100 36 150Q36 200 80 204L300 210Q410 208 450 150Z" fill="#a8683c" stroke="#5a3418" stroke-width="5"/><path d="M300 150H470" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/></g></svg>
-    <div class="su-head"><b class="su-rib">Upgrades</b><span class="su-msg" id="suMsg"></span><span class="su-gold"><i class="coin"></i><span id="suGold"></span></span><button class="su-x" data-close="upg" aria-label="Close">✕</button></div>
+    <div class="su-head"><b class="su-rib">Upgrades</b><span id="suFac"></span><span class="su-gold"><i class="coin"></i><span id="suGold"></span></span><button class="su-x" data-close="upg" aria-label="Close">✕</button></div>
     <div id="urows"></div>
-    <div id="suFac"></div>
+    <div class="su-msg" id="suMsg"></div>
     <div class="su-bonus" id="suBonus"></div>
   </div></div></div>
 </div>
@@ -1170,11 +1170,14 @@ function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
       <span class="pr">${pr}</span></button>`}).join('');
   // bonus board: every max bonus, lit once earned
   $('suBonus').innerHTML='<h4>★ Max bonuses</h4>'+UPG.map(u=>`<div class="${p.up[u.k]>=u.max?'on':''}" style="--c:${u.c}" title="${u.tag}: ${u.bonus}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></i>${u.bs}${p.up[u.k]>=u.max?' ✓':''}</div>`).join('');
-  // faction card: upgrades the alliance's active ability
+  // faction pill in the header: upgrades the alliance's active ability; level 2 is its max bonus
   {const A=ALLI[p.al],fl=p.up.fac||0,fmax=fl>=2,fc=fmax?0:FAC_COST[fl],F=FAC[p.al];
-   $('suFac').innerHTML=`<button class="fac${fmax?' max':p.gold<fc?' poor':''}" data-buy="fac" style="--c:${A.sail};--bg:${mixHex(A.sail,.38)}" title="${F[0].t}: ${F[0].d}. ${F[1].t}: ${F[1].d}." aria-label="${A.active} upgrade, level ${fl} of 2${fmax?', maxed':', '+fc+' gold'}">
-     <span class="r1"><span class="em">${emblemSVG(p.al,'#fff')}</span><span class="nm"><b>${A.active}</b><span class="pp">${[0,1].map(k=>`<i class="${k<fl?'on':''}"></i>`).join('')}<small>Ability</small></span></span></span>
-     <span class="r2"><span class="nx">${fmax?'★ '+F[1].d:F[fl].d}</span>${fmax?'':`<span class="pr">${fc} <i class="coin"></i></span>`}</span></button>`}
+   $('suFac').innerHTML=`<button class="fac${fmax?' max':p.gold<fc?' poor':''}" data-buy="fac" style="--c:${A.sail};--bg:${mixHex(A.sail,.38)}" title="Faction Ability · ${A.active}. ${F[0].t}: ${F[0].d}. Max bonus, ${F[1].t}: ${F[1].d}." aria-label="Faction Ability, ${A.active}, level ${fl} of 2${fmax?', maxed':', '+fc+' gold'}">
+     <span class="flag">${emblemSVG(p.al,'#fff')}</span>
+     <span class="fn"><small>Faction Ability</small><b>${A.active}</b></span>
+     <span class="pp">${[0,1].map(k=>`<i class="${k<fl?'on':''}"></i>`).join('')}<b class="stp">★</b></span>
+     <span class="fx"><span class="nx">${fl>=1?'✓ '+F[0].d:'Next: '+F[0].d}</span><span class="mx">${fmax?'★ '+F[1].d+' ✓':'★ Max: '+F[1].d}</span></span>
+     ${fmax?'':`<span class="pr">${fc} <i class="coin"></i></span>`}</button>`}
   upSig=shopSig()}
 const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player),player.al].join('|'):'';
 function fitUpg(){const k=Math.min((innerWidth-16)/824,(innerHeight-16)/370,1.6),w=$('shipwrap');w.style.width=824*k+'px';w.style.height=370*k+'px';$('shipup').style.transform=`scale(${k})`}
