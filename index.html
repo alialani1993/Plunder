@@ -291,7 +291,7 @@ body.touch #toasts{top:64px!important}
 body.touch #bottom{transform:translateX(-50%) scale(.5)!important;bottom:2px!important}
 body.touch #tq{bottom:80px!important}
 body.touch #corner{display:flex!important;top:6px!important;right:6px!important}
-body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
+body.touch #corner #bPause,body.touch #corner #bUpg{display:flex;min-height:38px;padding:2px 12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -315,6 +315,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
   <canvas id="mini" aria-hidden="true"></canvas>
   <div id="toasts"></div>
   <div id="corner">
+    <button class="hb board" id="bUpg">Upgrades <small>R</small></button>
     <button class="hb board" id="bLb">Ranks <small>Tab</small></button>
     <button class="hb board" id="bSnd" aria-label="Toggle sound effects">Sound</button>
         <button class="hb board" id="bPause"><span class="pl">Pause</span> <small>Esc</small></button>
@@ -327,7 +328,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
       <tr><td>Left click</td><td>Fire port (left) cannons</td></tr>
       <tr><td>Right click</td><td>Fire starboard (right)</td></tr>
       <tr><td>Space</td><td>Alliance ability</td></tr>
-      <tr><td>Q / R</td><td>Bank gold / upgrades (in yer island ring)</td></tr>
+      <tr><td>Q / R</td><td>Bank gold (in yer ring) / upgrades (plan anywhere, buy in yer ring)</td></tr>
       <tr><td>Repairs</td><td>Automatic in yer own island ring, unless an enemy contests it</td></tr>
       <tr><td>Hold Tab</td><td>Leaderboards</td></tr>
     </table>
@@ -411,7 +412,7 @@ body.touch #corner #bPause{min-height:38px;padding:2px 12px;font-size:16px}
       <tr><td>Left / right click</td><td>Fire port / starboard broadside (hold to keep firing)</td></tr>
       <tr><td>Space</td><td>Alliance ability</td></tr>
       <tr><td>Q</td><td>Your port: bank all gold · Enemy port: steal gold (Raiders upgrade steals more)</td></tr>
-      <tr><td>R</td><td>Your port: open upgrades</td></tr>
+      <tr><td>R</td><td>Open upgrades any time; buy at yer own port</td></tr>
       <tr><td>Repairs</td><td>Automatic inside your own island's ring; an enemy in the ring halts them</td></tr>
       <tr><td>Capture</td><td>Have more ships in an enemy ring than its defenders for 10 s</td></tr>
       <tr><td>Hold Tab</td><td>Leaderboards (the sea chart is always in the top-left corner)</td></tr>
@@ -1110,7 +1111,7 @@ function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
   $('suGold').textContent=Math.floor(p.gold)+' / '+p.st.hold;
   const tap=TOUCH?'Tap':'Click';
   $('suMsg').textContent=mode==='on'?`${tap} a part to buy it · max one for a free ★ bonus`:mode==='grace'?'Leaving port… buy now!':
-    'Sail back to yer port to buy';
+    'Planning only · sail to yer own port to buy';
   $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
     const nx=stats({...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}});
     const cls=['part',L.v?'v':'',L.left?'left':'',L.stack?'stack':'',maxed?'max':p.gold<cost?'poor':''].join(' ');
@@ -1193,7 +1194,7 @@ const TUT=[
    body:()=>`Each island's ring is a port. <b>Outnumber the defenders</b> in an enemy ring for 10 seconds to capture it. Yer own ring repairs ye unless an enemy is inside. At enemy ports, ${TOUCH?'<b>Steal</b>':'<b>Q</b>'} takes their gold.`},
   {title:'Upgrades',
    art:()=>`<svg viewBox="0 0 320 160">${[['Sails',3],['Guns',1],['Coffers',2]].map(([n,l],i)=>`<g transform="translate(30 ${18+i*46})"><rect width="260" height="36" rx="5" fill="#8c5a32" stroke="#4a2a12" stroke-width="2.5"/><text x="12" y="24" font-family="Pirata One,Georgia,serif" font-size="20" fill="#fff3d6">${n}</text>${[0,1,2,3].map(j=>`<path d="M${130+j*24} 26L${140+j*24} 12L${150+j*24} 26" fill="none" stroke="${j<l?'#ffb35c':'rgba(0,0,0,.35)'}" stroke-width="4" stroke-linecap="round"/>`).join('')}<rect x="226" y="7" width="26" height="22" rx="4" fill="#e9c64e"/></g>`).join('')}</svg>`,
-   body:()=>`At yer own port press ${TOUCH?'<b>Upgrade</b>':'<b>R</b>'} to spend gold on speed, guns, hull, hold and more. Level 4 costs 150, so grow yer hold (<b>Coffers</b>) first. <b>Max a track for a free bonus.</b>`},
+   body:()=>`Open ${TOUCH?'<b>Upgrades</b>':'<b>R</b>'} any time to plan, then buy at yer own port: spend gold on speed, guns, hull, hold and more. Level 4 costs 150, so grow yer hold (<b>Coffers</b>) first. <b>Max a track for a free bonus.</b>`},
   {title:'The Maelstrom',last:true,
    art:()=>`<svg viewBox="0 0 320 160"><circle cx="160" cy="80" r="76" fill="#0e5f86" fill-opacity=".55"/>${[0,1,2,3,4,5].map(k=>`<path d="M160 80m0 0" /><path transform="rotate(${k*60} 160 80)" d="M166 80Q190 60 214 74Q236 90 232 116" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`).join('')}<circle cx="160" cy="80" r="22" fill="#04203a"/>${CHEST(150,76)}${CHEST(170,86)}${CHEST(250,30)}${SHIP_SVG(72,128,.9,-30,'#2d6fd1')}</svg>`,
    body:()=>`Every chest drifts toward the whirlpool in the middle and piles up in its <b>eye</b>. Ships inside the ring get pulled and spun, but can sail out. Rich pickings, risky waters!`}
@@ -1290,8 +1291,7 @@ function toTitle(){leaveNet();document.body.classList.remove('ingame');state='ti
 function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
 function toggle(id,force){if(state!=='play')return;const el=$(id),open=force!==undefined?force:el.hidden;if(open===!el.hidden)return;for(const o of['lb','upg'])$(o).hidden=true;el.hidden=!open;
   if(open&&id==='lb')$('lbg').innerHTML=lbHTML();if(open&&id==='upg'){fitUpg();renderUpg()}}
-function portKey(k){if(!player||player.dead)return;if(k==='r'&&!$('upg').hidden){toggle('upg',false);return}const i=islandAt(player);if(!i)return;
-  if(k==='r'){if(i.owner===player.al)toggle('upg');return}
+function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');return}const i=islandAt(player);if(!i)return;
   if(act(k))return;
   if(k==='q'){i.owner===player.al?deposit(player,i):steal(player,i)}
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
@@ -1301,7 +1301,7 @@ $('bPlay').onclick=()=>{SND.init();goLandscape();toMenu('')};
 $('bBack').onclick=()=>{state='title';show('title')};
 $('bResume').onclick=()=>togglePause(false);$('bQuit').onclick=toTitle;
 $('bAgain').onclick=backToLobby;$('bTitle').onclick=toTitle;
-$('bLb').onclick=()=>toggle('lb');$('bPause').onclick=()=>togglePause(true);
+$('bLb').onclick=()=>toggle('lb');$('bUpg').onclick=()=>{if(player&&!(player.dead>0))toggle('upg')};$('bPause').onclick=()=>togglePause(true);
 const sndToggle=()=>{SND.init();SND.on=!SND.on;for(const id of['bSnd','bSnd2'])$(id).textContent=SND.on?'Sound':'Muted';if(SND.m)SND.m.gain.value=SND.on?.45:0};
 $('bSnd').onclick=sndToggle;$('bSnd2').onclick=sndToggle;
 $('bRanks2').onclick=()=>{togglePause(false);toggle('lb',true)};
