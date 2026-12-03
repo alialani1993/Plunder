@@ -540,7 +540,7 @@ const ISL_DEF=[
 const UPG=[
   {k:'speed',tag:'Sails',lbl:'Max speed',max:4,text:'+10% max speed',bonus:'+10% more max speed',bs:'+10% speed',c:'#3d8fd6',ic:'M12 3v17M12 5c5 2 7 6 7 11h-7M12 7c-3 2-5 5-5 9h5M5 20h14',n:s=>(s.maxSpeed/C.PXM).toFixed(1),u:'m/s',fmt:s=>(s.maxSpeed/C.PXM).toFixed(1)+' m/s'},
   {k:'accel',tag:'Rigging',lbl:'Acceleration',max:4,text:'+10% acceleration',bonus:'+20% turning speed',bs:'+20% turning',c:'#c98a3a',ic:'M3 8h10a3 3 0 1 0-3-3M3 12h14a3 3 0 1 1-3 3M3 16h7',n:s=>(s.accel/C.PXM).toFixed(1),u:'m/s²',fmt:s=>(s.accel/C.PXM).toFixed(1)+' m/s²'},
-  {k:'hp',tag:'Hull',lbl:'Max health',max:4,text:'+15% max health',bonus:'repairs 50% faster in yer ring',bs:'faster repairs',c:'#2f9e86',ic:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM8 11h8',n:s=>Math.round(s.maxHp),u:'HP',fmt:s=>Math.round(s.maxHp)+' HP'},
+  {k:'hp',tag:'Hull',lbl:'Max health',max:4,text:'+20 max health',bonus:'repairs 2× faster in yer ring',bs:'2× repairs',c:'#2f9e86',ic:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM8 11h8',n:s=>Math.round(s.maxHp),u:'HP',fmt:s=>Math.round(s.maxHp)+' HP'},
   {k:'guns',tag:'Guns',lbl:'Cannons',max:3,text:'+1 cannon per side',bonus:'cannonballs fly 20% farther',bs:'+20% range',c:'#d24b3c',ic:'M3 11l11-5 2.5 5.5-11 5zM16.5 8.5l4-1.8M6.5 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',n:s=>s.guns,u:'per side',fmt:s=>s.guns+' per side'},
   {k:'reload',tag:'Powder crew',lbl:'Reload speed',max:3,text:'−10% reload time',bonus:'another −10% reload time',bs:'−10% reload',c:'#ee8a2c',ic:'M7 3h10M7 21h10M8 3c0 6 8 5 8 9s-8 3-8 9M16 3c0 6-8 5-8 9s8 3 8 9',n:s=>s.reload.toFixed(2),u:'s',fmt:s=>s.reload.toFixed(2)+' s'},
   {k:'coffers',tag:'Coffers',lbl:'Gold capacity',max:3,text:'+50% max gold held',bonus:'chests worth +25%',bs:'chests +25%',c:'#d9ad2a',ic:'M3 10h18v10H3zM3 10c0-5 18-5 18 0M3 14h18M12 13v3',n:s=>s.hold,u:'gold',fmt:s=>s.hold+' gold'},
@@ -662,8 +662,8 @@ function stats(s){const u=s.up,a=s.al,full=k=>u[k]>=UPG.find(x=>x.k===k).max;ret
   maxSpeed:C.BASE.speed*(1+.10*u.speed+(full('speed')?.10:0))*(a==='azure'?1.1:1),
   accel:C.BASE.accel*(1+.10*u.accel),
   turn:full('accel')?1.2:1,
-  maxHp:C.BASE.hp*(1+.15*u.hp)*(a==='emerald'?1.2:1),
-  heal:full('hp')?1.5:1,
+  maxHp:(C.BASE.hp+20*u.hp)*(a==='emerald'?1.2:1),   // Hull: +20 HP per level (two cannonballs)
+  heal:full('hp')?2:1,
   guns:C.BASE.guns+u.guns,
   range:full('guns')?1.2:1,
   reload:C.BASE.reload*(1-.10*u.reload-(full('reload')?.10:0)),
@@ -698,8 +698,8 @@ function buildGame(roster,client){
 }
 function attract(){const n=shuffle(NAMES.slice());buildGame(ORDER.flatMap(k=>[0,1,2].map(()=>({name:n.pop(),al:k,kind:'bot'}))))}
 function spawn(s,first){
-  const own=G.islands.filter(i=>i.owner===s.al);
-  const isl=own.find(i=>i.home===s.al)||own[0]||G.islands.find(i=>i.home===s.al);
+  // always respawn at the faction's home island (just outside its ring if an enemy holds it)
+  const isl=G.islands.find(i=>i.home===s.al);
   const base=Math.atan2(C.WORLD*.55-isl.y,C.WORLD/2-isl.x)+rnd(-.9,.9);
   const r=isl.owner===s.al?rnd(220,300):C.ZONE_R+rnd(150,250);
   s.x=isl.x+Math.cos(base)*r;s.y=isl.y+Math.sin(base)*r;s.a=base;s.v=0;
