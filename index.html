@@ -163,9 +163,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1597ab;font:16px/1.4 
 .part .st{font-weight:800;font-size:12px;color:#9dffa8;white-space:nowrap}
 .part .pr{flex:none;min-width:48px;padding:0 6px;box-sizing:border-box;text-align:center;font:400 17px/26px "Pirata One",serif;border-radius:6px;background:#e9c64e;color:#4a3000;display:flex;align-items:center;justify-content:center;gap:4px}
 .part:not(.v) .pr{margin-left:auto}
-.part.poor .pr{background:#7a6a50;color:#d8c8a8}.part.max .pr{background:#2e6b3a;color:#c8ffd0}.part.q .pr{background:#2d63c4;color:#fff}
+.part.poor .pr{background:#7a6a50;color:#d8c8a8}.part.max .pr{background:#2e6b3a;color:#c8ffd0}
 .part:hover{filter:brightness(1.12)}.part:active{transform:translateY(1px)}
-.shipup.off .part:not(.q):not(.max){filter:grayscale(.7) brightness(.78)}
+.shipup.off .part:not(.max){filter:grayscale(.7) brightness(.78);cursor:default}
 #touch{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none}
 #tq button{height:44px;padding:0 14px;border-radius:6px;border:3px solid var(--edge);background:rgba(140,90,50,.92);color:#fff;font:400 18px "Pirata One",serif}
@@ -1102,34 +1102,31 @@ function hud(){
   if(q!==lastQ){lastQ=q;const tq=$('tq');tq.hidden=!q;tq.innerHTML=q==='own'?'<button data-k="q">Bank</button><button data-k="r">Upgrade</button>':q?'<button data-k="q">Steal</button>':''}
 }
 /* Upgrade shop: buy inside an own island ring or for C.SHOP_GRACE s after leaving it; after that the window stays
-   open with parts dimmed, and tapping a part queues it to buy automatically on the next visit to an own port. */
-let shopT=99,upQueue=[],queueCd=0,upSig='';
+   open with the parts dimmed until the player closes it or sails back into one of their rings. */
+let shopT=99,upSig='';
 const shopMode=()=>!player||player.dead>0?'off':shopT<=0?'on':shopT<C.SHOP_GRACE?'grace':'off';
 function renderUpg(){const p=player;if(!p)return;const mode=shopMode();
   const sh=$('shipup');sh.classList.toggle('grace',mode==='grace');sh.classList.toggle('off',mode==='off');
   $('suGold').textContent=Math.floor(p.gold)+' / '+p.st.hold;
-  const tap=TOUCH?'Tap':'Click',nq=upQueue.length;
+  const tap=TOUCH?'Tap':'Click';
   $('suMsg').textContent=mode==='on'?`${tap} a part to buy it · max one for a free ★ bonus`:mode==='grace'?'Leaving port… buy now!':
-    `Sail back to yer port to buy · ${tap.toLowerCase()} a part to queue it`+(nq?` (${nq} queued)`:'');
-  $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k),q=upQueue.includes(u.k);
+    'Sail back to yer port to buy';
+  $('urows').innerHTML=UPG.map(u=>{const L=PART[u.k],lv=p.up[u.k],maxed=lv>=u.max,cost=maxed?0:upCost(p,u.k);
     const nx=stats({...p,up:{...p.up,[u.k]:Math.min(u.max,lv+1)}});
-    const cls=['part',L.v?'v':'',L.left?'left':'',L.stack?'stack':'',maxed?'max':q?'q':p.gold<cost?'poor':''].join(' ');
+    const cls=['part',L.v?'v':'',L.left?'left':'',L.stack?'stack':'',maxed?'max':p.gold<cost?'poor':''].join(' ');
     const st=maxed?'★ '+u.bs:`${u.n(p.st)} → ${u.n(nx)} ${u.u}`;
-    const pr=maxed?'Max':q?'Queued':cost+' <i class="coin"></i>';
+    const pr=maxed?'Max':cost+' <i class="coin"></i>';
     const sty=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;--c:${u.c};--bg:${mixHex(u.c,.38)};border-radius:${L.r||'10px'};${L.clip?`clip-path:${L.clip};`:''}${L.pad?`padding:${L.pad};`:''}`;
     return `<button class="${cls}" data-buy="${u.k}" style="${sty}" title="${u.tag}: ${u.text}. Max bonus: ${u.bonus}" aria-label="${u.tag}, ${u.lbl}, level ${lv} of ${u.max}${maxed?', maxed':', '+cost+' gold'}">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${u.ic}"/></svg></span>
       <span class="tx"><span class="nm"><b>${u.tag}</b><small>${u.lbl}</small></span><span class="pp">${Array.from({length:u.max},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</span><span class="st">${st}</span></span>
       <span class="pr">${pr}</span></button>`}).join('');
   upSig=shopSig()}
-const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player),upQueue.join(',')].join('|'):'';
+const shopSig=()=>player?[shopMode(),Math.floor(player.gold),player.st.hold,upLv(player)].join('|'):'';
 function fitUpg(){const k=Math.min((innerWidth-16)/824,(innerHeight-16)/370,1.6),w=$('shipwrap');w.style.width=824*k+'px';w.style.height=370*k+'px';$('shipup').style.transform=`scale(${k})`}
 addEventListener('resize',()=>{if(!$('upg').hidden)fitUpg()});
 function shopTick(dt){if(state!=='play'||!player||!G)return;const p=player,dead=p.dead>0,i=dead?null:islandAt(p),inPort=!!i&&i.owner===p.al;
-  shopT=dead?99:inPort?0:shopT+dt;queueCd-=dt;
-  if(inPort&&upQueue.length&&queueCd<=0){
-    for(const k of upQueue.slice()){const u=UPG.find(x=>x.k===k);if(p.up[k]>=u.max){upQueue=upQueue.filter(x=>x!==k);continue}
-      if(p.gold>=upCost(p,k)){upQueue=upQueue.filter(x=>x!==k);if(!act('buy',k))buy(p,k);queueCd=.4;break}}}
+  shopT=dead?99:inPort?0:shopT+dt;
   if($('upg').hidden)return;
   if(dead){$('upg').hidden=true;return}
   const mode=shopMode();$('suBar').style.width=mode==='grace'?(1-shopT/C.SHOP_GRACE)*100+'%':'0';
@@ -1233,7 +1230,7 @@ function enterPlay(){
   for(const k in keys)keys[k]=false;mouse.l=mouse.r=false;touch.fl=touch.fr=false;
   const al=player.al;document.documentElement.style.setProperty('--allc',ALLI[al].ui);$('abIcon').innerHTML=emblemSVG(al,'#fff');
   $('help').hidden=false;helpT=14;$('touch').hidden=!TOUCH;
-  for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';upQueue=[];shopT=99;
+  for(const id of['lb','upg','dead'])$(id).hidden=true;$('toasts').innerHTML='';lastQ='~';shopT=99;
   joyEnd();$('joyHint').hidden=false;setTimeout(()=>{$('joyHint').hidden=true},7000);
   toast(`Ye sail for the ${tag(al,ALLI[al].name)}. ${TOUCH?'Drag the left stick to set sail!':'Hold W to pick up speed!'}`,true);
 }
@@ -1293,7 +1290,8 @@ function toTitle(){leaveNet();document.body.classList.remove('ingame');state='ti
 function togglePause(force){if(state!=='play')return;paused=force!==undefined?force:!paused;show(paused?'pause':null);$('pauseNote').textContent=online()?'Online match: the sea keeps moving while ye\'re paused.':'';if(paused){mouse.l=mouse.r=false;touch.fl=touch.fr=false;joyEnd()}}
 function toggle(id,force){if(state!=='play')return;const el=$(id),open=force!==undefined?force:el.hidden;if(open===!el.hidden)return;for(const o of['lb','upg'])$(o).hidden=true;el.hidden=!open;
   if(open&&id==='lb')$('lbg').innerHTML=lbHTML();if(open&&id==='upg'){fitUpg();renderUpg()}}
-function portKey(k){if(!player||player.dead)return;if(k==='r'){toggle('upg');return}const i=islandAt(player);if(!i)return;
+function portKey(k){if(!player||player.dead)return;if(k==='r'&&!$('upg').hidden){toggle('upg',false);return}const i=islandAt(player);if(!i)return;
+  if(k==='r'){if(i.owner===player.al)toggle('upg');return}
   if(act(k))return;
   if(k==='q'){i.owner===player.al?deposit(player,i):steal(player,i)}
   else if(k==='r'&&i.owner===player.al)toggle('upg')}
@@ -1318,8 +1316,7 @@ $('abil').onclick=()=>{if(state==='play'&&!paused&&player)doAbility()};
 $('help').onclick=()=>{$('help').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true});
 $('urows').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||!player)return;const k=b.dataset.buy,u=UPG.find(x=>x.k===k);if(!u||player.up[k]>=u.max)return;
-  if(upQueue.includes(k)){upQueue=upQueue.filter(x=>x!==k);renderUpg();return}
-  if(shopMode()==='off'||player.gold<upCost(player,k)){upQueue.push(k);renderUpg();return}
+  if(shopMode()==='off'||player.gold<upCost(player,k))return;
   if(act('buy',k))return;if(buy(player,k))renderUpg()};
 $('tq').onclick=e=>{const b=e.target.closest('[data-k]');if(b)portKey(b.dataset.k)};
 
